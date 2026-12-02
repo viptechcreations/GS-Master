@@ -1,10 +1,11 @@
-const CACHE_NAME = 'gs-master-v2';
+const CACHE_NAME = 'gs-master-v3';
 
 const CORE_ASSETS = [
   './',
   './index.html',
   './articles.html',
   './marathons.html',
+  './mindmap.html',
   './manifest.json',
   './icon.svg',
   './icon-192.png',
@@ -14,6 +15,7 @@ const CORE_ASSETS = [
 const OPTIONAL_DATA = [
   './data/constitution.json',
   './data/marathons.json',
+  './data/static_gk.json',
   './data/pdfs.json',
   './data/notes/polity.json'
 ];
