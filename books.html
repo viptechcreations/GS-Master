@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D AI Books Library — GS Master</title>
+
+  <!-- PWA Meta & Icons -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="GS Master" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f0f5ff;
+      --surface: #ffffff;
+      --surface-2: #eff6ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbeafe;
+      --gold: #eab308;
+      --gold-light: #fef08a;
+      --paper: #fdf8ee;
+      --paper-edge: #efe4cc;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .font-book-serif {
+      font-family: 'Noto Serif Devanagari', Georgia, serif;
+    }
+    .font-foil {
+      font-family: 'Cinzel', 'Plus Jakarta Sans', serif;
+    }
+    .surface-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .duo-btn {
+      border-bottom-width: 4px;
+      transition: transform 0.08s ease, border-bottom-width 0.08s ease;
+    }
+    .duo-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ================= COLLECTOR-EDITION 3D HARDCOVER BOOKS ================= */
+    .book-card-wrap {
+      perspective: 1100px;
+      cursor: pointer;
+    }
+    .hardcover-book {
+      position: relative;
+      border-radius: 6px 16px 16px 6px;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      box-shadow:
+        6px 0 0 -1px #f8f1e2,
+        8px 0 0 -1px #dfd2b8,
+        10px 0 0 -1px #f8f1e2,
+        12px 0 0 -1px #d4c4a4,
+        14px 16px 28px -8px rgba(15, 23, 42, 0.32),
+        0 4px 10px rgba(15, 23, 42, 0.12);
+    }
+    .book-card-wrap:hover .hardcover-book {
+      transform: translateY(-6px) rotateY(-8deg);
+      box-shadow:
+        7px 0 0 -1px #f8f1e2,
+        10px 0 0 -1px #dfd2b8,
+        13px 0 0 -1px #f8f1e2,
+        16px 0 0 -1px #d4c4a4,
+        22px 24px 36px -8px rgba(15, 23, 42, 0.42),
+        0 6px 14px rgba(15, 23, 42, 0.16);
+    }
+    .book-card-wrap:active .hardcover-book {
+      transform: translateY(-2px) scale(0.985);
+    }
+
+    /* Leather grain + subtle metallic sheen */
+    .leather-texture {
+      background-image:
+        radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 82% 88%, rgba(0, 0, 0, 0.32) 0%, transparent 56%),
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 2px, transparent 2px, transparent 5px);
+    }
+
+    /* Raised Spine Ribs & Hinge Crease */
+    .book-spine-band {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 22px;
+      border-radius: 6px 0 0 6px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(255,255,255,0.14) 38%, rgba(0,0,0,0.28) 78%, rgba(255,255,255,0.08) 100%);
+      border-right: 1px solid rgba(250, 204, 21, 0.35);
+      pointer-events: none;
+    }
+    .spine-rib {
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, rgba(254,240,138,0.2), rgba(250,204,21,0.75), rgba(254,240,138,0.18));
+      box-shadow: 0 1px 2px rgba(0,0,0,0.45);
+    }
+
+    /* Ornate Gold Foil Inner Frame */
+    .gold-frame {
+      border: 1.5px solid rgba(250, 204, 21, 0.58);
+      box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.16), inset 0 0 0 4.5px rgba(250, 204, 21, 0.25);
+    }
+    .gold-text {
+      background: linear-gradient(180deg, #fef9c3 0%, #facc15 52%, #ca8a04 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.45));
+    }
+
+    /* Silk Ribbon Bookmark peeking out bottom */
+    .silk-ribbon {
+      position: absolute;
+      bottom: -11px;
+      right: 24px;
+      width: 14px;
+      height: 22px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.25);
+      pointer-events: none;
+    }
+
+    /* ================= 3D REALISTIC PAGE-FLIP READER ================= */
+    .book-stage-perspective {
+      perspective: 2200px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .book-shell {
+      position: relative;
+      border-radius: 10px 18px 18px 10px;
+      background: linear-gradient(90deg, #e5d8bc 0%, #f5ecda 16px, #fdf8ee 28px);
+      box-shadow:
+        -6px 0 0 0 #1e293b,
+        -10px 0 14px rgba(15, 23, 42, 0.28),
+        6px 0 0 -1px #f3ead6,
+        10px 0 0 -1px #dfd2b6,
+        14px 20px 44px -10px rgba(15, 23, 42, 0.28);
+      border: 1px solid #d8c8a8;
+    }
+    .paper-surface {
+      background:
+        linear-gradient(90deg, rgba(120, 90, 45, 0.11) 0%, rgba(120, 90, 45, 0.02) 4%, rgba(255, 255, 255, 0) 11%, rgba(120, 90, 45, 0.03) 96%, rgba(120, 90, 45, 0.09) 100%),
+        radial-gradient(circle at 70% 25%, #fffdf8 0%, #fdf8ee 65%, #f6edda 100%);
+      color: #1e293b;
+    }
+    .paper-surface-dark {
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.05) 7%, rgba(0, 0, 0, 0) 14%),
+        #161b26;
+      color: #e2e8f0;
+    }
+
+    /* Animated Flipping Leaf */
+    .flip-leaf {
+      position: absolute;
+      inset: 0;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      z-index: 20;
+      border-radius: 10px 18px 18px 10px;
+      will-change: transform;
+    }
+    .flip-leaf.animating {
+      transition: transform 0.92s cubic-bezier(0.22, 0.88, 0.28, 1);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 10px 18px 18px 10px;
+      overflow: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(270deg, #e7d9bc 0%, #f5ecda 12%, #fbf5e7 55%, #ece0c7 100%);
+      box-shadow: inset 18px 0 32px rgba(71, 52, 24, 0.18);
+    }
+    .flip-shadow-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 10px 18px 18px 10px;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.26) 0%, rgba(15, 23, 42, 0.06) 35%, rgba(15, 23, 42, 0) 70%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Highlighted Study Block */
+    .hl-block {
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+      border-radius: 0.65rem;
+    }
+    .hl-mode .hl-block {
+      cursor: pointer;
+    }
+    .hl-mode .hl-block:hover {
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.65);
+    }
+    .hl-active {
+      background: rgba(254, 240, 138, 0.72) !important;
+      box-shadow: inset 3px 0 0 #eab308;
+      color: #0f172a !important;
+    }
+
+    /* Reader Font Size */
+    .reader-lg .pg-body { font-size: 1.05rem; line-height: 1.85; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ================= STICKY HEADER ================= -->
+  <header class="sticky top-0 z-30 surface-card border-x-0 border-t-0 shadow-sm backdrop-blur-md bg-white/95">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <a href="index.html" class="px-3 py-2 rounded-xl text-xs font-extrabold border transition hover:bg-blue-50 flex items-center gap-1 shrink-0" style="border-color:var(--border); background:var(--surface-2)">
+          ← GS Master
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-extrabold text-base sm:text-lg leading-tight tracking-tight text-blue-600 truncate">
+            📚 3D AI Books Library
+          </h1>
+          <p class="text-[11px] font-semibold truncate" style="color:var(--muted)">9 Hardcover Subject Books • Real Page Flip</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnSoundGlobal" onclick="toggleSound()" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)" title="Paper Turn Sound">
+          🔊 Sound
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1">
+
+    <!-- ================= VIEW 1: 9-BOOK COLLECTOR HARDCOVER SHELF ================= -->
+    <section id="shelfView">
+      <!-- Category Filter + Search -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+        <div id="catPills" class="flex gap-2 overflow-x-auto hide-scrollbar pb-0.5"></div>
+        <div class="relative md:w-72 shrink-0">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm opacity-60">🔍</span>
+          <input
+            type="text"
+            id="shelfSearch"
+            oninput="renderShelf()"
+            placeholder="किताब या विषय खोजें..."
+            class="w-full pl-9 pr-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold border outline-none focus:ring-2 focus:ring-blue-500/35 bg-white"
+            style="border-color:var(--border)"
+          />
+        </div>
+      </div>
+
+      <!-- 3D Hardcover Shelf Grid -->
+      <div id="booksGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-x-5 gap-y-8 sm:gap-x-7 sm:gap-y-10 pb-8"></div>
+    </section>
+
+    <!-- ================= VIEW 2: BOOK TABLE OF CONTENTS (CHAPTER LIST) ================= -->
+    <section id="tocView" class="hidden max-w-4xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <button onclick="showShelf()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold bg-white hover:bg-blue-50 transition" style="border-color:var(--border)">
+          ← सभी किताबें
+        </button>
+        <span id="tocJsonPathBadge" class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200"></span>
+      </div>
+
+      <!-- Selected Book Hero Banner -->
+      <div id="tocBookHero" class="surface-card rounded-3xl p-5 sm:p-6 shadow-sm mb-5 flex flex-col sm:flex-row items-center gap-5"></div>
+
+      <!-- Chapters Heading -->
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h3 class="font-extrabold text-sm sm:text-base text-slate-900">📑 विषय-सूची (Chapters)</h3>
+        <span id="tocChapterCount" class="text-xs font-extrabold text-blue-600"></span>
+      </div>
+
+      <!-- Chapters List -->
+      <div id="tocChapterList" class="space-y-3"></div>
+    </section>
+
+    <!-- ================= VIEW 3: 3D HAND-DRAG REAL BOOK READER ================= -->
+    <section id="readerView" class="hidden max-w-3xl mx-auto">
+
+      <!-- Reader Top Controls Bar -->
+      <div class="surface-card rounded-2xl p-2.5 sm:p-3 mb-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <button onclick="closeReaderToToc()" class="px-3 py-1.5 rounded-xl border text-xs font-extrabold bg-blue-50/70 hover:bg-blue-100 text-slate-800 shrink-0" style="border-color:var(--border)">
+            ← अध्याय
+          </button>
+          <div class="min-w-0">
+            <div id="rdChapterTitle" class="font-extrabold text-xs sm:text-sm truncate text-slate-900"></div>
+            <div id="rdBookSub" class="text-[10px] font-bold text-blue-600 truncate"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btnHighlight" onclick="toggleHighlightMode()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700" style="border-color:var(--border)" title="Highlight Mode">🖍️</button>
+          <button id="btnBookmark" onclick="toggleBookmark()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700" style="border-color:var(--border)" title="Bookmark Page">🔖</button>
+          <button id="btnSpeak" onclick="toggleReadAloud()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700" style="border-color:var(--border)" title="Hindi Read Aloud">🗣️</button>
+          <button id="btnFontSz" onclick="toggleFontSize()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700" style="border-color:var(--border)" title="Font Size">Aa</button>
+          <button id="btnPaperTheme" onclick="togglePaperTheme()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700" style="border-color:var(--border)" title="Paper Mode">🌙</button>
+          <button onclick="openPageIndexModal()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-blue-50 text-blue-700 border-blue-200" title="Page Index">📑</button>
+        </div>
+      </div>
+
+      <!-- Subtle Drag Hint -->
+      <div class="flex items-center justify-between px-2 mb-2 text-[11px] font-bold" style="color:var(--muted)">
+        <span>👆 पेज को उंगली / माउस से बाएँ-दाएँ खींचकर पलटें</span>
+        <span id="rdPageBadge" class="font-extrabold text-blue-600">Page 1 / 1</span>
+      </div>
+
+      <!-- 3D Book Stage -->
+      <div id="bookStage" class="book-stage-perspective relative mb-4">
+        <div id="bookShell" class="book-shell relative min-h-[500px] sm:min-h-[560px]">
+          <!-- Underlying Revealed Page (shown during drag/flip) -->
+          <div id="underPage" class="paper-surface absolute inset-0 rounded-[10px_18px_18px_10px] p-5 sm:p-8 pl-7 sm:pl-10 overflow-y-auto"></div>
+
+          <!-- Active Interactive Page -->
+          <div id="activePage" class="paper-surface relative z-10 min-h-[500px] sm:min-h-[560px] rounded-[10px_18px_18px_10px] p-5 sm:p-8 pl-7 sm:pl-10 flex flex-col justify-between"></div>
+
+          <!-- 3D Flipping Leaf (visible during drag / turn animation) -->
+          <div id="flipLeaf" class="flip-leaf hidden">
+            <div id="flipFront" class="flip-face paper-surface p-5 sm:p-8 pl-7 sm:pl-10 overflow-hidden"></div>
+            <div class="flip-face flip-back"></div>
+            <div id="flipShadow" class="flip-shadow-overlay"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Page Navigation Bar -->
+      <div class="surface-card rounded-2xl p-3 shadow-sm flex items-center justify-between gap-2">
+        <button id="btnPrevPage" onclick="turnPage(-1)" class="duo-btn px-4 sm:px-5 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-extrabold bg-white text-slate-800" style="border-color:var(--border)">
+          ← पिछला पेज
+        </button>
+
+        <div class="flex-1 max-w-[180px] mx-auto">
+          <div class="w-full h-2 rounded-full bg-blue-100 overflow-hidden">
+            <div id="rdProgressFill" class="h-full bg-blue-600 rounded-full transition-all duration-500" style="width:0%"></div>
+          </div>
+          <div id="rdHighlightHint" class="text-[10px] font-bold text-center mt-1 text-slate-500">Swipe or Tap Arrows</div>
+        </div>
+
+        <button id="btnNextPage" onclick="turnPage(1)" class="duo-btn px-4 sm:px-5 py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs sm:text-sm font-extrabold">
+          अगला पेज →
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= PAGE INDEX MODAL ================= -->
+  <div id="pageIndexModal" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[82vh] flex flex-col shadow-2xl border-2 border-blue-200 overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-blue-100 flex items-center justify-between bg-blue-50/60">
+        <h3 class="font-extrabold text-sm sm:text-base text-slate-900">📑 पेज इंडेक्स व बुकमार्क</h3>
+        <button onclick="closePageIndexModal()" class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 font-extrabold hover:bg-rose-100">✕</button>
+      </div>
+      <div id="pageIndexList" class="p-4 overflow-y-auto space-y-2"></div>
+    </div>
+  </div>
+
+  <script>
+    // ================= FIREBASE LIVE TRACKER (Synced with index.html) =================
+    const GS_USER_KEY = "gs_master_user_v1";
+    const GS_TRACK_USERS_KEY = "gs_master_track_users_v1";
+    const GS_TRACK_LOGS_KEY = "gs_master_track_logs_v1";
+    const GS_FB_URL_KEY = "gs_master_firebase_url_v1";
+    const GS_DEFAULT_FB_URL = "https://vocab-master-a761f-default-rtdb.firebaseio.com";
+
+    function gsGetFbUrl() {
+      const saved = (localStorage.getItem(GS_FB_URL_KEY) || "").trim();
+      return (saved || GS_DEFAULT_FB_URL).replace(/\/+$/, "");
+    }
+    function gsGetDevice() {
+      const ua = navigator.userAgent || "";
+      if (/tablet|ipad/i.test(ua)) return "📱 Tablet";
+      if (/mobile|android|iphone/i.test(ua)) return "📱 Mobile";
+      return "💻 PC";
+    }
+    function gsSanitizeKey(name) {
+      return String(name || "guest").trim().toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/gi, "_").replace(/^_+|_+$/g, "") || "guest";
+    }
+    function trackBookActivity(type, detail, meta = null) {
+      let user = null;
+      try { user = JSON.parse(localStorage.getItem(GS_USER_KEY) || "null"); } catch {}
+      if (!user || !user.name) return;
+
+      const now = Date.now();
+      const userId = user.id || gsSanitizeKey(user.name);
+      const device = gsGetDevice();
+      const entry = {
+        id: `${now}_${Math.random().toString(36).slice(2, 6)}`,
+        userId,
+        userName: user.name,
+        exam: user.exam || "SSC",
+        device,
+        type,
+        detail,
+        ts: now
+      };
+      if (meta) entry.meta = meta;
+
+      try {
+        const usersMap = JSON.parse(localStorage.getItem(GS_TRACK_USERS_KEY) || "{}") || {};
+        const ex = usersMap[userId] || {
+          id: userId, name: user.name, exam: user.exam || "SSC",
+          device, firstLogin: now, lastActive: now, loginCount: 1, actionsCount: 0, testsDone: 0
+        };
+        ex.lastActive = now;
+        ex.lastAction = detail;
+        ex.device = device;
+        ex.actionsCount = (ex.actionsCount || 0) + 1;
+        usersMap[userId] = ex;
+        const logs = JSON.parse(localStorage.getItem(GS_TRACK_LOGS_KEY) || "[]") || [];
+        logs.unshift(entry);
+        if (logs.length > 400) logs.length = 400;
+        localStorage.setItem(GS_TRACK_USERS_KEY, JSON.stringify(usersMap));
+        localStorage.setItem(GS_TRACK_LOGS_KEY, JSON.stringify(logs));
+      } catch {}
+
+      const fbUrl = gsGetFbUrl();
+      if (fbUrl && navigator.onLine) {
+        fetch(`${fbUrl}/gs_master_tracker/logs.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(entry),
+          keepalive: true
+        }).catch(() => {});
+        fetch(`${fbUrl}/gs_master_tracker/users/${encodeURIComponent(userId)}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: userId, name: user.name, exam: user.exam || "SSC", device, lastActive: now, lastAction: detail }),
+          keepalive: true
+        }).catch(() => {});
+      }
+    }
+
+    // ================= 9 COLLECTOR-EDITION SUBJECT BOOKS CATALOG =================
+    const BOOKS_CATALOG = [
+      // SCIENCE (3 Separate Books)
+      {
+        id: "chemistry",
+        category: "विज्ञान",
+        title: "रसायन विज्ञान",
+        en: "CHEMISTRY",
+        edition: "SCIENCE • VOL. I",
+        crest: "⚗️",
+        bg: "linear-gradient(145deg, #064e3b 0%, #065f46 42%, #022c22 100%)",
+        ribbon: "#dc2626",
+        jsonFile: "data/books/chemistry.json"
+      },
+      {
+        id: "physics",
+        category: "विज्ञान",
+        title: "भौतिक विज्ञान",
+        en: "PHYSICS",
+        edition: "SCIENCE • VOL. II",
+        crest: "⚛️",
+        bg: "linear-gradient(145deg, #1e3a8a 0%, #1d4ed8 44%, #0f172a 100%)",
+        ribbon: "#f59e0b",
+        jsonFile: "data/books/physics.json"
+      },
+      {
+        id: "biology",
+        category: "विज्ञान",
+        title: "जीव विज्ञान",
+        en: "BIOLOGY",
+        edition: "SCIENCE • VOL. III",
+        crest: "🧬",
+        bg: "linear-gradient(145deg, #14532d 0%, #166534 45%, #052e16 100%)",
+        ribbon: "#eab308",
+        jsonFile: "data/books/biology.json"
+      },
+      // HISTORY (3 Separate Books)
+      {
+        id: "ancient_history",
+        category: "इतिहास",
+        title: "प्राचीन इतिहास",
+        en: "ANCIENT HISTORY",
+        edition: "HISTORY • VOL. I",
+        crest: "🏺",
+        bg: "linear-gradient(145deg, #78350f 0%, #92400e 42%, #451a03 100%)",
+        ribbon: "#dc2626",
+        jsonFile: "data/books/ancient_history.json"
+      },
+      {
+        id: "medieval_history",
+        category: "इतिहास",
+        title: "मध्यकालीन इतिहास",
+        en: "MEDIEVAL HISTORY",
+        edition: "HISTORY • VOL. II",
+        crest: "🏰",
+        bg: "linear-gradient(145deg, #7f1d1d 0%, #991b1b 42%, #450a0a 100%)",
+        ribbon: "#eab308",
+        jsonFile: "data/books/medieval_history.json"
+      },
+      {
+        id: "modern_history",
+        category: "इतिहास",
+        title: "आधुनिक इतिहास",
+        en: "MODERN HISTORY",
+        edition: "HISTORY • VOL. III",
+        crest: "🇮🇳",
+        bg: "linear-gradient(145deg, #312e81 0%, #3730a3 42%, #1e1b4b 100%)",
+        ribbon: "#ea580c",
+        jsonFile: "data/books/modern_history.json"
+      },
+      // CORE SUBJECTS (1 Each)
+      {
+        id: "polity",
+        category: "राजव्यवस्था",
+        title: "भारतीय राजव्यवस्था",
+        en: "INDIAN POLITY",
+        edition: "CONSTITUTION EDITION",
+        crest: "⚖️",
+        bg: "linear-gradient(145deg, #0f294a 0%, #1e40af 46%, #081229 100%)",
+        ribbon: "#dc2626",
+        jsonFile: "data/books/polity.json"
+      },
+      {
+        id: "geography",
+        category: "भूगोल",
+        title: "भूगोल",
+        en: "GEOGRAPHY",
+        edition: "INDIA & WORLD ATLAS",
+        crest: "🌍",
+        bg: "linear-gradient(145deg, #115e59 0%, #0f766e 44%, #042f2e 100%)",
+        ribbon: "#f59e0b",
+        jsonFile: "data/books/geography.json"
+      },
+      {
+        id: "economics",
+        category: "अर्थशास्त्र",
+        title: "अर्थशास्त्र",
+        en: "ECONOMICS",
+        edition: "INDIAN ECONOMY",
+        crest: "📊",
+        bg: "linear-gradient(145deg, #581c87 0%, #6b21a8 44%, #2e1065 100%)",
+        ribbon: "#eab308",
+        jsonFile: "data/books/economics.json"
+      }
+    ];
+
+    const STORAGE_BOOKMARKS = "gs_master_book_marks_v1";
+    const STORAGE_HIGHLIGHTS = "gs_master_book_hl_v1";
+    const STORAGE_SOUND = "gs_master_book_sound_v1";
+
+    // ================= APP STATE =================
+    let activeCat = "सभी";
+    let bookDataCache = {}; // { bookId: { chapters: [...] } }
+    let chapterCache = {};  // { "bookId::chId": [pages...] }
+    let currentBook = null;
+    let currentChapter = null;
+    let currentPages = [];
+    let currentPageIdx = 0;
+
+    let soundEnabled = localStorage.getItem(STORAGE_SOUND) !== "off";
+    let highlightMode = false;
+    let nightPaper = false;
+    let largeFont = false;
+    let isSpeaking = false;
+    let isAnimatingFlip = false;
+    let audioCtx = null;
+
+    let bookmarks = {};
+    let highlights = {};
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function loadUserBookPrefs() {
+      try { bookmarks = JSON.parse(localStorage.getItem(STORAGE_BOOKMARKS) || "{}") || {}; } catch { bookmarks = {}; }
+      try { highlights = JSON.parse(localStorage.getItem(STORAGE_HIGHLIGHTS) || "{}") || {}; } catch { highlights = {}; }
+      updateSoundButtonUI();
+    }
+
+    // ================= 3-PHASE REALISTIC SLOW PAPER-TURN SOUND (0.76s) =================
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playRealisticPaperSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const dur = 0.76;
+      const sampleRate = ctx.sampleRate;
+      const len = Math.floor(sampleRate * dur);
+      const buffer = ctx.createBuffer(1, len, sampleRate);
+      const data = buffer.getChannelData(0);
+
+      // Generate warm pink/brown organic paper noise
+      let b0 = 0, b1 = 0, b2 = 0, last = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + w * 0.029;
+        b1 = 0.985 * b1 + w * 0.032;
+        b2 = 0.950 * b2 + w * 0.048;
+        const pink = (b0 + b1 + b2 + w * 0.015) * 0.65;
+        last = (last + 0.04 * pink) / 1.04;
+        // Blend crisp fiber texture + warm body
+        data[i] = pink * 0.55 + last * 1.4;
+      }
+
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+
+      // Sweeping bandpass filter simulating paper lifting -> arcing -> landing
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.Q.setValueAtTime(1.15, now);
+      filter.frequency.setValueAtTime(1450, now);
+      filter.frequency.exponentialRampToValueAtTime(620, now + 0.24);
+      filter.frequency.exponentialRampToValueAtTime(980, now + 0.52);
+      filter.frequency.exponentialRampToValueAtTime(340, now + dur);
+
+      const gain = ctx.createGain();
+      // Phase 1: Soft finger lift (0 -> 0.16s)
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.09);
+      gain.gain.linearRampToValueAtTime(0.11, now + 0.19);
+      // Phase 2: Slow paper arc swoosh (0.19 -> 0.54s)
+      gain.gain.linearRampToValueAtTime(0.28, now + 0.36);
+      gain.gain.linearRampToValueAtTime(0.16, now + 0.54);
+      // Phase 3: Gentle settle thump on opposite stack (0.54 -> 0.76s)
+      gain.gain.linearRampToValueAtTime(0.21, now + 0.60);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(now);
+      src.stop(now + dur);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem(STORAGE_SOUND, soundEnabled ? "on" : "off");
+      updateSoundButtonUI();
+      if (soundEnabled) playRealisticPaperSound();
+    }
+
+    function updateSoundButtonUI() {
+      const btn = document.getElementById("btnSoundGlobal");
+      if (btn) btn.textContent = soundEnabled ? "🔊 Sound" : "🔇 Muted";
+    }
+
+    // ================= FETCH EXTERNAL SUBJECT BOOK JSONs =================
+    async function fetchBookJson(book) {
+      if (bookDataCache[book.id]) return bookDataCache[book.id];
+      const candidates = [book.jsonFile, `./${book.jsonFile}`, `${book.id}.json`];
+      for (const path of candidates) {
+        try {
+          const res = await fetch(path, { cache: "no-store" });
+          if (res.ok) {
+            const json = await res.json();
+            const chapters = normalizeChapters(json);
+            bookDataCache[book.id] = { chapters };
+            return bookDataCache[book.id];
+          }
+        } catch {}
+      }
+      bookDataCache[book.id] = { chapters: [] };
+      return bookDataCache[book.id];
+    }
+
+    function normalizeChapters(raw) {
+      if (!raw) return [];
+      const arr = Array.isArray(raw) ? raw : (raw.chapters || raw.topics || []);
+      return arr.map((ch, idx) => ({
+        id: ch.id || `ch-${idx + 1}`,
+        num: ch.num || ch.lec || `अध्याय ${String(idx + 1).padStart(2, "0")}`,
+        title: ch.title || `Chapter ${idx + 1}`,
+        subtitle: ch.subtitle || ch.sub || "",
+        file: ch.file || "",
+        pages: Array.isArray(ch.pages) ? ch.pages : [],
+        pageCount: Array.isArray(ch.pages) && ch.pages.length ? ch.pages.length : (Number(ch.pageCount) || 0)
+      }));
+    }
+
+    async function loadChapterPages(book, chapter) {
+      const key = `${book.id}::${chapter.id}`;
+      if (chapterCache[key]) return chapterCache[key];
+      if (chapter.pages && chapter.pages.length) {
+        chapterCache[key] = chapter.pages;
+        return chapter.pages;
+      }
+      if (chapter.file) {
+        const candidates = [chapter.file, `./${chapter.file}`];
+        for (const path of candidates) {
+          try {
+            const res = await fetch(path, { cache: "no-store" });
+            if (res.ok) {
+              const json = await res.json();
+              const pages = Array.isArray(json) ? json : (json.pages || []);
+              if (pages.length) {
+                chapter.pages = pages;
+                chapter.pageCount = pages.length;
+                chapterCache[key] = pages;
+                return pages;
+              }
+            }
+          } catch {}
+        }
+      }
+      return [];
+    }
+
+    // ================= VIEW 1: HARDCOVER SHELF =================
+    function renderCatPills() {
+      const cats = ["सभी", "विज्ञान", "इतिहास", "राजव्यवस्था", "भूगोल", "अर्थशास्त्र"];
+      document.getElementById("catPills").innerHTML = cats.map(c => {
+        const on = c === activeCat;
+        const cnt = c === "सभी" ? BOOKS_CATALOG.length : BOOKS_CATALOG.filter(b => b.category === c).length;
+        return `
+          <button onclick="selectCat('${c}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${
+            on ? 'bg-blue-600 text-white border-blue-700 shadow-sm' : 'bg-white border-blue-200 text-slate-700 hover:border-blue-400'
+          }">${c} <span class="opacity-75">(${cnt})</span></button>`;
+      }).join("");
+    }
+
+    function selectCat(c) {
+      activeCat = c;
+      renderCatPills();
+      renderShelf();
+    }
+
+    function buildHardcoverMarkup(b, compact = false) {
+      const cached = bookDataCache[b.id];
+      const chCount = cached ? cached.chapters.length : null;
+      const statusBadge = chCount === null
+        ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-white/15 text-amber-200 border border-amber-300/30">Checking...</span>`
+        : chCount > 0
+          ? `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-100 border border-emerald-300/40">✓ ${chCount} ${chCount === 1 ? 'Chapter' : 'Chapters'}</span>`
+          : `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-white/10 text-amber-100/85 border border-amber-300/25">Ready</span>`;
+
+      const heightCls = compact ? "h-[205px] w-[150px]" : "h-[245px] sm:h-[285px] w-full";
+      return `
+        <div class="hardcover-book leather-texture ${heightCls} text-white select-none relative flex flex-col justify-between p-3 sm:p-4 pl-7 sm:pl-8" style="background-color:#0f172a; background-image: ${b.bg};">
+          <!-- Raised Leather Spine & Gold Ribs -->
+          <div class="book-spine-band">
+            <span class="spine-rib" style="top:14%"></span>
+            <span class="spine-rib" style="top:20%"></span>
+            <span class="spine-rib" style="bottom:20%"></span>
+            <span class="spine-rib" style="bottom:14%"></span>
+          </div>
+
+          <!-- Inner Double Gold Foil Frame -->
+          <div class="gold-frame relative flex-1 rounded-lg p-2.5 sm:p-3.5 flex flex-col items-center justify-between text-center">
+            <!-- Top Edition Header -->
+            <div class="w-full">
+              <div class="font-foil text-[8px] sm:text-[9px] font-bold tracking-[0.18em] text-amber-200/90 uppercase truncate">${escapeHtml(b.edition)}</div>
+              <div class="w-10 h-[1.5px] mx-auto mt-1.5 bg-gradient-to-r from-transparent via-amber-300 to-transparent"></div>
+            </div>
+
+            <!-- Center Embossed Crest + Title -->
+            <div class="my-auto py-1">
+              <div class="w-11 h-11 sm:w-14 sm:h-14 mx-auto mb-2 rounded-full flex items-center justify-center text-2xl sm:text-3xl border-2 border-amber-300/70 bg-black/25 shadow-inner">
+                ${b.crest}
+              </div>
+              <h2 class="font-book-serif font-extrabold ${compact ? 'text-sm' : 'text-base sm:text-xl'} leading-snug gold-text">
+                ${escapeHtml(b.title)}
+              </h2>
+              <div class="font-foil text-[8px] sm:text-[10px] font-bold tracking-[0.16em] text-amber-100/80 mt-0.5 uppercase truncate">
+                ${escapeHtml(b.en)}
+              </div>
+            </div>
+
+            <!-- Bottom Brand & Status -->
+            <div class="w-full space-y-1">
+              ${compact ? '' : `<div>${statusBadge}</div>`}
+              <div class="font-foil text-[8px] tracking-[0.2em] text-amber-200/75 font-bold">GS MASTER</div>
+            </div>
+          </div>
+
+          <!-- Silk Ribbon Bookmark -->
+          <div class="silk-ribbon" style="background:${b.ribbon};"></div>
+        </div>`;
+    }
+
+    function renderShelf() {
+      const q = (document.getElementById("shelfSearch").value || "").trim().toLowerCase();
+      const list = BOOKS_CATALOG.filter(b => {
+        if (activeCat !== "सभी" && b.category !== activeCat) return false;
+        if (!q) return true;
+        return `${b.title} ${b.en} ${b.category} ${b.edition}`.toLowerCase().includes(q);
+      });
+
+      const grid = document.getElementById("booksGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full surface-card rounded-3xl p-10 text-center text-sm font-bold text-slate-500">कोई किताब नहीं मिली</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(b => `
+        <div class="book-card-wrap pr-3" onclick="openBookToc('${b.id}')">
+          ${buildHardcoverMarkup(b, false)}
+        </div>
+      `).join("");
+    }
+
+    function showShelf() {
+      stopSpeech();
+      document.getElementById("shelfView").classList.remove("hidden");
+      document.getElementById("tocView").classList.add("hidden");
+      document.getElementById("readerView").classList.add("hidden");
+      renderShelf();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ================= VIEW 2: BOOK TABLE OF CONTENTS =================
+    async function openBookToc(bookId) {
+      const book = BOOKS_CATALOG.find(b => b.id === bookId);
+      if (!book) return;
+      currentBook = book;
+
+      document.getElementById("shelfView").classList.add("hidden");
+      document.getElementById("readerView").classList.add("hidden");
+      document.getElementById("tocView").classList.remove("hidden");
+      document.getElementById("tocJsonPathBadge").textContent = book.jsonFile;
+      document.getElementById("tocChapterList").innerHTML = `<div class="surface-card rounded-2xl p-8 text-center text-xs font-bold text-slate-500">अध्याय लोड हो रहे हैं...</div>`;
+
+      trackBookActivity("book", `किताब खोली: ${book.title} (${book.en})`);
+
+      const data = await fetchBookJson(book);
+      const chapters = data.chapters || [];
+      const totalPages = chapters.reduce((s, c) => s + (c.pageCount || c.pages.length || 0), 0);
+
+      document.getElementById("tocBookHero").innerHTML = `
+        <div class="shrink-0 pr-2">${buildHardcoverMarkup(book, true)}</div>
+        <div class="flex-1 text-center sm:text-left min-w-0">
+          <span class="inline-block text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 mb-2">${escapeHtml(book.category)} • ${escapeHtml(book.edition)}</span>
+          <h2 class="font-book-serif font-extrabold text-xl sm:text-2xl text-slate-900 leading-tight">${escapeHtml(book.title)}</h2>
+          <p class="text-xs font-semibold text-slate-500 mt-1">${escapeHtml(book.en)} — GS Master Collector Edition</p>
+          <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-3.5">
+            <span class="text-xs font-extrabold px-3 py-1 rounded-xl bg-blue-50 text-blue-700 border border-blue-200">📑 ${chapters.length} Chapters</span>
+            ${totalPages ? `<span class="text-xs font-extrabold px-3 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200">📄 ${totalPages} Pages</span>` : ''}
+          </div>
+          ${chapters.length ? `
+            <button onclick="openChapterReader('${escapeHtml(chapters[0].id)}')" class="duo-btn mt-4 px-5 py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs sm:text-sm font-extrabold">
+              📖 पहला अध्याय पढ़ना शुरू करें →
+            </button>` : ''}
+        </div>
+      `;
+
+      document.getElementById("tocChapterCount").textContent = `${chapters.length} अध्याय उपलब्ध`;
+
+      if (!chapters.length) {
+        document.getElementById("tocChapterList").innerHTML = `
+          <div class="surface-card rounded-3xl p-8 text-center space-y-2">
+            <div class="text-4xl">${book.crest}</div>
+            <h4 class="font-extrabold text-base text-slate-900">${escapeHtml(book.title)} — अध्याय जल्द ही जुड़ेंगे</h4>
+            <p class="text-xs font-medium text-slate-500 max-w-md mx-auto leading-relaxed">
+              इस किताब के अध्याय अलग JSON फाइल <code class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-bold">${escapeHtml(book.jsonFile)}</code> से अपने आप लोड होंगे। जैसे ही आप अध्याय JSON अपलोड करेंगे, यहाँ पूरी विषय-सूची और 3D पेज-फ्लिप रीडर तुरंत चालू हो जाएगा।
+            </p>
+          </div>`;
+        return;
+      }
+
+      document.getElementById("tocChapterList").innerHTML = chapters.map((ch, idx) => `
+        <div onclick="openChapterReader('${escapeHtml(ch.id)}')" class="surface-card rounded-2xl p-4 sm:p-5 shadow-sm hover:border-blue-400 hover:shadow-md transition cursor-pointer flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
+              ${String(idx + 1).padStart(2, "0")}
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-extrabold text-blue-600">${escapeHtml(ch.num)}</div>
+              <h4 class="font-book-serif font-extrabold text-sm sm:text-base text-slate-900 truncate">${escapeHtml(ch.title)}</h4>
+              ${ch.subtitle ? `<p class="text-xs font-medium text-slate-500 truncate mt-0.5">${escapeHtml(ch.subtitle)}</p>` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            ${ch.pageCount ? `<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">${ch.pageCount} पेजेज़</span>` : ''}
+            <span class="text-blue-600 font-extrabold text-base">→</span>
+          </div>
+        </div>
+      `).join("");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ================= VIEW 3: 3D BOOK READER & PAGE RENDERING =================
+    async function openChapterReader(chapterId) {
+      if (!currentBook) return;
+      const data = await fetchBookJson(currentBook);
+      const ch = (data.chapters || []).find(c => c.id === chapterId);
+      if (!ch) return;
+
+      const pages = await loadChapterPages(currentBook, ch);
+      if (!pages.length) {
+        alert("इस अध्याय के पेज अभी लोड नहीं हो सके। कृपया JSON फाइल चेक करें।");
+        return;
+      }
+
+      currentChapter = ch;
+      currentPages = pages;
+      currentPageIdx = 0;
+
+      document.getElementById("tocView").classList.add("hidden");
+      document.getElementById("readerView").classList.remove("hidden");
+      document.getElementById("rdChapterTitle").textContent = `${ch.num}: ${ch.title}`;
+      document.getElementById("rdBookSub").textContent = `${currentBook.title} (${currentBook.en})`;
+
+      trackBookActivity("book", `अध्याय शुरू: ${currentBook.title} — ${ch.num}: ${ch.title}`);
+      renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeReaderToToc() {
+      stopSpeech();
+      document.getElementById("readerView").classList.add("hidden");
+      document.getElementById("tocView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getPageKey(idx) {
+      return `${currentBook ? currentBook.id : 'b'}::${currentChapter ? currentChapter.id : 'c'}::${idx}`;
+    }
+
+    function buildPageHtml(pageIdx) {
+      const p = currentPages[pageIdx];
+      if (!p) return "";
+      const pKey = getPageKey(pageIdx);
+      const hlSet = new Set(highlights[pKey] || []);
+      const isMarked = Boolean(bookmarks[pKey]);
+
+      // Header strip inside book page
+      const runningHeader = `
+        <div class="flex items-center justify-between gap-2 pb-2.5 mb-4 border-b border-amber-900/15 text-[10px] sm:text-[11px] font-extrabold tracking-wide opacity-70">
+          <span class="truncate">${escapeHtml(currentBook.title)} • ${escapeHtml(currentChapter.num)}</span>
+          <span class="shrink-0 flex items-center gap-1">${isMarked ? '🔖 ' : ''}${escapeHtml(p.tag || `पृष्ठ ${pageIdx + 1}`)}</span>
+        </div>`;
+
+      let bodyHtml = "";
+
+      // Special Chapter Cover Page
+      if (p.type === "cover") {
+        bodyHtml = `
+          <div class="flex-1 flex flex-col items-center justify-center text-center py-6 px-2">
+            <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border-2 border-amber-500/40 flex items-center justify-center text-3xl mb-4">
+              ${escapeHtml(p.icon || currentBook.crest)}
+            </div>
+            <div class="text-xs font-extrabold uppercase tracking-widest text-blue-600 mb-1">${escapeHtml(currentChapter.num)}</div>
+            <h2 class="font-book-serif font-extrabold text-2xl sm:text-3xl leading-snug mb-2">${escapeHtml(p.title || currentChapter.title)}</h2>
+            ${p.subtitle ? `<p class="text-xs sm:text-sm font-semibold opacity-75 max-w-md mb-5">${escapeHtml(p.subtitle)}</p>` : ''}
+            <div class="w-24 h-1 rounded-full bg-gradient-to-r from-transparent via-amber-500 to-transparent mb-5"></div>
+            ${Array.isArray(p.highlights) && p.highlights.length ? `
+              <div class="w-full max-w-md text-left p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-1.5">
+                <div class="text-[11px] font-extrabold text-amber-800 uppercase tracking-wider mb-1">📌 इस अध्याय में आप पढ़ेंगे:</div>
+                ${p.highlights.map(h => `<div class="text-xs sm:text-sm font-semibold flex items-start gap-2"><span class="text-amber-600">✦</span><span>${escapeHtml(h)}</span></div>`).join("")}
+              </div>` : ''}
+          </div>`;
+      } else {
+        // Content Page (supports blocks array OR plain title/html/quiz)
+        let blocksHtml = "";
+        if (p.title) {
+          blocksHtml += `<h2 class="font-book-serif font-extrabold text-lg sm:text-xl mb-3 pb-1.5 border-b-2 border-blue-600/25 text-blue-700">${escapeHtml(p.title)}</h2>`;
+        }
+
+        const blocks = Array.isArray(p.blocks) ? p.blocks : [];
+        blocks.forEach((blk, bIdx) => {
+          const hlCls = `hl-block ${hlSet.has(bIdx) ? 'hl-active' : ''}`;
+          const hlAttr = `data-bidx="${bIdx}" onclick="onBlockTap(event, ${pageIdx}, ${bIdx})"`;
+
+          if (blk.type === "heading") {
+            blocksHtml += `<h3 ${hlAttr} class="${hlCls} font-book-serif font-extrabold text-base mt-3.5 mb-1.5 px-1.5 py-0.5 text-indigo-800">${escapeHtml(blk.text)}</h3>`;
+          } else if (blk.type === "paragraph") {
+            blocksHtml += `<p ${hlAttr} class="${hlCls} pg-body text-xs sm:text-sm leading-relaxed font-medium mb-2.5 px-2 py-1">${escapeHtml(blk.text)}</p>`;
+          } else if (blk.type === "bullets") {
+            blocksHtml += `<ul class="space-y-1.5 mb-3">` +
+              (blk.items || []).map((it, iIdx) => {
+                const subId = `b${bIdx}_${iIdx}`;
+                const subHl = hlSet.has(subId) ? "hl-active" : "";
+                return `<li onclick="onBlockTap(event, ${pageIdx}, '${subId}')" class="hl-block ${subHl} pg-body text-xs sm:text-sm leading-relaxed font-medium flex items-start gap-2 px-2 py-1"><span class="text-blue-600 font-extrabold mt-0.5">•</span><span>${escapeHtml(it)}</span></li>`;
+              }).join("") + `</ul>`;
+          } else if (blk.type === "table") {
+            blocksHtml += `
+              <div class="overflow-x-auto mb-3.5 rounded-xl border border-amber-900/20">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-blue-600 text-white">
+                      ${(blk.headers || []).map(h => `<th class="px-3 py-2 font-extrabold">${escapeHtml(h)}</th>`).join("")}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-amber-900/10">
+                    ${(blk.rows || []).map((row, rIdx) => `
+                      <tr class="${rIdx % 2 ? 'bg-amber-500/5' : ''}">
+                        ${row.map((cell, cIdx) => `<td class="px-3 py-2 ${cIdx === 0 ? 'font-extrabold' : 'font-medium'}">${escapeHtml(cell)}</td>`).join("")}
+                      </tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>`;
+          } else if (blk.type === "callout" || blk.type === "trick") {
+            const isTrick = blk.type === "trick";
+            blocksHtml += `
+              <div ${hlAttr} class="${hlCls} mb-3 p-3.5 rounded-2xl border-l-4 ${isTrick ? 'bg-amber-500/15 border-l-amber-500' : 'bg-blue-500/10 border-l-blue-600'}">
+                ${blk.title ? `<div class="text-xs font-extrabold mb-1 ${isTrick ? 'text-amber-800' : 'text-blue-700'}">${isTrick ? '💡 ' : '📌 '}${escapeHtml(blk.title)}</div>` : ''}
+                <div class="pg-body text-xs sm:text-sm font-semibold leading-relaxed">${escapeHtml(blk.text)}</div>
+              </div>`;
+          } else if (blk.type === "diagram" && blk.svg) {
+            blocksHtml += `<div class="my-3 p-3 rounded-2xl bg-white/80 border border-amber-900/15 overflow-x-auto">${blk.svg}</div>`;
+          } else if (blk.type === "quiz" && Array.isArray(blk.questions)) {
+            blocksHtml += `<div class="space-y-3 mt-2">` +
+              blk.questions.map((q, qIdx) => `
+                <div class="p-3.5 rounded-2xl border border-blue-200 bg-white/85 text-slate-900">
+                  <div class="font-extrabold text-xs sm:text-sm mb-2">${qIdx + 1}. ${escapeHtml(q.q)}</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    ${(q.options || []).map((opt, oIdx) => `
+                      <button type="button" onclick="answerBookQuiz(event, this, ${oIdx}, ${q.ans}, '${escapeHtml(q.exp || '')}')" class="bq-opt text-left px-3 py-2 rounded-xl border border-blue-100 bg-blue-50/40 hover:border-blue-400 text-xs font-bold transition">
+                        ${String.fromCharCode(65 + oIdx)}. ${escapeHtml(opt)}
+                      </button>`).join("")}
+                  </div>
+                  <div class="bq-fb hidden mt-2 text-[11px] font-bold p-2 rounded-lg"></div>
+                </div>`).join("") + `</div>`;
+          }
+        });
+
+        bodyHtml = `<div class="flex-1">${blocksHtml}</div>`;
+      }
+
+      const runningFooter = `
+        <div class="pt-3 mt-4 border-t border-amber-900/15 flex items-center justify-between text-[11px] font-extrabold opacity-65">
+          <span>GS Master AI Book</span>
+          <span>— ${pageIdx + 1} / ${currentPages.length} —</span>
+        </div>`;
+
+      return runningHeader + bodyHtml + runningFooter;
+    }
+
+    function renderCurrentPage() {
+      stopSpeech();
+      const activeEl = document.getElementById("activePage");
+      const underEl = document.getElementById("underPage");
+
+      activeEl.innerHTML = buildPageHtml(currentPageIdx);
+      underEl.innerHTML = "";
+      applyPaperClasses();
+
+      // Update counters & progress
+      const total = currentPages.length;
+      document.getElementById("rdPageBadge").textContent = `Page ${currentPageIdx + 1} / ${total}`;
+      document.getElementById("rdProgressFill").style.width = `${((currentPageIdx + 1) / total) * 100}%`;
+
+      document.getElementById("btnPrevPage").disabled = currentPageIdx === 0;
+      document.getElementById("btnPrevPage").style.opacity = currentPageIdx === 0 ? "0.45" : "1";
+      document.getElementById("btnNextPage").disabled = currentPageIdx === total - 1;
+      document.getElementById("btnNextPage").style.opacity = currentPageIdx === total - 1 ? "0.45" : "1";
+
+      const isMarked = Boolean(bookmarks[getPageKey(currentPageIdx)]);
+      const bmBtn = document.getElementById("btnBookmark");
+      bmBtn.className = isMarked
+        ? "px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-amber-500 text-white border-amber-600"
+        : "px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700";
+    }
+
+    function applyPaperClasses() {
+      const cls = nightPaper ? "paper-surface-dark" : "paper-surface";
+      ["activePage", "underPage", "flipFront"].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove("paper-surface", "paper-surface-dark");
+        el.classList.add(cls);
+      });
+      document.getElementById("bookStage").classList.toggle("hl-mode", highlightMode);
+      document.getElementById("bookStage").classList.toggle("reader-lg", largeFont);
+    }
+
+    // ================= SLOW 3D PAGE-TURN ENGINE (BUTTON + HAND DRAG) =================
+    function turnPage(dir) {
+      if (isAnimatingFlip) return;
+      const targetIdx = currentPageIdx + dir;
+      if (targetIdx < 0 || targetIdx >= currentPages.length) return;
+
+      isAnimatingFlip = true;
+      playRealisticPaperSound();
+
+      const leaf = document.getElementById("flipLeaf");
+      const front = document.getElementById("flipFront");
+      const shadow = document.getElementById("flipShadow");
+      const under = document.getElementById("underPage");
+      const active = document.getElementById("activePage");
+
+      leaf.classList.remove("animating", "hidden");
+      if (dir > 0) {
+        // Turning forward: current page lifts from right (0deg -> -180deg), revealing target underneath
+        front.innerHTML = buildPageHtml(currentPageIdx);
+        under.innerHTML = buildPageHtml(targetIdx);
+        active.style.visibility = "hidden";
+        leaf.style.transform = "rotateY(0deg)";
+        shadow.style.opacity = "0.2";
+        void leaf.offsetWidth;
+        leaf.classList.add("animating");
+        leaf.style.transform = "rotateY(-180deg)";
+        shadow.style.opacity = "0.85";
+      } else {
+        // Turning backward: target page comes back from left (-180deg -> 0deg)
+        front.innerHTML = buildPageHtml(targetIdx);
+        under.innerHTML = buildPageHtml(currentPageIdx);
+        active.style.visibility = "hidden";
+        leaf.style.transform = "rotateY(-180deg)";
+        shadow.style.opacity = "0.85";
+        void leaf.offsetWidth;
+        leaf.classList.add("animating");
+        leaf.style.transform = "rotateY(0deg)";
+        shadow.style.opacity = "0.1";
+      }
+
+      setTimeout(() => {
+        currentPageIdx = targetIdx;
+        leaf.classList.remove("animating");
+        leaf.classList.add("hidden");
+        leaf.style.transform = "";
+        active.style.visibility = "visible";
+        renderCurrentPage();
+        isAnimatingFlip = false;
+      }, 940);
+    }
+
+    // Interactive Hand-Drag / Touch-Swipe Page Flip
+    (function setupHandDragFlip() {
+      const stage = document.getElementById("bookStage");
+      let dragging = false;
+      let startX = 0, startY = 0, dragDir = 0, progress = 0;
+
+      function onStart(clientX, clientY, target) {
+        if (isAnimatingFlip || !currentPages.length) return;
+        if (target && target.closest("button, a, input")) return;
+        if (highlightMode) return;
+        dragging = true;
+        startX = clientX;
+        startY = clientY;
+        dragDir = 0;
+        progress = 0;
+      }
+
+      function onMove(clientX, clientY) {
+        if (!dragging) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+
+        if (!dragDir) {
+          if (Math.abs(dx) < 12) return;
+          if (Math.abs(dy) > Math.abs(dx) * 1.15) {
+            dragging = false;
+            return;
+          }
+          // Swipe left -> next page (+1); swipe right -> prev page (-1)
+          const wantedDir = dx < 0 ? 1 : -1;
+          const targetIdx = currentPageIdx + wantedDir;
+          if (targetIdx < 0 || targetIdx >= currentPages.length) {
+            dragging = false;
+            return;
+          }
+          dragDir = wantedDir;
+
+          const leaf = document.getElementById("flipLeaf");
+          const front = document.getElementById("flipFront");
+          const under = document.getElementById("underPage");
+          const active = document.getElementById("activePage");
+          leaf.classList.remove("animating", "hidden");
+          active.style.visibility = "hidden";
+
+          if (dragDir > 0) {
+            front.innerHTML = buildPageHtml(currentPageIdx);
+            under.innerHTML = buildPageHtml(targetIdx);
+          } else {
+            front.innerHTML = buildPageHtml(targetIdx);
+            under.innerHTML = buildPageHtml(currentPageIdx);
+          }
+        }
+
+        const w = Math.max(260, stage.clientWidth || 340);
+        const leaf = document.getElementById("flipLeaf");
+        const shadow = document.getElementById("flipShadow");
+
+        if (dragDir > 0) {
+          progress = Math.max(0, Math.min(1, -dx / (w * 0.78)));
+          const deg = -180 * progress;
+          leaf.style.transform = `rotateY(${deg}deg)`;
+          shadow.style.opacity = String((0.15 + progress * 0.75).toFixed(2));
+        } else {
+          progress = Math.max(0, Math.min(1, dx / (w * 0.78)));
+          const deg = -180 * (1 - progress);
+          leaf.style.transform = `rotateY(${deg}deg)`;
+          shadow.style.opacity = String((0.85 - progress * 0.7).toFixed(2));
+        }
+      }
+
+      function onEnd() {
+        if (!dragging) return;
+        dragging = false;
+        if (!dragDir) return;
+
+        isAnimatingFlip = true;
+        const leaf = document.getElementById("flipLeaf");
+        const shadow = document.getElementById("flipShadow");
+        const active = document.getElementById("activePage");
+        const commit = progress > 0.22;
+
+        leaf.classList.add("animating");
+        if (commit) {
+          playRealisticPaperSound();
+          leaf.style.transform = dragDir > 0 ? "rotateY(-180deg)" : "rotateY(0deg)";
+          shadow.style.opacity = dragDir > 0 ? "0.85" : "0.05";
+        } else {
+          leaf.style.transform = dragDir > 0 ? "rotateY(0deg)" : "rotateY(-180deg)";
+          shadow.style.opacity = "0";
+        }
+
+        const finalDir = dragDir;
+        setTimeout(() => {
+          if (commit) currentPageIdx += finalDir;
+          leaf.classList.remove("animating");
+          leaf.classList.add("hidden");
+          leaf.style.transform = "";
+          active.style.visibility = "visible";
+          renderCurrentPage();
+          isAnimatingFlip = false;
+        }, 720);
+      }
+
+      stage.addEventListener("touchstart", e => {
+        if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
+      }, { passive: true });
+      stage.addEventListener("touchmove", e => {
+        if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      stage.addEventListener("touchend", onEnd);
+
+      stage.addEventListener("mousedown", e => onStart(e.clientX, e.clientY, e.target));
+      window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", onEnd);
+    })();
+
+    // ================= STUDY TOOLS: HIGHLIGHTER, BOOKMARK, READ-ALOUD, QUIZ =================
+    function toggleHighlightMode() {
+      highlightMode = !highlightMode;
+      const btn = document.getElementById("btnHighlight");
+      btn.className = highlightMode
+        ? "px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-amber-400 text-slate-950 border-amber-500 shadow-sm"
+        : "px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700";
+      document.getElementById("rdHighlightHint").textContent = highlightMode
+        ? "🖍️ Highlight Mode ON — किसी भी लाइन पर टैप करें"
+        : "Swipe or Tap Arrows";
+      applyPaperClasses();
+    }
+
+    function onBlockTap(event, pageIdx, blockId) {
+      if (!highlightMode) return;
+      event.stopPropagation();
+      const key = getPageKey(pageIdx);
+      const arr = Array.isArray(highlights[key]) ? highlights[key] : [];
+      const pos = arr.indexOf(blockId);
+      if (pos >= 0) arr.splice(pos, 1);
+      else arr.push(blockId);
+      highlights[key] = arr;
+      try { localStorage.setItem(STORAGE_HIGHLIGHTS, JSON.stringify(highlights)); } catch {}
+      renderCurrentPage();
+    }
+
+    function toggleBookmark() {
+      const key = getPageKey(currentPageIdx);
+      if (bookmarks[key]) {
+        delete bookmarks[key];
+      } else {
+        bookmarks[key] = {
+          book: currentBook.title,
+          chapter: currentChapter.title,
+          page: currentPageIdx + 1,
+          ts: Date.now()
+        };
+        trackBookActivity("book", `बुकमार्क सेव किया: ${currentBook.title} (${currentChapter.num} • Page ${currentPageIdx + 1})`);
+      }
+      try { localStorage.setItem(STORAGE_BOOKMARKS, JSON.stringify(bookmarks)); } catch {}
+      renderCurrentPage();
+    }
+
+    function togglePaperTheme() {
+      nightPaper = !nightPaper;
+      document.getElementById("btnPaperTheme").textContent = nightPaper ? "☀️" : "🌙";
+      applyPaperClasses();
+    }
+
+    function toggleFontSize() {
+      largeFont = !largeFont;
+      const btn = document.getElementById("btnFontSz");
+      btn.className = largeFont
+        ? "px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-blue-600 text-white border-blue-700"
+        : "px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700";
+      applyPaperClasses();
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+      isSpeaking = false;
+      const btn = document.getElementById("btnSpeak");
+      if (btn) btn.className = "px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700";
+    }
+
+    function toggleReadAloud() {
+      if (!("speechSynthesis" in window)) {
+        alert("इस ब्राउज़र में Read Aloud उपलब्ध नहीं है।");
+        return;
+      }
+      if (isSpeaking) {
+        stopSpeech();
+        return;
+      }
+      const text = (document.getElementById("activePage").innerText || "").trim();
+      if (!text) return;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "hi-IN";
+      utter.rate = 0.95;
+      utter.onend = () => stopSpeech();
+      utter.onerror = () => stopSpeech();
+      isSpeaking = true;
+      document.getElementById("btnSpeak").className = "px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-emerald-600 text-white border-emerald-700";
+      window.speechSynthesis.speak(utter);
+    }
+
+    function answerBookQuiz(event, btn, chosen, ans, exp) {
+      event.stopPropagation();
+      const card = btn.closest(".p-3\\.5");
+      if (!card || card.dataset.locked) return;
+      card.dataset.locked = "1";
+
+      const opts = card.querySelectorAll(".bq-opt");
+      opts.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === ans) {
+          b.className = "bq-opt text-left px-3 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 text-xs font-extrabold";
+        } else if (idx === chosen) {
+          b.className = "bq-opt text-left px-3 py-2 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-800 text-xs font-extrabold";
+        } else {
+          b.style.opacity = "0.55";
+        }
+      });
+
+      const fb = card.querySelector(".bq-fb");
+      const right = chosen === ans;
+      fb.className = `bq-fb mt-2 text-[11px] font-bold p-2.5 rounded-xl ${right ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'}`;
+      fb.textContent = (right ? "✅ सही उत्तर! " : "❌ गलत — ") + (exp || "");
+    }
+
+    function openPageIndexModal() {
+      const list = document.getElementById("pageIndexList");
+      list.innerHTML = currentPages.map((p, idx) => {
+        const on = idx === currentPageIdx;
+        const marked = Boolean(bookmarks[getPageKey(idx)]);
+        return `
+          <button onclick="jumpToPage(${idx})" class="w-full text-left p-3 rounded-2xl border flex items-center justify-between gap-2 transition ${
+            on ? 'bg-blue-600 text-white border-blue-700' : 'bg-blue-50/40 border-blue-100 text-slate-800 hover:border-blue-400'
+          }">
+            <div class="min-w-0">
+              <div class="text-[10px] font-extrabold opacity-80">Page ${idx + 1}</div>
+              <div class="text-xs font-extrabold truncate">${escapeHtml(p.title || p.tag || `पृष्ठ ${idx + 1}`)}</div>
+            </div>
+            <span class="text-xs shrink-0">${marked ? '🔖' : ''}</span>
+          </button>`;
+      }).join("");
+      document.getElementById("pageIndexModal").classList.remove("hidden");
+    }
+
+    function closePageIndexModal() {
+      document.getElementById("pageIndexModal").classList.add("hidden");
+    }
+
+    function jumpToPage(idx) {
+      closePageIndexModal();
+      if (idx === currentPageIdx) return;
+      currentPageIdx = idx;
+      playRealisticPaperSound();
+      renderCurrentPage();
+    }
+
+    // Keyboard arrow support
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("readerView").classList.contains("hidden")) {
+        if (e.key === "ArrowRight") turnPage(1);
+        else if (e.key === "ArrowLeft") turnPage(-1);
+      }
+    });
+
+    // ================= INIT =================
+    async function initBooksApp() {
+      loadUserBookPrefs();
+      renderCatPills();
+      renderShelf();
+
+      // Quietly fetch chapter counts for all 9 subject JSONs in parallel
+      await Promise.allSettled(BOOKS_CATALOG.map(b => fetchBookJson(b)));
+      if (!document.getElementById("shelfView").classList.contains("hidden")) {
+        renderShelf();
+      }
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    initBooksApp();
+  </script>
+</body>
+</html>
