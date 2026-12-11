@@ -1,0 +1,15 @@
+{
+  "id": "chemistry",
+  "title": "रसायन विज्ञान",
+  "en": "CHEMISTRY",
+  "chapters": [
+    {
+      "id": "ch1-matter",
+      "num": "अध्याय 01",
+      "title": "पदार्थ (Matter)",
+      "subtitle": "ठोस (अक्रिस्टलीय व क्रिस्टलीय), द्रव, गैस, जल का असंगत प्रसार (4°C), प्लाज्मा, BEC (1924–2001 नोबेल) एवं अवस्था परिवर्तन",
+      "pageCount": 8,
+      "file": "data/books/chemistry/ch1.json"
+    }
+  ]
+}
