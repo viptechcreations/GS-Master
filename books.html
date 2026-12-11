@@ -235,6 +235,55 @@
 
     /* Reader Font Size */
     .reader-lg .pg-body { font-size: 1.05rem; line-height: 1.85; }
+
+    /* ================= VIVID PDF NOTES COLOR THEME (Parmar GK 5.0 Palette) ================= */
+    .vivid-page-banner {
+      background: linear-gradient(90deg, #00255b 0%, #072e65 72%, #8f0f18 100%);
+      color: #ffffff;
+      border-bottom: 3px solid #fedb00;
+    }
+    .vivid-heading {
+      background: linear-gradient(90deg, #00255b 0%, #072e65 100%);
+      color: #ffffff;
+      border-left: 4px solid #fedb00;
+    }
+    .vivid-heading-red {
+      background: linear-gradient(90deg, #8f0f18 0%, #cc0000 100%);
+      color: #ffffff;
+      border-left: 4px solid #fedb00;
+    }
+    .vivid-heading-blue {
+      background: linear-gradient(90deg, #1700ac 0%, #00255b 100%);
+      color: #ffffff;
+      border-left: 4px solid #fedb00;
+    }
+    .vivid-heading-ochre {
+      background: linear-gradient(90deg, #9a5b00 0%, #cc7900 100%);
+      color: #ffffff;
+      border-left: 4px solid #fedb00;
+    }
+    .vivid-subhead {
+      color: #cc0000;
+      border-bottom: 2px solid rgba(204, 0, 0, 0.22);
+    }
+    .paper-surface-dark .vivid-subhead {
+      color: #fca5a5;
+      border-bottom-color: rgba(252, 165, 165, 0.25);
+    }
+    .vivid-bold {
+      color: #072e65;
+      font-weight: 800;
+    }
+    .paper-surface-dark .vivid-bold {
+      color: #fde047;
+    }
+    .vivid-key {
+      color: #cc0000;
+      font-weight: 800;
+    }
+    .paper-surface-dark .vivid-key {
+      color: #fb7185;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -730,7 +779,8 @@
         return chapter.pages;
       }
       if (chapter.file) {
-        const candidates = [chapter.file, `./${chapter.file}`];
+        const fname = chapter.file.split("/").pop();
+        const candidates = [chapter.file, `./${chapter.file}`, `data/books/${fname}`, fname];
         for (const path of candidates) {
           try {
             const res = await fetch(path, { cache: "no-store" });
@@ -961,6 +1011,26 @@
       return `${currentBook ? currentBook.id : 'b'}::${currentChapter ? currentChapter.id : 'c'}::${idx}`;
     }
 
+    // Formats **navy bold** and ==red highlight== safely inside book text
+    function formatRichText(str) {
+      let s = escapeHtml(str);
+      s = s.replace(/==(.+?)==/g, '<span class="vivid-key">$1</span>');
+      s = s.replace(/\*\*(.+?)\*\*/g, '<span class="vivid-bold">$1</span>');
+      return s;
+    }
+
+    const VIVID_CARD_THEMES = {
+      navy:    { bg: "#eff6ff", border: "#00255b", headBg: "#00255b", headText: "#ffffff" },
+      crimson: { bg: "#fef2f2", border: "#cc0000", headBg: "#cc0000", headText: "#ffffff" },
+      maroon:  { bg: "#fdf2f4", border: "#8f0f18", headBg: "#8f0f18", headText: "#ffffff" },
+      cobalt:  { bg: "#eef2ff", border: "#1700ac", headBg: "#1700ac", headText: "#ffffff" },
+      ochre:   { bg: "#fffbeb", border: "#cc7900", headBg: "#cc7900", headText: "#ffffff" },
+      cream:   { bg: "#f5f5dd", border: "#00255b", headBg: "#072e65", headText: "#fedb00" },
+      sand:    { bg: "#f7e3c2", border: "#8f0f18", headBg: "#8f0f18", headText: "#fedb00" },
+      sage:    { bg: "#e9f1ca", border: "#15803d", headBg: "#166534", headText: "#ffffff" },
+      blush:   { bg: "#ebd9d0", border: "#9f1239", headBg: "#881337", headText: "#ffffff" }
+    };
+
     function buildPageHtml(pageIdx) {
       const p = currentPages[pageIdx];
       if (!p) return "";
@@ -968,37 +1038,42 @@
       const hlSet = new Set(highlights[pKey] || []);
       const isMarked = Boolean(bookmarks[pKey]);
 
-      // Header strip inside book page
+      // Vivid Top Running Header (Authentic GK 5.0 Royal Navy + Gold Stripe)
       const runningHeader = `
-        <div class="flex items-center justify-between gap-2 pb-2.5 mb-4 border-b border-amber-900/15 text-[10px] sm:text-[11px] font-extrabold tracking-wide opacity-70">
-          <span class="truncate">${escapeHtml(currentBook.title)} • ${escapeHtml(currentChapter.num)}</span>
-          <span class="shrink-0 flex items-center gap-1">${isMarked ? '🔖 ' : ''}${escapeHtml(p.tag || `पृष्ठ ${pageIdx + 1}`)}</span>
+        <div class="vivid-page-banner -mx-5 sm:-mx-8 -mt-5 sm:-mt-8 mb-4 px-5 sm:px-8 pl-7 sm:pl-10 py-2.5 rounded-t-[10px_18px] flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-extrabold tracking-wide">
+          <span class="truncate text-amber-200">${escapeHtml(currentBook.title)} • ${escapeHtml(currentChapter.num)}</span>
+          <span class="shrink-0 px-2 py-0.5 rounded-md bg-white/15 text-white flex items-center gap-1">${isMarked ? '🔖 ' : ''}${escapeHtml(p.tag || `पृष्ठ ${pageIdx + 1}`)}</span>
         </div>`;
 
       let bodyHtml = "";
 
-      // Special Chapter Cover Page
       if (p.type === "cover") {
         bodyHtml = `
-          <div class="flex-1 flex flex-col items-center justify-center text-center py-6 px-2">
-            <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border-2 border-amber-500/40 flex items-center justify-center text-3xl mb-4">
+          <div class="flex-1 flex flex-col items-center justify-center text-center py-5 px-2">
+            <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mb-3 shadow-md border-2 border-amber-400" style="background:linear-gradient(135deg,#00255b,#8f0f18); color:#fedb00;">
               ${escapeHtml(p.icon || currentBook.crest)}
             </div>
-            <div class="text-xs font-extrabold uppercase tracking-widest text-blue-600 mb-1">${escapeHtml(currentChapter.num)}</div>
-            <h2 class="font-book-serif font-extrabold text-2xl sm:text-3xl leading-snug mb-2">${escapeHtml(p.title || currentChapter.title)}</h2>
-            ${p.subtitle ? `<p class="text-xs sm:text-sm font-semibold opacity-75 max-w-md mb-5">${escapeHtml(p.subtitle)}</p>` : ''}
-            <div class="w-24 h-1 rounded-full bg-gradient-to-r from-transparent via-amber-500 to-transparent mb-5"></div>
+            <div class="text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full mb-2" style="background:#00255b; color:#fedb00;">
+              ${escapeHtml(currentChapter.num)}
+            </div>
+            <h2 class="font-book-serif font-extrabold text-2xl sm:text-3xl leading-snug mb-2" style="color:#00255b;">
+              ${escapeHtml(p.title || currentChapter.title)}
+            </h2>
+            ${p.subtitle ? `<p class="text-xs sm:text-sm font-bold text-[#8f0f18] max-w-md mb-4">${escapeHtml(p.subtitle)}</p>` : ''}
+            <div class="w-28 h-1 rounded-full bg-gradient-to-r from-[#00255b] via-[#fedb00] to-[#cc0000] mb-5"></div>
             ${Array.isArray(p.highlights) && p.highlights.length ? `
-              <div class="w-full max-w-md text-left p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-1.5">
-                <div class="text-[11px] font-extrabold text-amber-800 uppercase tracking-wider mb-1">📌 इस अध्याय में आप पढ़ेंगे:</div>
-                ${p.highlights.map(h => `<div class="text-xs sm:text-sm font-semibold flex items-start gap-2"><span class="text-amber-600">✦</span><span>${escapeHtml(h)}</span></div>`).join("")}
+              <div class="w-full max-w-lg text-left p-4 rounded-2xl border-2 space-y-1.5 shadow-sm" style="background:#f5f5dd; border-color:#00255b;">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider mb-1.5 px-2.5 py-1 rounded-lg inline-block" style="background:#00255b; color:#fedb00;">
+                  📌 इस अध्याय के मुख्य विषय
+                </div>
+                ${p.highlights.map(h => `<div class="text-xs sm:text-sm font-bold text-slate-900 flex items-start gap-2"><span style="color:#cc0000;">✦</span><span>${formatRichText(h)}</span></div>`).join("")}
               </div>` : ''}
           </div>`;
       } else {
-        // Content Page (supports blocks array OR plain title/html/quiz)
         let blocksHtml = "";
         if (p.title) {
-          blocksHtml += `<h2 class="font-book-serif font-extrabold text-lg sm:text-xl mb-3 pb-1.5 border-b-2 border-blue-600/25 text-blue-700">${escapeHtml(p.title)}</h2>`;
+          const titleStyle = p.titleColor === "red" ? "vivid-heading-red" : p.titleColor === "blue" ? "vivid-heading-blue" : p.titleColor === "ochre" ? "vivid-heading-ochre" : "vivid-heading";
+          blocksHtml += `<div class="${titleStyle} rounded-xl px-3.5 py-2 mb-3.5 shadow-sm"><h2 class="font-book-serif font-extrabold text-sm sm:text-base leading-snug">${escapeHtml(p.title)}</h2></div>`;
         }
 
         const blocks = Array.isArray(p.blocks) ? p.blocks : [];
@@ -1007,50 +1082,111 @@
           const hlAttr = `data-bidx="${bIdx}" onclick="onBlockTap(event, ${pageIdx}, ${bIdx})"`;
 
           if (blk.type === "heading") {
-            blocksHtml += `<h3 ${hlAttr} class="${hlCls} font-book-serif font-extrabold text-base mt-3.5 mb-1.5 px-1.5 py-0.5 text-indigo-800">${escapeHtml(blk.text)}</h3>`;
+            blocksHtml += `<h3 ${hlAttr} class="${hlCls} vivid-subhead font-book-serif font-extrabold text-sm sm:text-base mt-3.5 mb-2 pb-1 px-1">${escapeHtml(blk.text)}</h3>`;
+
           } else if (blk.type === "paragraph") {
-            blocksHtml += `<p ${hlAttr} class="${hlCls} pg-body text-xs sm:text-sm leading-relaxed font-medium mb-2.5 px-2 py-1">${escapeHtml(blk.text)}</p>`;
+            blocksHtml += `<p ${hlAttr} class="${hlCls} pg-body text-xs sm:text-sm leading-relaxed font-medium mb-2.5 px-2 py-1">${formatRichText(blk.text)}</p>`;
+
           } else if (blk.type === "bullets") {
             blocksHtml += `<ul class="space-y-1.5 mb-3">` +
               (blk.items || []).map((it, iIdx) => {
                 const subId = `b${bIdx}_${iIdx}`;
                 const subHl = hlSet.has(subId) ? "hl-active" : "";
-                return `<li onclick="onBlockTap(event, ${pageIdx}, '${subId}')" class="hl-block ${subHl} pg-body text-xs sm:text-sm leading-relaxed font-medium flex items-start gap-2 px-2 py-1"><span class="text-blue-600 font-extrabold mt-0.5">•</span><span>${escapeHtml(it)}</span></li>`;
+                return `<li onclick="onBlockTap(event, ${pageIdx}, '${subId}')" class="hl-block ${subHl} pg-body text-xs sm:text-sm leading-relaxed font-medium flex items-start gap-2 px-2 py-1"><span class="font-extrabold mt-0.5 shrink-0" style="color:#cc0000;">▸</span><span>${formatRichText(it)}</span></li>`;
               }).join("") + `</ul>`;
-          } else if (blk.type === "table") {
+
+          } else if (blk.type === "cards") {
+            const cols = blk.cols === 3 ? "grid-cols-1 sm:grid-cols-3" : blk.cols === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-1 sm:grid-cols-2";
+            blocksHtml += `<div class="grid ${cols} gap-2.5 mb-3.5">` +
+              (blk.items || []).map((c, cIdx) => {
+                const th = VIVID_CARD_THEMES[c.theme] || VIVID_CARD_THEMES.navy;
+                const subId = `c${bIdx}_${cIdx}`;
+                const subHl = hlSet.has(subId) ? "hl-active" : "";
+                return `
+                  <div onclick="onBlockTap(event, ${pageIdx}, '${subId}')" class="hl-block ${subHl} rounded-2xl overflow-hidden border-2 shadow-sm text-slate-900" style="background:${th.bg}; border-color:${th.border};">
+                    <div class="px-3 py-1.5 font-extrabold text-xs flex items-center justify-between gap-1" style="background:${th.headBg}; color:${th.headText};">
+                      <span>${c.icon ? escapeHtml(c.icon) + ' ' : ''}${escapeHtml(c.title)}</span>
+                      ${c.badge ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-white/20">${escapeHtml(c.badge)}</span>` : ''}
+                    </div>
+                    <div class="p-2.5 text-xs leading-relaxed font-semibold space-y-1">
+                      ${c.text ? `<div>${formatRichText(c.text)}</div>` : ''}
+                      ${Array.isArray(c.points) ? c.points.map(pt => `<div class="flex items-start gap-1.5"><span style="color:${th.border};">•</span><span>${formatRichText(pt)}</span></div>`).join("") : ''}
+                      ${c.example ? `<div class="mt-1.5 pt-1 border-t border-black/10 text-[11px] font-extrabold" style="color:${th.border};">उदाहरण: ${escapeHtml(c.example)}</div>` : ''}
+                    </div>
+                  </div>`;
+              }).join("") + `</div>`;
+
+          } else if (blk.type === "timeline") {
+            blocksHtml += `<div class="space-y-2 mb-3.5 pl-1">` +
+              (blk.items || []).map((t, tIdx) => {
+                const th = VIVID_CARD_THEMES[t.theme] || VIVID_CARD_THEMES.navy;
+                const subId = `tl${bIdx}_${tIdx}`;
+                const subHl = hlSet.has(subId) ? "hl-active" : "";
+                return `
+                  <div onclick="onBlockTap(event, ${pageIdx}, '${subId}')" class="hl-block ${subHl} flex items-stretch gap-2.5 rounded-2xl border overflow-hidden shadow-sm text-slate-900" style="background:${th.bg}; border-color:${th.border}55;">
+                    <div class="px-3 py-2 flex flex-col items-center justify-center text-center shrink-0 min-w-[78px] font-extrabold text-xs" style="background:${th.headBg}; color:${th.headText};">
+                      ${escapeHtml(t.year)}
+                    </div>
+                    <div class="py-2 pr-3 text-xs leading-relaxed font-semibold flex-1">
+                      ${t.title ? `<div class="font-extrabold mb-0.5" style="color:${th.border};">${escapeHtml(t.title)}</div>` : ''}
+                      <div>${formatRichText(t.text)}</div>
+                    </div>
+                  </div>`;
+              }).join("") + `</div>`;
+
+          } else if (blk.type === "quote") {
             blocksHtml += `
-              <div class="overflow-x-auto mb-3.5 rounded-xl border border-amber-900/20">
+              <div ${hlAttr} class="${hlCls} mb-3.5 p-3.5 rounded-2xl border-l-4 shadow-sm text-slate-900" style="background:#f7e3c2; border-color:#8f0f18;">
+                <div class="text-xs sm:text-sm font-book-serif font-bold italic leading-relaxed" style="color:#1f1f1f;">“${formatRichText(blk.text)}”</div>
+                ${blk.author ? `<div class="text-[11px] font-extrabold mt-1.5 text-right" style="color:#8f0f18;">— ${escapeHtml(blk.author)}</div>` : ''}
+              </div>`;
+
+          } else if (blk.type === "table") {
+            const headBg = blk.color === "maroon" ? "#8f0f18" : blk.color === "red" ? "#cc0000" : blk.color === "ochre" ? "#cc7900" : blk.color === "cobalt" ? "#1700ac" : "#00255b";
+            const altBg = blk.color === "maroon" ? "#fdf2f4" : blk.color === "ochre" ? "#f7e3c2" : "#f5f5dd";
+            blocksHtml += `
+              <div class="overflow-x-auto mb-3.5 rounded-xl border-2 shadow-sm text-slate-900" style="border-color:${headBg}; background:#fffaef;">
                 <table class="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr class="bg-blue-600 text-white">
-                      ${(blk.headers || []).map(h => `<th class="px-3 py-2 font-extrabold">${escapeHtml(h)}</th>`).join("")}
+                    <tr style="background:${headBg}; color:#ffffff;">
+                      ${(blk.headers || []).map(h => `<th class="px-3 py-2 font-extrabold border-b-2 border-[#fedb00]">${escapeHtml(h)}</th>`).join("")}
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-amber-900/10">
+                  <tbody class="divide-y divide-amber-900/15">
                     ${(blk.rows || []).map((row, rIdx) => `
-                      <tr class="${rIdx % 2 ? 'bg-amber-500/5' : ''}">
-                        ${row.map((cell, cIdx) => `<td class="px-3 py-2 ${cIdx === 0 ? 'font-extrabold' : 'font-medium'}">${escapeHtml(cell)}</td>`).join("")}
+                      <tr style="${rIdx % 2 ? `background:${altBg};` : 'background:#ffffff;'}">
+                        ${row.map((cell, cIdx) => `<td class="px-3 py-2 leading-snug ${cIdx === 0 ? 'font-extrabold text-[#00255b]' : 'font-semibold text-slate-800'}">${formatRichText(cell)}</td>`).join("")}
                       </tr>`).join("")}
                   </tbody>
                 </table>
               </div>`;
+
           } else if (blk.type === "callout" || blk.type === "trick") {
             const isTrick = blk.type === "trick";
+            const bg = isTrick ? "#f5f5dd" : "#eef2ff";
+            const border = isTrick ? "#cc7900" : "#00255b";
+            const titleCol = isTrick ? "#8f0f18" : "#00255b";
             blocksHtml += `
-              <div ${hlAttr} class="${hlCls} mb-3 p-3.5 rounded-2xl border-l-4 ${isTrick ? 'bg-amber-500/15 border-l-amber-500' : 'bg-blue-500/10 border-l-blue-600'}">
-                ${blk.title ? `<div class="text-xs font-extrabold mb-1 ${isTrick ? 'text-amber-800' : 'text-blue-700'}">${isTrick ? '💡 ' : '📌 '}${escapeHtml(blk.title)}</div>` : ''}
-                <div class="pg-body text-xs sm:text-sm font-semibold leading-relaxed">${escapeHtml(blk.text)}</div>
+              <div ${hlAttr} class="${hlCls} mb-3 p-3.5 rounded-2xl border-l-4 border text-slate-900 shadow-sm" style="background:${bg}; border-color:${border}44; border-left-color:${border};">
+                ${blk.title ? `<div class="text-xs font-extrabold mb-1" style="color:${titleCol};">${isTrick ? '💡 ' : '📌 '}${escapeHtml(blk.title)}</div>` : ''}
+                <div class="pg-body text-xs sm:text-sm font-semibold leading-relaxed">${formatRichText(blk.text)}</div>
               </div>`;
+
           } else if (blk.type === "diagram" && blk.svg) {
-            blocksHtml += `<div class="my-3 p-3 rounded-2xl bg-white/80 border border-amber-900/15 overflow-x-auto">${blk.svg}</div>`;
+            blocksHtml += `
+              <div class="my-3 p-3 rounded-2xl border-2 shadow-sm overflow-x-auto" style="background:#ffffff; border-color:#00255b33;">
+                ${blk.title ? `<div class="text-[11px] font-extrabold text-center mb-2 uppercase tracking-wider" style="color:#00255b;">📊 ${escapeHtml(blk.title)}</div>` : ''}
+                ${blk.svg}
+              </div>`;
+
           } else if (blk.type === "quiz" && Array.isArray(blk.questions)) {
             blocksHtml += `<div class="space-y-3 mt-2">` +
               blk.questions.map((q, qIdx) => `
-                <div class="p-3.5 rounded-2xl border border-blue-200 bg-white/85 text-slate-900">
-                  <div class="font-extrabold text-xs sm:text-sm mb-2">${qIdx + 1}. ${escapeHtml(q.q)}</div>
+                <div class="p-3.5 rounded-2xl border-2 bg-white text-slate-900 shadow-sm" style="border-color:#00255b33;">
+                  <div class="font-extrabold text-xs sm:text-sm mb-2" style="color:#00255b;">${qIdx + 1}. ${escapeHtml(q.q)}</div>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                     ${(q.options || []).map((opt, oIdx) => `
-                      <button type="button" onclick="answerBookQuiz(event, this, ${oIdx}, ${q.ans}, '${escapeHtml(q.exp || '')}')" class="bq-opt text-left px-3 py-2 rounded-xl border border-blue-100 bg-blue-50/40 hover:border-blue-400 text-xs font-bold transition">
+                      <button type="button" onclick="answerBookQuiz(event, this, ${oIdx}, ${q.ans}, '${escapeHtml(q.exp || '')}')" class="bq-opt text-left px-3 py-2 rounded-xl border border-blue-200 bg-blue-50/40 hover:border-[#00255b] text-xs font-bold transition">
                         ${String.fromCharCode(65 + oIdx)}. ${escapeHtml(opt)}
                       </button>`).join("")}
                   </div>
@@ -1063,9 +1199,9 @@
       }
 
       const runningFooter = `
-        <div class="pt-3 mt-4 border-t border-amber-900/15 flex items-center justify-between text-[11px] font-extrabold opacity-65">
-          <span>GS Master AI Book</span>
-          <span>— ${pageIdx + 1} / ${currentPages.length} —</span>
+        <div class="pt-2.5 mt-4 border-t border-amber-900/15 flex items-center justify-between text-[10px] sm:text-[11px] font-extrabold opacity-75">
+          <span style="color:#8f0f18;">GS Master • Vivid Collector Book</span>
+          <span class="px-2 py-0.5 rounded-md" style="background:#00255b; color:#fedb00;">${pageIdx + 1} / ${currentPages.length}</span>
         </div>`;
 
       return runningHeader + bodyHtml + runningFooter;
