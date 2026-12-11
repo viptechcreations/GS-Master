@@ -1,0 +1,15 @@
+{
+  "id": "polity",
+  "title": "भारतीय राजव्यवस्था",
+  "en": "INDIAN POLITY",
+  "chapters": [
+    {
+      "id": "ch1-making-of-constitution",
+      "num": "अध्याय 01",
+      "title": "संविधान निर्माण (Making of Constitution)",
+      "subtitle": "सरकार के स्वरूप, कालानुक्रम, कैबिनेट मिशन, अंतरिम सरकार, 8 प्रमुख व 13 लघु समितियाँ, प्रारूप समिति, वाचन, सत्र व प्रमुख तथ्य",
+      "pageCount": 10,
+      "file": "data/books/polity/ch1.json"
+    }
+  ]
+}
