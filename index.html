@@ -115,19 +115,22 @@
   <!-- ================= STICKY HEADER ================= -->
   <header class="sticky top-0 z-30 app-card border-x-0 border-t-0 backdrop-blur-md bg-white/95 dark:bg-[#111a2e]/95 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <!-- Left: Brand Identity -->
-      <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer group min-w-0" onclick="goHome()">
-        <div class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 text-white font-extrabold text-base flex items-center justify-center shadow-md border-b-4 border-blue-900 group-hover:scale-105 transition-transform">
+      <!-- Left: Brand Identity (5x Tap GS Logo = Secret Admin Tracker) -->
+      <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer group min-w-0">
+        <div id="gsLogoBtn" onclick="handleLogoTap(event)" class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 text-white font-extrabold text-base flex items-center justify-center shadow-md border-b-4 border-blue-900 group-hover:scale-105 transition-transform select-none" title="GS Master">
           GS
         </div>
-        <div class="min-w-0">
+        <div class="min-w-0" onclick="goHome()">
           <h1 class="font-extrabold text-base sm:text-lg leading-none tracking-tight text-slate-900 dark:text-white truncate">GS Master</h1>
           <p class="text-[11px] font-semibold mt-0.5 text-blue-600 dark:text-blue-400 truncate">Notes • PYQ • AI • PDFs</p>
         </div>
       </div>
 
-      <!-- Right: Offline Pill, Install App & Theme Toggle -->
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Right: User Pill, Offline Pill, Install App & Theme Toggle -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="headerUserPill" onclick="openProfileModal()" class="hidden px-2.5 py-1.5 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 max-w-[125px] sm:max-w-[160px] transition hover:border-blue-500" style="border-color:var(--border); background:var(--surface-2)" title="User Profile">
+          <span>👤</span><span id="headerUserName" class="truncate">Student</span>
+        </button>
         <span id="offlineBadge" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
           📡 Offline
         </span>
@@ -169,7 +172,7 @@
 
       <!-- Featured Special Modules: संविधान Revision, Marathon Mocks & Mind Map -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
-        <a href="articles.html" class="block rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md hover:shadow-lg transition group">
+        <a href="articles.html" onclick="trackActivity('module', 'संविधान Revision खोला')" class="block rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md hover:shadow-lg transition group">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center text-2xl shrink-0">📜</div>
@@ -182,7 +185,7 @@
           </div>
         </a>
 
-        <a href="marathons.html" class="block rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-md hover:shadow-lg transition group">
+        <a href="marathons.html" onclick="trackActivity('module', 'Marathon Mocks खोला')" class="block rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-md hover:shadow-lg transition group">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center text-2xl shrink-0">🔥</div>
@@ -195,7 +198,7 @@
           </div>
         </a>
 
-        <a href="mindmap.html" class="block rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md hover:shadow-lg transition group">
+        <a href="mindmap.html" onclick="trackActivity('module', 'Mind Map Revision खोला')" class="block rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md hover:shadow-lg transition group">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center text-2xl shrink-0">🧠</div>
@@ -590,6 +593,202 @@
     </div>
   </div>
 
+  <!-- ================= NAME LOGIN OVERLAY ================= -->
+  <div id="loginModal" class="hidden fixed inset-0 z-[70] bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="app-card rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-blue-500/40">
+      <div class="text-center mb-5">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-3xl bg-gradient-to-br from-blue-500 to-blue-700 text-white font-extrabold text-2xl flex items-center justify-center shadow-lg border-b-4 border-blue-900">
+          GS
+        </div>
+        <h2 class="font-extrabold text-xl sm:text-2xl tracking-tight">GS Master में स्वागत है!</h2>
+        <p class="text-xs font-semibold mt-1" style="color:var(--muted)">अपना नाम डालकर लॉगिन करें और स्मार्ट रिविज़न शुरू करें</p>
+      </div>
+
+      <form onsubmit="submitNameLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold mb-1.5" style="color:var(--muted)">👤 आपका नाम (Full Name)</label>
+          <input
+            type="text"
+            id="loginNameInput"
+            required
+            minlength="2"
+            maxlength="40"
+            autocomplete="name"
+            placeholder="जैसे: राहुल कुमार"
+            class="w-full px-4 py-3 rounded-2xl border-2 text-sm font-bold outline-none focus:border-blue-500 transition"
+            style="background:var(--surface-2); border-color:var(--border); color:var(--text)"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold mb-1.5" style="color:var(--muted)">🎯 टारगेट एग्जाम (Optional)</label>
+          <div class="grid grid-cols-4 gap-1.5" id="loginExamPills">
+            <button type="button" onclick="selectLoginExam('SSC')" data-exam="SSC" class="lexam-btn py-2 rounded-xl text-xs font-extrabold border bg-blue-600 text-white border-blue-700">SSC</button>
+            <button type="button" onclick="selectLoginExam('CDS')" data-exam="CDS" class="lexam-btn py-2 rounded-xl text-xs font-extrabold border app-card">CDS</button>
+            <button type="button" onclick="selectLoginExam('Railway')" data-exam="Railway" class="lexam-btn py-2 rounded-xl text-xs font-extrabold border app-card">Railway</button>
+            <button type="button" onclick="selectLoginExam('UPSSSC')" data-exam="UPSSSC" class="lexam-btn py-2 rounded-xl text-xs font-extrabold border app-card">UPSSSC</button>
+          </div>
+        </div>
+
+        <button type="submit" class="duo-btn w-full py-3.5 rounded-2xl bg-blue-600 border-blue-800 text-white text-sm font-extrabold shadow-md hover:brightness-105 transition">
+          🚀 लॉगिन करें &amp; पढ़ाई शुरू करें
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= USER PROFILE / SWITCH MODAL ================= -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="app-card rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border-2 border-blue-500/30">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-extrabold text-base">👤 आपकी प्रोफ़ाइल</h3>
+        <button onclick="closeProfileModal()" class="w-8 h-8 rounded-xl text-rose-500 font-bold hover:bg-rose-500/15">✕</button>
+      </div>
+
+      <div class="p-4 rounded-2xl mb-4 flex items-center gap-3" style="background:var(--surface-2)">
+        <div id="profAvatar" class="w-12 h-12 rounded-2xl bg-blue-600 text-white font-extrabold text-lg flex items-center justify-center shrink-0">S</div>
+        <div class="min-w-0">
+          <div id="profName" class="font-extrabold text-base truncate">Student</div>
+          <div id="profMeta" class="text-[11px] font-semibold mt-0.5" style="color:var(--muted)">Target: SSC</div>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <button onclick="switchUserLogout()" class="w-full py-2.5 rounded-xl bg-rose-500/10 text-rose-600 border border-rose-500/25 text-xs font-extrabold hover:bg-rose-500/20 transition">
+          🔄 नाम बदलें / Logout करें
+        </button>
+        <button onclick="closeProfileModal()" class="duo-btn w-full py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">
+          बंद करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN PIN PROMPT MODAL ================= -->
+  <div id="adminPinModal" class="hidden fixed inset-0 z-[65] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="app-card rounded-3xl max-w-xs w-full p-5 shadow-2xl border-2 border-indigo-500/40">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-extrabold text-sm">🔐 Admin Access</h3>
+        <button onclick="closeAdminPinModal()" class="w-7 h-7 rounded-xl text-rose-500 font-bold hover:bg-rose-500/15">✕</button>
+      </div>
+      <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+        <input
+          type="password"
+          id="adminPinInput"
+          inputmode="numeric"
+          placeholder="Admin PIN डालें"
+          class="w-full px-3.5 py-2.5 rounded-xl border text-center font-mono-num text-base font-extrabold tracking-widest outline-none focus:ring-2 focus:ring-indigo-500/40"
+          style="background:var(--surface-2); border-color:var(--border); color:var(--text)"
+        />
+        <div id="adminPinErr" class="hidden text-[11px] font-bold text-rose-600 text-center">❌ गलत PIN!</div>
+        <button type="submit" class="duo-btn w-full py-2.5 rounded-xl bg-indigo-600 border-indigo-800 text-white text-xs font-extrabold">
+          🔓 Admin Panel खोलें
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN LIVE ACTIVITY TRACKER MODAL ================= -->
+  <div id="adminModal" class="hidden fixed inset-0 z-[65] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="app-card rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border-2 border-indigo-500/40 overflow-hidden">
+      <!-- Header -->
+      <div class="px-4 sm:px-5 py-3.5 border-b flex flex-wrap items-center justify-between gap-2" style="border-color:var(--border); background:var(--surface-2)">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="font-extrabold text-base sm:text-lg leading-tight">🛡️ GS Master — Live User &amp; Activity Tracker</h2>
+            <span id="adminSyncBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300">Local</span>
+          </div>
+          <p class="text-[11px] font-semibold mt-0.5" style="color:var(--muted)">किसने कब Login किया और App पर क्या-क्या किया — पूरा लाइव रिकॉर्ड</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="refreshAdminTracker()" id="btnAdminRefresh" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold hover:bg-blue-700 transition">🔄 Refresh</button>
+          <button onclick="closeAdminModal()" class="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-600 font-extrabold hover:bg-rose-500/20">✕</button>
+        </div>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 px-4 sm:px-5 pt-3.5">
+        <div class="rounded-2xl p-3 border" style="border-color:var(--border); background:var(--surface-2)">
+          <div class="text-[10px] font-extrabold uppercase" style="color:var(--muted)">Total Users</div>
+          <div id="admTotalUsers" class="font-mono-num font-extrabold text-lg text-blue-600 dark:text-blue-400">0</div>
+        </div>
+        <div class="rounded-2xl p-3 border" style="border-color:var(--border); background:var(--surface-2)">
+          <div class="text-[10px] font-extrabold uppercase" style="color:var(--muted)">Active Today</div>
+          <div id="admActiveToday" class="font-mono-num font-extrabold text-lg text-emerald-600 dark:text-emerald-400">0</div>
+        </div>
+        <div class="rounded-2xl p-3 border" style="border-color:var(--border); background:var(--surface-2)">
+          <div class="text-[10px] font-extrabold uppercase" style="color:var(--muted)">Total Actions</div>
+          <div id="admTotalLogs" class="font-mono-num font-extrabold text-lg text-indigo-600 dark:text-indigo-400">0</div>
+        </div>
+        <div class="rounded-2xl p-3 border" style="border-color:var(--border); background:var(--surface-2)">
+          <div class="text-[10px] font-extrabold uppercase" style="color:var(--muted)">Tests Submitted</div>
+          <div id="admTestsDone" class="font-mono-num font-extrabold text-lg text-amber-600 dark:text-amber-400">0</div>
+        </div>
+      </div>
+
+      <!-- Admin Sub-Tabs -->
+      <div class="grid grid-cols-3 gap-1.5 px-4 sm:px-5 py-3 border-b" style="border-color:var(--border)">
+        <button onclick="switchAdminTab('users')" id="atab-users" class="py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white">👥 Users (Login)</button>
+        <button onclick="switchAdminTab('logs')" id="atab-logs" class="py-2 rounded-xl text-xs font-extrabold app-card">📜 Live Activity</button>
+        <button onclick="switchAdminTab('cloud')" id="atab-cloud" class="py-2 rounded-xl text-xs font-extrabold app-card">☁️ Firebase Setup</button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-3">
+
+        <!-- Panel 1: Users List -->
+        <div id="apanel-users" class="space-y-3">
+          <input type="text" id="admUserSearch" oninput="renderAdminUsers()" placeholder="🔍 यूज़र का नाम खोजें..." class="w-full px-3.5 py-2 rounded-xl border text-xs font-semibold outline-none focus:ring-2 focus:ring-blue-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)" />
+          <div id="admUsersList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Panel 2: Activity Timeline -->
+        <div id="apanel-logs" class="hidden space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <select id="admLogUserFilter" onchange="renderAdminLogs()" class="px-3 py-2 rounded-xl border text-xs font-extrabold outline-none" style="background:var(--surface-2); border-color:var(--border); color:var(--text)">
+              <option value="all">सभी Users</option>
+            </select>
+            <select id="admLogTypeFilter" onchange="renderAdminLogs()" class="px-3 py-2 rounded-xl border text-xs font-extrabold outline-none" style="background:var(--surface-2); border-color:var(--border); color:var(--text)">
+              <option value="all">सभी Activities</option>
+              <option value="login">🔑 Login</option>
+              <option value="test_complete">🏆 Test Completed</option>
+              <option value="test_start">▶ Test Started</option>
+              <option value="flashcards">🃏 Flashcards</option>
+              <option value="key">📖 Revision Key</option>
+              <option value="pdf">📥 PDFs</option>
+              <option value="module">🧠 Modules</option>
+            </select>
+            <input type="text" id="admLogSearch" oninput="renderAdminLogs()" placeholder="🔍 एक्टिविटी खोजें..." class="flex-1 px-3.5 py-2 rounded-xl border text-xs font-semibold outline-none focus:ring-2 focus:ring-blue-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)" />
+          </div>
+          <div id="admLogsList" class="space-y-2"></div>
+        </div>
+
+        <!-- Panel 3: Firebase Cloud Sync Setup -->
+        <div id="apanel-cloud" class="hidden space-y-4">
+          <div class="p-4 rounded-2xl border space-y-2.5" style="border-color:var(--border); background:var(--surface-2)">
+            <h3 class="font-extrabold text-sm">☁️ Live Multi-Device Tracking (Firebase Realtime Database)</h3>
+            <p class="text-xs leading-relaxed" style="color:var(--muted)">
+              सभी दूसरे फ़ोन/यूज़र्स का डेटा लाइव देखने के लिए अपना <strong>Firebase Realtime Database URL</strong> (आप Vocab Master वाला वही Firebase प्रोजेक्ट भी इस्तेमाल कर सकते हैं — यहाँ डेटा अलग <code class="font-mono-num text-blue-600">/gs_master_tracker</code> फोल्डर में सेव होगा) यहाँ पेस्ट करें और कोड में भी <code class="font-mono-num text-blue-600">DEFAULT_FIREBASE_DB_URL</code> पर डाल दें:
+            </p>
+            <input type="url" id="admFirebaseUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl border font-mono-num text-xs font-semibold outline-none focus:ring-2 focus:ring-blue-500/40" style="background:var(--surface); border-color:var(--border); color:var(--text)" />
+            <div class="flex flex-wrap gap-2">
+              <button onclick="saveAdminFirebaseUrl()" class="duo-btn px-4 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">💾 Save &amp; Test Live Sync</button>
+              <button onclick="exportTrackerLogs()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface)">📥 Export Logs JSON</button>
+              <button onclick="clearTrackerLogs()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 text-rose-600 border border-rose-500/25 text-xs font-extrabold">🗑️ Clear Logs</button>
+            </div>
+            <div id="admFirebaseMsg" class="hidden text-xs font-bold pt-1"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl border text-xs space-y-1.5" style="border-color:var(--border); background:var(--surface-2)">
+            <div class="font-extrabold text-blue-600 dark:text-blue-400">💡 सभी यूज़र्स के फ़ोन से ऑटो-ट्रैक कैसे होगा?</div>
+            <p style="color:var(--muted)">जब आप अपना Firebase Realtime DB URL <code class="font-mono-num">index.html</code> की लाइन <code class="font-mono-num">const DEFAULT_FIREBASE_DB_URL = "...";</code> में पेस्ट करके GitHub पर अपलोड कर देंगे, तो जो भी व्यक्ति GS Master खोलेगा उसका Login व हर एक्टिविटी अपने आप आपके Admin Panel में लाइव दिखने लगेगी।</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
   <!-- ================= PWA INSTALL GUIDE MODAL ================= -->
   <div id="installModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="app-card rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-blue-500/30">
@@ -650,6 +849,15 @@
     const STORAGE_VAULT = "gs_master_vault_v2";
     const STORAGE_AI_LINKS = "gs_master_ai_links_v1";
     const STORAGE_AI_CUSTOM = "gs_master_ai_custom_v1";
+    const STORAGE_USER = "gs_master_user_v1";
+    const STORAGE_TRACK_USERS = "gs_master_track_users_v1";
+    const STORAGE_TRACK_LOGS = "gs_master_track_logs_v1";
+    const STORAGE_FB_URL = "gs_master_firebase_url_v1";
+
+    // 🔥 Multi-Device Live Tracking ke liye apna Firebase Realtime DB URL yahan paste karein:
+    // Example: "https://vocab-master-xxxx-default-rtdb.firebaseio.com"
+    const DEFAULT_FIREBASE_DB_URL = "https://vocab-master-a761f-default-rtdb.firebaseio.com";
+    const ADMIN_PIN = "9999";
 
     const SUBJECTS = [
       { key: "polity",    name: "Polity",    icon: "⚖️" },
@@ -681,6 +889,12 @@
     let mistakeVault = [];
     let aiLinks = { chatgpt: "", gemini: "" };
     let aiCustomSets = {}; // { polity: [topicObj, ...], history: [...] }
+    let currentUser = null;
+    let selectedLoginExam = "SSC";
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    let adminCacheUsers = [];
+    let adminCacheLogs = [];
     let deferredInstallPrompt = null;
 
     // Active Quiz State
@@ -739,6 +953,7 @@
 
       loadPdfLibrarySilently();
       updateStatsUI();
+      initUserSession();
       switchTab("notes");
     }
 
@@ -822,6 +1037,9 @@
       if (tab !== "vault") renderSubjectPills();
       if (tab === "ai") updateAiStudioUI();
       renderActiveTabContent();
+      if (currentUser && tab !== "notes") {
+        trackActivity("tab", `${TAB_META[tab].title} खोला`);
+      }
     }
 
     function renderSubjectPills() {
@@ -849,6 +1067,7 @@
       document.getElementById("searchInput").value = "";
       renderActiveTabContent();
       window.scrollTo({ top: 0, behavior: "smooth" });
+      trackActivity("drill", `Sub-Topics खोले: ${topicId}`);
     }
 
     function closeLectureDrill() {
@@ -1271,10 +1490,10 @@
               ${item.sub ? `<p class="text-xs font-medium leading-relaxed mb-4" style="color:var(--muted)">${escapeHtml(item.sub)}</p>` : '<div class="mb-4"></div>'}
             </div>
             <div class="flex gap-2 pt-3 border-t" style="border-color:var(--border)">
-              <a href="${escapeHtml(item.file)}" target="_blank" rel="noopener" class="px-3.5 py-2.5 rounded-xl border text-xs font-extrabold transition hover:border-blue-400 flex items-center justify-center gap-1" style="border-color:var(--border); background:var(--surface-2)">
+              <a href="${escapeHtml(item.file)}" target="_blank" rel="noopener" onclick="trackActivity('pdf', 'PDF देखा: ${escapeHtml(item.lec)} - ${escapeHtml(item.title)}')" class="px-3.5 py-2.5 rounded-xl border text-xs font-extrabold transition hover:border-blue-400 flex items-center justify-center gap-1" style="border-color:var(--border); background:var(--surface-2)">
                 👁️ Open
               </a>
-              <a href="${escapeHtml(item.file)}" download class="duo-btn flex-1 py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <a href="${escapeHtml(item.file)}" download onclick="trackActivity('pdf', 'PDF डाउनलोड किया: ${escapeHtml(item.lec)} - ${escapeHtml(item.title)}')" class="duo-btn flex-1 py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
                 📥 Download PDF
               </a>
             </div>
@@ -1490,6 +1709,7 @@
       startQuizTimer();
       renderQuizQuestion();
       window.scrollTo({ top: 0, behavior: "smooth" });
+      trackActivity("test_start", `टेस्ट शुरू: ${title} (${questions.length} Qs • ${mode.toUpperCase()})`);
     }
 
     function startQuizTimer() {
@@ -1660,6 +1880,7 @@
       setVisibleView("resultView");
       setReviewFilter("all");
       window.scrollTo({ top: 0, behavior: "smooth" });
+      trackActivity("test_complete", `टेस्ट पूरा: ${activeQuiz.title} — Score: ${scoreStr} (${correct} सही, ${wrong} गलत, ${acc}%)`, { correct, wrong, total, acc });
     }
 
     function setReviewFilter(f) {
@@ -1707,6 +1928,7 @@
       fcState = { title: topic.title, list: [...topic.questions], idx: 0 };
       setVisibleView("flashcardView");
       renderFlashcard();
+      trackActivity("flashcards", `3D Flashcards खोले: ${topic.title} (${topic.questions.length} Cards)`);
     }
     function openVaultFlashcards() {
       if (!mistakeVault.length) return;
@@ -1756,6 +1978,7 @@
       `).join("");
       setVisibleView("keyView");
       window.scrollTo({ top: 0, behavior: "smooth" });
+      trackActivity("key", `Revision Key खोली: ${topic.lec} — ${topic.title}`);
     }
 
     // ================= AI STUDIO: DIRECT CHATGPT/GEMINI + JSON IMPORT/REMOVE =================
@@ -1952,6 +2175,7 @@
       closeAiImportModal();
       updateAiStudioUI();
       renderActiveTabContent();
+      trackActivity("ai_import", `AI JSON Import किया (${getSubjectName(activeSubject)}): ${toStore.map(x => x.title).join(", ")}`);
     }
 
     function deleteAiCustomTopic(subject, topicId) {
@@ -1976,6 +2200,552 @@
       delete dataCache[`ai_${activeSubject}`];
       updateAiStudioUI();
       renderActiveTabContent();
+    }
+
+    // ================= NAME LOGIN, ACTIVITY TRACKER & ADMIN PANEL =================
+    function getFirebaseDbUrl() {
+      const saved = (localStorage.getItem(STORAGE_FB_URL) || "").trim();
+      const base = saved || (DEFAULT_FIREBASE_DB_URL || "").trim();
+      return base.replace(/\/+$/, "");
+    }
+
+    function getDeviceLabel() {
+      const ua = navigator.userAgent || "";
+      if (/tablet|ipad/i.test(ua)) return "📱 Tablet";
+      if (/mobile|android|iphone/i.test(ua)) return "📱 Mobile";
+      return "💻 PC";
+    }
+
+    function sanitizeKey(name) {
+      const clean = String(name || "guest").trim().toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/gi, "_").replace(/^_+|_+$/g, "");
+      return clean || "user_" + Date.now();
+    }
+
+    function formatTimeIST(ts) {
+      try {
+        return new Date(ts).toLocaleString("en-IN", {
+          day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: true
+        });
+      } catch {
+        return new Date(ts).toLocaleString();
+      }
+    }
+
+    function isSameDay(ts1, ts2) {
+      const a = new Date(ts1), b = new Date(ts2);
+      return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    }
+
+    function initUserSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_USER);
+        if (raw) currentUser = JSON.parse(raw);
+      } catch { currentUser = null; }
+
+      if (currentUser && currentUser.name) {
+        updateHeaderUserUI();
+        // Record return visit once per browser session
+        if (!sessionStorage.getItem("gs_master_session_logged")) {
+          sessionStorage.setItem("gs_master_session_logged", "1");
+          trackActivity("login", `App खोला (${currentUser.exam || "SSC"} • ${getDeviceLabel()})`);
+        }
+      } else {
+        document.getElementById("loginModal").classList.remove("hidden");
+        setTimeout(() => {
+          const inp = document.getElementById("loginNameInput");
+          if (inp) inp.focus();
+        }, 120);
+      }
+    }
+
+    function selectLoginExam(exam) {
+      selectedLoginExam = exam;
+      document.querySelectorAll(".lexam-btn").forEach(btn => {
+        const on = btn.dataset.exam === exam;
+        btn.className = `lexam-btn py-2 rounded-xl text-xs font-extrabold border transition ${
+          on ? 'bg-blue-600 text-white border-blue-700 shadow-sm' : 'app-card hover:border-blue-400'
+        }`;
+      });
+    }
+
+    function submitNameLogin(event) {
+      event.preventDefault();
+      const inp = document.getElementById("loginNameInput");
+      const name = (inp.value || "").trim();
+      if (name.length < 2) {
+        alert("कृपया कम से कम 2 अक्षरों का नाम लिखें।");
+        return;
+      }
+
+      const now = Date.now();
+      currentUser = {
+        id: sanitizeKey(name),
+        name,
+        exam: selectedLoginExam || "SSC",
+        device: getDeviceLabel(),
+        firstLogin: now,
+        lastActive: now
+      };
+      localStorage.setItem(STORAGE_USER, JSON.stringify(currentUser));
+      sessionStorage.setItem("gs_master_session_logged", "1");
+      document.getElementById("loginModal").classList.add("hidden");
+      updateHeaderUserUI();
+      trackActivity("login", `नया Login किया (${currentUser.exam} • ${currentUser.device})`);
+    }
+
+    function updateHeaderUserUI() {
+      const pill = document.getElementById("headerUserPill");
+      const nameEl = document.getElementById("headerUserName");
+      if (currentUser && currentUser.name) {
+        nameEl.textContent = currentUser.name;
+        pill.classList.remove("hidden");
+      } else {
+        pill.classList.add("hidden");
+      }
+    }
+
+    function openProfileModal() {
+      if (!currentUser) {
+        document.getElementById("loginModal").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("profAvatar").textContent = currentUser.name.charAt(0).toUpperCase();
+      document.getElementById("profName").textContent = currentUser.name;
+      document.getElementById("profMeta").textContent = `Target: ${currentUser.exam || "SSC"} • ${currentUser.device || getDeviceLabel()}`;
+      document.getElementById("profileModal").classList.remove("hidden");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.add("hidden");
+    }
+
+    function switchUserLogout() {
+      if (currentUser) {
+        trackActivity("logout", "Logout / नाम बदलने के लिए बाहर निकले");
+      }
+      localStorage.removeItem(STORAGE_USER);
+      sessionStorage.removeItem("gs_master_session_logged");
+      currentUser = null;
+      closeProfileModal();
+      updateHeaderUserUI();
+      document.getElementById("loginNameInput").value = "";
+      document.getElementById("loginModal").classList.remove("hidden");
+    }
+
+    function getLocalUsersMap() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_TRACK_USERS) || "{}") || {}; } catch { return {}; }
+    }
+    function getLocalLogsArr() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_TRACK_LOGS) || "[]") || []; } catch { return []; }
+    }
+
+    function trackActivity(type, detail, meta = null) {
+      if (!currentUser || !currentUser.name) return;
+      const now = Date.now();
+      const userId = currentUser.id || sanitizeKey(currentUser.name);
+
+      const logEntry = {
+        id: `${now}_${Math.random().toString(36).slice(2, 6)}`,
+        userId,
+        userName: currentUser.name,
+        exam: currentUser.exam || "SSC",
+        device: getDeviceLabel(),
+        type,
+        detail,
+        ts: now
+      };
+      if (meta) logEntry.meta = meta;
+
+      // 1. Save locally (works offline & immediately)
+      const usersMap = getLocalUsersMap();
+      const existing = usersMap[userId] || {
+        id: userId,
+        name: currentUser.name,
+        exam: currentUser.exam || "SSC",
+        device: getDeviceLabel(),
+        firstLogin: now,
+        lastActive: now,
+        loginCount: 0,
+        actionsCount: 0,
+        testsDone: 0,
+        totalAccSum: 0
+      };
+
+      existing.name = currentUser.name;
+      existing.exam = currentUser.exam || existing.exam || "SSC";
+      existing.device = getDeviceLabel();
+      existing.lastActive = now;
+      existing.lastAction = detail;
+      existing.actionsCount = (existing.actionsCount || 0) + 1;
+      if (type === "login") existing.loginCount = (existing.loginCount || 0) + 1;
+      if (type === "test_complete") {
+        existing.testsDone = (existing.testsDone || 0) + 1;
+        if (meta && typeof meta.acc === "number") {
+          existing.totalAccSum = (existing.totalAccSum || 0) + meta.acc;
+        }
+      }
+      usersMap[userId] = existing;
+
+      const logs = getLocalLogsArr();
+      logs.unshift(logEntry);
+      if (logs.length > 400) logs.length = 400;
+
+      try {
+        localStorage.setItem(STORAGE_TRACK_USERS, JSON.stringify(usersMap));
+        localStorage.setItem(STORAGE_TRACK_LOGS, JSON.stringify(logs));
+      } catch {}
+
+      // 2. Push to Firebase Realtime Database in background (if URL configured)
+      const fbUrl = getFirebaseDbUrl();
+      if (fbUrl && navigator.onLine) {
+        fetch(`${fbUrl}/gs_master_tracker/logs.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(logEntry),
+          keepalive: true
+        }).catch(() => {});
+
+        fetch(`${fbUrl}/gs_master_tracker/users/${encodeURIComponent(userId)}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id: userId,
+            name: existing.name,
+            exam: existing.exam,
+            device: existing.device,
+            firstLogin: existing.firstLogin,
+            lastActive: now,
+            lastAction: detail
+          }),
+          keepalive: true
+        }).catch(() => {});
+      }
+    }
+
+    // ================= SECRET 5-TAP ADMIN ACCESS =================
+    function handleLogoTap(e) {
+      e.stopPropagation();
+      logoTapCount++;
+      if (logoTapTimer) clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2200);
+
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        openAdminPinModal();
+      } else if (logoTapCount === 1) {
+        goHome();
+      }
+    }
+
+    function openAdminPinModal() {
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminPinErr").classList.add("hidden");
+      document.getElementById("adminPinModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
+    }
+
+    function closeAdminPinModal() {
+      document.getElementById("adminPinModal").classList.add("hidden");
+    }
+
+    function verifyAdminPin(event) {
+      event.preventDefault();
+      const val = document.getElementById("adminPinInput").value.trim();
+      if (val === ADMIN_PIN) {
+        closeAdminPinModal();
+        openAdminModal();
+      } else {
+        document.getElementById("adminPinErr").classList.remove("hidden");
+      }
+    }
+
+    function openAdminModal() {
+      document.getElementById("admFirebaseUrlInput").value = getFirebaseDbUrl();
+      document.getElementById("admFirebaseMsg").classList.add("hidden");
+      document.getElementById("adminModal").classList.remove("hidden");
+      switchAdminTab("users");
+      refreshAdminTracker();
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.add("hidden");
+    }
+
+    function switchAdminTab(tab) {
+      ["users", "logs", "cloud"].forEach(t => {
+        document.getElementById("apanel-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("atab-" + t).className = t === tab
+          ? "py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white"
+          : "py-2 rounded-xl text-xs font-extrabold app-card";
+      });
+    }
+
+    async function refreshAdminTracker() {
+      const btn = document.getElementById("btnAdminRefresh");
+      const badge = document.getElementById("adminSyncBadge");
+      btn.textContent = "⏳ Loading...";
+
+      const fbUrl = getFirebaseDbUrl();
+      let logs = getLocalLogsArr();
+      let usersMap = getLocalUsersMap();
+      let cloudConnected = false;
+
+      if (fbUrl && navigator.onLine) {
+        try {
+          const [uRes, lRes] = await Promise.all([
+            fetch(`${fbUrl}/gs_master_tracker/users.json`, { cache: "no-store" }),
+            fetch(`${fbUrl}/gs_master_tracker/logs.json`, { cache: "no-store" })
+          ]);
+          if (uRes.ok && lRes.ok) {
+            const uJson = await uRes.json();
+            const lJson = await lRes.json();
+            cloudConnected = true;
+
+            const cloudLogs = lJson && typeof lJson === "object" ? Object.values(lJson).filter(Boolean) : [];
+            const cloudUsers = uJson && typeof uJson === "object" ? uJson : {};
+
+            // Merge cloud + local without duplicates
+            const seenIds = new Set();
+            const mergedLogs = [];
+            [...cloudLogs, ...logs].forEach(item => {
+              const k = item.id || `${item.userId}_${item.ts}_${item.type}`;
+              if (!seenIds.has(k)) {
+                seenIds.add(k);
+                mergedLogs.push(item);
+              }
+            });
+            logs = mergedLogs;
+
+            // Rebuild accurate user metrics from merged logs + cloud user objects
+            const rebuilt = Object.assign({}, usersMap, cloudUsers);
+            logs.forEach(l => {
+              const uid = l.userId || sanitizeKey(l.userName);
+              if (!rebuilt[uid]) {
+                rebuilt[uid] = {
+                  id: uid, name: l.userName || uid, exam: l.exam || "SSC",
+                  device: l.device || "📱", firstLogin: l.ts, lastActive: l.ts, lastAction: l.detail
+                };
+              }
+              if (!rebuilt[uid].firstLogin || l.ts < rebuilt[uid].firstLogin) rebuilt[uid].firstLogin = l.ts;
+              if (!rebuilt[uid].lastActive || l.ts > rebuilt[uid].lastActive) {
+                rebuilt[uid].lastActive = l.ts;
+                rebuilt[uid].lastAction = l.detail;
+                rebuilt[uid].device = l.device || rebuilt[uid].device;
+              }
+            });
+            usersMap = rebuilt;
+          }
+        } catch {}
+      }
+
+      // Compute exact counts per user from logs
+      logs.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      Object.values(usersMap).forEach(u => {
+        const uLogs = logs.filter(l => (l.userId || sanitizeKey(l.userName)) === u.id);
+        u.actionsCount = Math.max(u.actionsCount || 0, uLogs.length);
+        u.loginCount = Math.max(u.loginCount || 0, uLogs.filter(l => l.type === "login").length);
+        const testLogs = uLogs.filter(l => l.type === "test_complete");
+        u.testsDone = Math.max(u.testsDone || 0, testLogs.length);
+        if (testLogs.length) {
+          const sumAcc = testLogs.reduce((s, x) => s + ((x.meta && typeof x.meta.acc === "number") ? x.meta.acc : 0), 0);
+          u.avgAcc = Math.round(sumAcc / testLogs.length);
+        }
+      });
+
+      adminCacheLogs = logs;
+      adminCacheUsers = Object.values(usersMap).sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0));
+
+      // Update badges & summary stats
+      if (cloudConnected) {
+        badge.textContent = "🟢 Cloud Live";
+        badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400";
+      } else if (fbUrl) {
+        badge.textContent = "🟠 Cloud Offline";
+        badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400";
+      } else {
+        badge.textContent = "🟡 Local Only";
+        badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300";
+      }
+
+      const now = Date.now();
+      document.getElementById("admTotalUsers").textContent = adminCacheUsers.length;
+      document.getElementById("admActiveToday").textContent = adminCacheUsers.filter(u => u.lastActive && isSameDay(u.lastActive, now)).length;
+      document.getElementById("admTotalLogs").textContent = adminCacheLogs.length;
+      document.getElementById("admTestsDone").textContent = adminCacheLogs.filter(l => l.type === "test_complete").length;
+
+      // Populate user filter dropdown
+      const sel = document.getElementById("admLogUserFilter");
+      const prevVal = sel.value;
+      sel.innerHTML = `<option value="all">सभी Users (${adminCacheUsers.length})</option>` +
+        adminCacheUsers.map(u => `<option value="${escapeHtml(u.id)}">${escapeHtml(u.name)}</option>`).join("");
+      if ([...sel.options].some(o => o.value === prevVal)) sel.value = prevVal;
+
+      renderAdminUsers();
+      renderAdminLogs();
+      btn.textContent = "🔄 Refresh";
+    }
+
+    function renderAdminUsers() {
+      const q = (document.getElementById("admUserSearch").value || "").trim().toLowerCase();
+      const list = adminCacheUsers.filter(u => !q || `${u.name} ${u.exam || ""} ${u.lastAction || ""}`.toLowerCase().includes(q));
+      const wrap = document.getElementById("admUsersList");
+
+      if (!list.length) {
+        wrap.innerHTML = `<div class="col-span-full text-center py-8 text-xs font-bold" style="color:var(--muted)">अभी कोई यूज़र लॉगिन रिकॉर्ड नहीं मिला।</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(u => `
+        <div class="p-3.5 rounded-2xl border flex flex-col justify-between gap-2" style="border-color:var(--border); background:var(--surface-2)">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                ${escapeHtml((u.name || "U").charAt(0).toUpperCase())}
+              </div>
+              <div class="min-w-0">
+                <div class="font-extrabold text-sm truncate">${escapeHtml(u.name)}</div>
+                <div class="text-[10px] font-bold" style="color:var(--muted)">${escapeHtml(u.exam || "SSC")} • ${escapeHtml(u.device || "📱")}</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-mono-num font-extrabold px-2 py-0.5 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 shrink-0">
+              ${u.actionsCount || 0} Actions
+            </span>
+          </div>
+
+          <div class="text-[11px] font-medium space-y-0.5" style="color:var(--muted)">
+            <div>🕒 <strong>Last Active:</strong> ${u.lastActive ? formatTimeIST(u.lastActive) : "—"}</div>
+            <div>📅 <strong>First Login:</strong> ${u.firstLogin ? formatTimeIST(u.firstLogin) : "—"}</div>
+            ${u.lastAction ? `<div class="truncate">📌 <strong>Last:</strong> ${escapeHtml(u.lastAction)}</div>` : ''}
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t text-[11px] font-extrabold" style="border-color:var(--border)">
+            <span>🔑 ${u.loginCount || 1} Visits • 🏆 ${u.testsDone || 0} Tests${typeof u.avgAcc === "number" ? ` (${u.avgAcc}%)` : ''}</span>
+            <button onclick="viewSingleUserLogs('${escapeHtml(u.id)}')" class="text-blue-600 dark:text-blue-400 hover:underline">History →</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function viewSingleUserLogs(userId) {
+      document.getElementById("admLogUserFilter").value = userId;
+      document.getElementById("admLogTypeFilter").value = "all";
+      switchAdminTab("logs");
+      renderAdminLogs();
+    }
+
+    function renderAdminLogs() {
+      const uid = document.getElementById("admLogUserFilter").value;
+      const typ = document.getElementById("admLogTypeFilter").value;
+      const q = (document.getElementById("admLogSearch").value || "").trim().toLowerCase();
+
+      const filtered = adminCacheLogs.filter(l => {
+        if (uid !== "all" && (l.userId || sanitizeKey(l.userName)) !== uid) return false;
+        if (typ !== "all" && l.type !== typ) return false;
+        if (q && !`${l.userName} ${l.detail} ${l.type}`.toLowerCase().includes(q)) return false;
+        return true;
+      }).slice(0, 200);
+
+      const typeMeta = {
+        login:         { icon: "🔑", cls: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" },
+        logout:        { icon: "🚪", cls: "bg-slate-500/15 text-slate-600 dark:text-slate-300" },
+        test_start:    { icon: "▶",  cls: "bg-blue-500/15 text-blue-600 dark:text-blue-400" },
+        test_complete: { icon: "🏆", cls: "bg-amber-500/15 text-amber-700 dark:text-amber-300" },
+        flashcards:    { icon: "🃏", cls: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400" },
+        key:           { icon: "📖", cls: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300" },
+        pdf:           { icon: "📥", cls: "bg-rose-500/15 text-rose-600 dark:text-rose-400" },
+        module:        { icon: "🧠", cls: "bg-teal-500/15 text-teal-700 dark:text-teal-300" },
+        ai_import:     { icon: "⚡", cls: "bg-violet-500/15 text-violet-700 dark:text-violet-300" },
+        drill:         { icon: "📂", cls: "bg-blue-500/10 text-blue-600 dark:text-blue-400" },
+        tab:           { icon: "📑", cls: "bg-slate-500/10 text-slate-600 dark:text-slate-300" }
+      };
+
+      const wrap = document.getElementById("admLogsList");
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="text-center py-8 text-xs font-bold" style="color:var(--muted)">इस फ़िल्टर में कोई एक्टिविटी नहीं मिली।</div>`;
+        return;
+      }
+
+      wrap.innerHTML = filtered.map(l => {
+        const tm = typeMeta[l.type] || { icon: "📌", cls: "bg-blue-500/10 text-blue-600" };
+        return `
+          <div class="p-3 rounded-2xl border flex items-start justify-between gap-2.5 text-xs" style="border-color:var(--border); background:var(--surface-2)">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 ${tm.cls}">${tm.icon}</span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                  <span class="font-extrabold text-blue-600 dark:text-blue-400">${escapeHtml(l.userName || "Unknown")}</span>
+                  <span class="text-[10px] font-bold" style="color:var(--muted)">• ${escapeHtml(l.device || "")}</span>
+                </div>
+                <div class="font-semibold leading-snug break-words">${escapeHtml(l.detail)}</div>
+              </div>
+            </div>
+            <span class="font-mono-num text-[10px] font-bold shrink-0 whitespace-nowrap" style="color:var(--muted)">${formatTimeIST(l.ts)}</span>
+          </div>`;
+      }).join("");
+    }
+
+    async function saveAdminFirebaseUrl() {
+      const url = document.getElementById("admFirebaseUrlInput").value.trim().replace(/\/+$/, "");
+      const msg = document.getElementById("admFirebaseMsg");
+      msg.classList.remove("hidden", "text-emerald-600", "text-rose-600");
+
+      if (!url) {
+        localStorage.removeItem(STORAGE_FB_URL);
+        msg.textContent = "ℹ️ Firebase URL हटा दिया गया — अब केवल Local Tracking चलेगी।";
+        msg.classList.add("text-emerald-600");
+        refreshAdminTracker();
+        return;
+      }
+      if (!/^https:\/\/.+\.firebaseio\.com$/i.test(url) && !/^https:\/\/.+\.firebasedatabase\.app$/i.test(url)) {
+        msg.textContent = "❌ कृपया सही Firebase Realtime Database URL डालें (https://...firebaseio.com या ...firebasedatabase.app)";
+        msg.classList.add("text-rose-600");
+        return;
+      }
+
+      localStorage.setItem(STORAGE_FB_URL, url);
+      msg.textContent = "⏳ कनेक्शन चेक हो रहा है...";
+      try {
+        const res = await fetch(`${url}/gs_master_tracker/ping.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ok: true, ts: Date.now() })
+        });
+        if (res.ok) {
+          msg.textContent = "✅ Firebase Cloud Live Sync कनेक्ट हो गया! अब यही URL index.html के DEFAULT_FIREBASE_DB_URL में डालकर GitHub पर अपलोड करें।";
+          msg.classList.add("text-emerald-600");
+          refreshAdminTracker();
+        } else {
+          msg.textContent = "⚠️ Firebase रूल्स ब्लॉक कर रहे हैं (Status " + res.status + ") — Realtime Database Rules में read/write true करें।";
+          msg.classList.add("text-rose-600");
+        }
+      } catch (e) {
+        msg.textContent = "❌ कनेक्ट नहीं हो पाया: " + e.message;
+        msg.classList.add("text-rose-600");
+      }
+    }
+
+    function exportTrackerLogs() {
+      const payload = { exportedAt: new Date().toISOString(), users: adminCacheUsers, logs: adminCacheLogs };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "gs-master-activity-logs.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    async function clearTrackerLogs() {
+      if (!confirm("क्या आप Local (और यदि कनेक्टेड है तो Cloud) Activity Logs साफ़ करना चाहते हैं?")) return;
+      localStorage.removeItem(STORAGE_TRACK_USERS);
+      localStorage.removeItem(STORAGE_TRACK_LOGS);
+      const fbUrl = getFirebaseDbUrl();
+      if (fbUrl && navigator.onLine) {
+        try { await fetch(`${fbUrl}/gs_master_tracker.json`, { method: "DELETE" }); } catch {}
+      }
+      refreshAdminTracker();
     }
 
     // ================= SERVICE WORKER REGISTRATION =================
