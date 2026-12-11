@@ -304,6 +304,80 @@
   </div>
 
   <script>
+    // ================= GS MASTER LIVE TRACKER (Synced with index.html) =================
+    const GS_USER_KEY = "gs_master_user_v1";
+    const GS_TRACK_USERS_KEY = "gs_master_track_users_v1";
+    const GS_TRACK_LOGS_KEY = "gs_master_track_logs_v1";
+    const GS_FB_URL_KEY = "gs_master_firebase_url_v1";
+    const GS_DEFAULT_FB_URL = "https://vocab-master-a761f-default-rtdb.firebaseio.com";
+
+    function gsGetFbUrl() {
+      const saved = (localStorage.getItem(GS_FB_URL_KEY) || "").trim();
+      return (saved || GS_DEFAULT_FB_URL).replace(/\/+$/, "");
+    }
+    function gsGetDevice() {
+      const ua = navigator.userAgent || "";
+      if (/tablet|ipad/i.test(ua)) return "📱 Tablet";
+      if (/mobile|android|iphone/i.test(ua)) return "📱 Mobile";
+      return "💻 PC";
+    }
+    function gsSanitizeKey(name) {
+      return String(name || "guest").trim().toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/gi, "_").replace(/^_+|_+$/g, "") || "guest";
+    }
+    function trackMindMapActivity(type, detail) {
+      let user = null;
+      try { user = JSON.parse(localStorage.getItem(GS_USER_KEY) || "null"); } catch {}
+      if (!user || !user.name) return;
+
+      const now = Date.now();
+      const userId = user.id || gsSanitizeKey(user.name);
+      const device = gsGetDevice();
+      const entry = {
+        id: `${now}_${Math.random().toString(36).slice(2, 6)}`,
+        userId,
+        userName: user.name,
+        exam: user.exam || "SSC",
+        device,
+        type,
+        detail,
+        ts: now
+      };
+
+      try {
+        const usersMap = JSON.parse(localStorage.getItem(GS_TRACK_USERS_KEY) || "{}") || {};
+        const ex = usersMap[userId] || {
+          id: userId, name: user.name, exam: user.exam || "SSC",
+          device, firstLogin: now, lastActive: now, loginCount: 1, actionsCount: 0, testsDone: 0
+        };
+        ex.lastActive = now;
+        ex.lastAction = detail;
+        ex.device = device;
+        ex.actionsCount = (ex.actionsCount || 0) + 1;
+        usersMap[userId] = ex;
+        const logs = JSON.parse(localStorage.getItem(GS_TRACK_LOGS_KEY) || "[]") || [];
+        logs.unshift(entry);
+        if (logs.length > 400) logs.length = 400;
+        localStorage.setItem(GS_TRACK_USERS_KEY, JSON.stringify(usersMap));
+        localStorage.setItem(GS_TRACK_LOGS_KEY, JSON.stringify(logs));
+      } catch {}
+
+      const fbUrl = gsGetFbUrl();
+      if (fbUrl && navigator.onLine) {
+        fetch(`${fbUrl}/gs_master_tracker/logs.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(entry),
+          keepalive: true
+        }).catch(() => {});
+        fetch(`${fbUrl}/gs_master_tracker/users/${encodeURIComponent(userId)}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: userId, name: user.name, exam: user.exam || "SSC", device, lastActive: now, lastAction: detail }),
+          keepalive: true
+        }).catch(() => {});
+      }
+    }
+
     const STORAGE_CUSTOM_DATA = "gs_master_mindmap_custom_v3";
     const STORAGE_HIDDEN_BRANCHES = "gs_master_mindmap_hidden_v3";
     const PALETTE_COLORS = ["#2563eb", "#e11d48", "#7c3aed", "#059669", "#d97706", "#0891b2", "#ea580c", "#0d9488"];
@@ -526,6 +600,8 @@
       revealedKeys.clear();
       document.getElementById("factCard").classList.add("hidden");
       renderAll();
+      const t = getCurrentTopic();
+      if (t) trackMindMapActivity("module", `Mind Map टॉपिक देखा: ${t.title}`);
     }
 
     function renderBranchFocusPills() {
@@ -566,6 +642,11 @@
       document.getElementById("factCard").classList.add("hidden");
       renderBranchFocusPills();
       renderWorkspace();
+      if (bid !== "all") {
+        const t = getCurrentTopic();
+        const b = t && (t.branches || []).find(x => x.id === bid);
+        if (b) trackMindMapActivity("module", `Mind Map ब्रांच खोली: ${t.title} → ${b.label}`);
+      }
     }
 
     function setViewStyle(style) {
@@ -590,6 +671,10 @@
       document.getElementById("recallProgress").classList.toggle("hidden", !recallMode);
       document.getElementById("factCard").classList.add("hidden");
       renderWorkspace();
+      if (recallMode) {
+        const t = getCurrentTopic();
+        trackMindMapActivity("module", `Mind Map Recall Mode ON (${t ? t.title : "Static GK"})`);
+      }
     }
 
     function updateRecallCounter() {
