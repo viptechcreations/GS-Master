@@ -1,1299 +1,1803 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="hi">
 <head>
-    <!-- Primary SEO Meta Tags -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VIP Tech Creations | Official Website & AI EdTech Ecosystem</title>
-    <meta name="application-name" content="VIP Tech Creations">
-    <meta name="apple-mobile-web-app-title" content="VIP Tech Creations">
-    <meta name="theme-color" content="#050507">
-    <meta name="description" content="Official hub of VIP Tech Creations (Govt. of India MSME Registered: UDYAM-UP-01-0220047). Explore Examcracker Education AI Mock Platform, GS Master, Math Master, Vocab Master App, Devi Ji Digital Library, Smart Abhyas, Lingua Officer, Sarkari Resizer, and Super Speedo.">
-    <meta name="keywords" content="VIP Tech Creations, VIP Creation, viptechcreations, UDYAM-UP-01-0220047, Examcracker Education, GS Master, Math Master, Vocab Master App, Devi Ji Digital Library, Smart Abhyas, Lingua Officer, Sarkari Resizer, Super Speedo">
-    <meta name="author" content="VIP Tech Creations">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://viptechcreations.github.io/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GS Master — Notes, PYQ, AI &amp; Books</title>
 
-    <!-- Clean Official VIP Logo Favicon -->
-    <link rel="icon" type="image/png" sizes="512x512" href="https://viptechcreations.github.io/favicon.png">
-    <link rel="shortcut icon" type="image/png" href="https://viptechcreations.github.io/favicon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://viptechcreations.github.io/favicon.png">
+  <!-- PWA Manifest & App Meta Tags -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GS Master" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://viptechcreations.github.io/">
-    <meta property="og:site_name" content="VIP Tech Creations">
-    <meta property="og:title" content="VIP Tech Creations | Official Website & AI EdTech Ecosystem">
-    <meta property="og:description" content="Govt. of India MSME Registered Enterprise (UDYAM-UP-01-0220047). Explore live AI-powered EdTech platforms, GS Master, Math Master, government exam utilities, and Android apps.">
-    <meta property="og:image" content="https://viptechcreations.github.io/favicon.png">
+  <!-- Google Fonts: Plus Jakarta Sans, Noto Sans Devanagari & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-    [
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "VIP Tech Creations",
-        "alternateName": ["VIP Creation", "viptechcreations.github.io"],
-        "url": "https://viptechcreations.github.io/"
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "VIP Tech Creations",
-        "alternateName": "VIP Creation",
-        "url": "https://viptechcreations.github.io/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://viptechcreations.github.io/favicon.png",
-          "width": 512,
-          "height": 512
-        },
-        "image": "https://viptechcreations.github.io/favicon.png",
-        "identifier": "UDYAM-UP-01-0220047",
-        "sameAs": [
-          "https://github.com/viptechcreations",
-          "http://www.youtube.com/@VIPTechCreations",
-          "https://www.instagram.com/viptechcreations/",
-          "https://viptechcreations.github.io/ExamCracker/",
-          "https://viptechcreations.github.io/GS-Master/",
-          "https://viptechcreations.github.io/Math-master/",
-          "https://vocab-master-sigma.vercel.app/index.html",
-          "https://viptechcreations.github.io/library/",
-          "https://viptechcreations.github.io/SmartAbhyas/",
-          "https://viptechcreations.github.io/lingua-officer/",
-          "https://viptechcreations.github.io/sarkari-resizer/"
-        ],
-        "address": {
-          "@type": "PostalAddress",
-          "addressRegion": "Uttar Pradesh",
-          "addressCountry": "IN"
-        },
-        "description": "Government of India MSME Registered (UDYAM-UP-01-0220047) EdTech and Utility Software Development Studio specializing in AI-powered web learning platforms, Sarkari exam utilities, and Flutter Android applications."
-      }
-    ]
-    </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f0f5ff;
+      --surface: #ffffff;
+      --surface-2: #eff6ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbeafe;
+    }
+    html.dark {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .duo-btn {
+      border-bottom-width: 4px;
+      transition: transform 0.08s ease, border-bottom-width 0.08s ease;
+    }
+    .duo-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .opt-btn { transition: all 0.15s ease; }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #2563eb;
+      background: rgba(37, 99, 235, 0.06);
+    }
 
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    /* 3D Flip Flashcard (Used on PYQ / AI / Vault) */
+    .fc-scene {
+      perspective: 1200px;
+      min-height: 300px;
+    }
+    .fc-card {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+      background: var(--surface);
+      border: 2.5px solid #2563eb;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      border-color: #10b981;
+      overflow-y: auto;
+    }
+    .fc-card .fc-back { pointer-events: none; }
+    .fc-card.flipped .fc-back { pointer-events: auto; }
+    .fc-card.flipped .fc-face:not(.fc-back) { pointer-events: none; }
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
-
-    <!-- GSAP & ScrollTrigger CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-    <style>
-        :root {
-            --bg-black: #050507;
-            --crimson: #FF1E38;
-        }
-
-        body {
-            background-color: var(--bg-black);
-            color: #F8FAFC;
-            overflow-x: hidden;
-        }
-
-        /* Floating Embers Canvas */
-        #embersCanvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        /* Navbar Glass */
-        .neon-nav {
-            background: rgba(5, 5, 7, 0.78);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        /* Red Neon Slash Hero Beams with Pulse */
-        .hero-slash-1 {
-            position: absolute;
-            width: 150vw;
-            height: 2.5px;
-            top: 28%;
-            left: -25vw;
-            background: linear-gradient(90deg, transparent 5%, rgba(255, 30, 56, 0.95) 35%, #FF8A99 50%, rgba(255, 30, 56, 0.95) 65%, transparent 95%);
-            transform: rotate(-16deg);
-            box-shadow: 0 0 32px 8px rgba(255, 30, 56, 0.6), 0 0 85px 18px rgba(255, 30, 56, 0.28);
-            pointer-events: none;
-            animation: slashPulse 4.5s ease-in-out infinite alternate;
-        }
-        .hero-slash-2 {
-            position: absolute;
-            width: 150vw;
-            height: 2px;
-            top: 58%;
-            left: -25vw;
-            background: linear-gradient(90deg, transparent 10%, rgba(255, 30, 56, 0.85) 45%, #FF8A99 55%, transparent 90%);
-            transform: rotate(13deg);
-            box-shadow: 0 0 28px 6px rgba(255, 30, 56, 0.5);
-            pointer-events: none;
-            animation: slashPulse 5.5s ease-in-out infinite alternate-reverse;
-        }
-        @keyframes slashPulse {
-            0% { opacity: 0.55; filter: brightness(0.9); }
-            100% { opacity: 1; filter: brightness(1.25); }
-        }
-        .hero-radial-red {
-            background: radial-gradient(circle at 50% 25%, rgba(255, 30, 56, 0.22) 0%, rgba(255, 30, 56, 0.05) 42%, transparent 72%);
-        }
-
-        /* Dark Bento Glass Card with 3D Perspective */
-        .bento-card {
-            background: linear-gradient(155deg, rgba(22, 22, 28, 0.9), rgba(9, 9, 12, 0.96));
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            transform-style: preserve-3d;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-        .bento-card:hover {
-            border-color: rgba(255, 30, 56, 0.6);
-            box-shadow: 0 22px 48px -14px rgba(255, 30, 56, 0.32);
-        }
-
-        /* Red Neon Button */
-        .btn-crimson {
-            background: linear-gradient(135deg, #FF1E38 0%, #D90B26 100%);
-            box-shadow: 0 0 24px -4px rgba(255, 30, 56, 0.65);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .btn-crimson:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 0 36px 0px rgba(255, 30, 56, 0.9);
-        }
-
-        /* Swinging Lanyard ID Card (Like Video 00:10-00:12) */
-        .lanyard-swing {
-            transform-origin: top center;
-            animation: pendulumSwing 4.8s ease-in-out infinite;
-        }
-        @keyframes pendulumSwing {
-            0%, 100% { transform: rotate(-2.8deg); }
-            50% { transform: rotate(2.8deg); }
-        }
-
-        /* Accordion Service Row */
-        .service-row {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            transition: background-color 0.25s ease, border-color 0.25s ease;
-        }
-        .service-row:hover {
-            background-color: rgba(255, 30, 56, 0.05);
-            border-color: rgba(255, 30, 56, 0.4);
-        }
-        .service-body {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-            opacity: 0;
-        }
-        .service-row.open .service-body {
-            max-height: 200px;
-            opacity: 1;
-        }
-        .service-row.open .service-plus {
-            transform: rotate(45deg);
-            color: #FF1E38;
-        }
-
-        /* Infinite Toolkit Marquee (Like Video 00:16-00:17) */
-        @keyframes toolkitMarquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        .animate-toolkit-marquee {
-            display: flex;
-            width: max-content;
-            animation: toolkitMarquee 22s linear infinite;
-        }
-        .animate-toolkit-marquee:hover {
-            animation-play-state: paused;
-        }
-
-        /* Glowing Skill Bar */
-        .skill-bar-fill {
-            width: 0%;
-            background: linear-gradient(90deg, #990F22 0%, #FF1E38 65%, #FF7A8C 100%);
-            box-shadow: 0 0 14px rgba(255, 30, 56, 0.7);
-        }
-
-        /* Glowing Contact Box */
-        .contact-glow-box {
-            background: linear-gradient(160deg, rgba(18, 10, 14, 0.94), rgba(8, 8, 11, 0.98));
-            border: 1px solid rgba(255, 30, 56, 0.45);
-            box-shadow: 0 0 65px -18px rgba(255, 30, 56, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        }
-
-        /* ---------- Crimson Red Neon Forge Splash Screen (UNCHANGED) ---------- */
-        #vipSplash {
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            display: grid;
-            place-items: center;
-            cursor: pointer;
-            user-select: none;
-            padding: 0 16px;
-            animation: splashFailsafe 0.4s ease 9.5s forwards;
-        }
-        @keyframes splashFailsafe {
-            to { opacity: 0; visibility: hidden; pointer-events: none; }
-        }
-        .splash-backdrop {
-            position: absolute;
-            inset: 0;
-            background: #050507;
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .splash-heat {
-            position: absolute;
-            width: 72vmin;
-            height: 72vmin;
-            border-radius: 9999px;
-            background: radial-gradient(circle, rgba(255, 30, 56, 0.28) 0%, rgba(153, 15, 34, 0.12) 45%, transparent 72%);
-            opacity: 0;
-            transform: scale(0.8);
-            transition: opacity 0.9s ease, transform 1.1s ease;
-            pointer-events: none;
-        }
-        .splash-heat.active { opacity: 1; transform: scale(1); }
-        .splash-word {
-            position: relative;
-            display: flex;
-            align-items: baseline;
-            white-space: nowrap;
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 800;
-            font-size: clamp(26px, 6.2vw, 86px);
-            line-height: 1.05;
-            letter-spacing: -0.03em;
-            transform-origin: top left;
-        }
-        .splash-anvil {
-            position: absolute;
-            left: -4%;
-            right: -4%;
-            bottom: -0.04em;
-            height: 1.5px;
-            background: linear-gradient(90deg, transparent, rgba(255, 30, 56, 0.75), transparent);
-            box-shadow: 0 0 12px rgba(255, 30, 56, 0.55);
-            opacity: 0;
-            transform: scaleX(0.3);
-            transition: opacity 0.6s ease, transform 0.7s ease;
-        }
-        .splash-anvil.active { opacity: 1; transform: scaleX(1); }
-        .splash-letter-wrap { position: relative; display: inline-block; }
-        .splash-letter { display: inline-block; opacity: 0; transform-origin: bottom center; }
-        .splash-space { display: inline-block; width: 0.28em; }
-        .splash-flash {
-            position: absolute;
-            left: -30%;
-            right: -30%;
-            bottom: -0.08em;
-            height: 0.18em;
-            background: radial-gradient(ellipse at center, rgba(255, 200, 210, 0.95) 0%, rgba(255, 30, 56, 0.75) 40%, transparent 72%);
-            filter: blur(2px);
-            opacity: 0;
-            pointer-events: none;
-        }
-        .splash-spark-origin { position: absolute; bottom: 0.08em; left: 50%; width: 0; height: 0; pointer-events: none; }
-        .splash-spark {
-            position: absolute;
-            border-radius: 9999px;
-            background: #FF6B7F;
-            box-shadow: 0 0 8px 2px rgba(255, 30, 56, 0.95), 0 0 18px 3px rgba(255, 30, 56, 0.65);
-            opacity: 0;
-        }
-        .splash-tagline {
-            position: absolute;
-            top: calc(100% + 20px);
-            left: 50%;
-            transform: translateX(-50%);
-            white-space: nowrap;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10.5px;
-            letter-spacing: 0.42em;
-            text-transform: uppercase;
-            color: #94A3B8;
-            opacity: 0;
-            transition: opacity 0.75s ease, letter-spacing 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .splash-tagline.active { opacity: 1; letter-spacing: 0.22em; }
-        .splash-skip-hint {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: rgba(148, 163, 184, 0.55);
-            transition: opacity 0.3s ease;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #050507; }
-        ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #FF1E38; }
-    </style>
+    /* Notification-Style Suggestion & Rating Widget */
+    #fbFab {
+      position: fixed;
+      bottom: 76px;
+      right: 14px;
+      z-index: 45;
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid #d4af37;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    #fbFab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.28);
+    }
+    #fbToast {
+      position: fixed;
+      bottom: 124px;
+      right: 14px;
+      width: 325px;
+      max-width: calc(100vw - 28px);
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid #d4af37;
+      border-radius: 1.25rem;
+      padding: 15px 16px;
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.22);
+      z-index: 48;
+      transform: translateY(130%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+    #fbToast.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .fb-star {
+      font-size: 25px;
+      line-height: 1;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s ease, transform 0.12s ease;
+    }
+    html.dark .fb-star { color: #334155; }
+    .fb-star.active { color: #eab308; }
+    .fb-star:hover { transform: scale(1.15); }
+    .fb-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .fb-chip.selected {
+      background: rgba(234, 179, 8, 0.18);
+      border-color: #d4af37;
+      color: #a16207;
+    }
+    html.dark .fb-chip.selected {
+      color: #facc15;
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-[#FF1E38] selection:text-white">
+<body class="min-h-screen flex flex-col pb-24">
 
-    <!-- Floating Red/White Glowing Embers Background -->
-    <canvas id="embersCanvas" aria-hidden="true"></canvas>
-
-    <!-- Crimson Red Neon Forge Splash Screen -->
-    <div id="vipSplash" aria-hidden="true" title="Click or press any key to skip">
-        <div id="splashBackdrop" class="splash-backdrop"></div>
-        <div id="splashHeat" class="splash-heat"></div>
-        <div id="splashStage" class="relative flex flex-col items-center">
-            <div id="splashWord" class="splash-word text-white">
-                <span id="splashAnvil" class="splash-anvil"></span>
-            </div>
-            <p id="splashTagline" class="splash-tagline">MSME REGISTERED • AI EDTECH STUDIO</p>
+  <!-- ================= STICKY HEADER ================= -->
+  <header class="sticky top-0 z-30 app-card border-x-0 border-t-0 backdrop-blur-md bg-white/95 dark:bg-[#111a2e]/95 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Left: Brand Identity (5x Tap GS Logo = Secret Admin Tracker) -->
+      <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer group min-w-0">
+        <div id="gsLogoBtn" onclick="handleLogoTap(event)" class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 text-white font-extrabold text-base flex items-center justify-center shadow-md border-b-4 border-blue-900 group-hover:scale-105 transition-transform select-none" title="GS Master">
+          GS
         </div>
-        <div id="splashSkipHint" class="splash-skip-hint">Tap anywhere to skip</div>
+        <div class="min-w-0" onclick="goHome()">
+          <h1 class="font-extrabold text-base sm:text-lg leading-none tracking-tight text-slate-900 dark:text-white truncate">GS Master</h1>
+          <p class="text-[11px] font-semibold mt-0.5 text-blue-600 dark:text-blue-400 truncate">Notes • PYQ • AI • Books</p>
+        </div>
+      </div>
+
+      <!-- Right: User Pill, Offline Pill, Install App & Theme Toggle -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="headerUserPill" onclick="openProfileModal()" class="hidden px-2.5 py-1.5 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 max-w-[125px] sm:max-w-[160px] transition hover:border-blue-500" style="border-color:var(--border); background:var(--surface-2)" title="User Profile">
+          <span>👤</span><span id="headerUserName" class="truncate">Student</span>
+        </button>
+        <span id="offlineBadge" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+          📡 Offline
+        </span>
+        <button id="installAppBtn" onclick="handleInstallClick()" class="duo-btn px-3 py-1.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold flex items-center gap-1 shadow-sm">
+          <span>📲</span><span class="hidden sm:inline">Install</span>
+        </button>
+        <button onclick="toggleTheme()" id="themeBtn" class="w-9 h-9 rounded-xl border flex items-center justify-center text-base transition" style="border-color:var(--border); background:var(--surface-2)" title="Toggle Theme">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTAINER ================= -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1">
+
+    <!-- ================= HOME / DASHBOARD VIEW ================= -->
+    <section id="homeView">
+
+      <!-- 4-Card Stats Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-5">
+        <div class="app-card rounded-2xl p-3.5 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--muted)">Active Topics</div>
+          <div id="statTopics" class="font-mono-num font-extrabold text-xl sm:text-2xl text-blue-600 dark:text-blue-400 mt-0.5">0</div>
+        </div>
+        <div class="app-card rounded-2xl p-3.5 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--muted)">Qs Solved</div>
+          <div id="statSolved" class="font-mono-num font-extrabold text-xl sm:text-2xl text-emerald-600 dark:text-emerald-400 mt-0.5">0</div>
+        </div>
+        <div class="app-card rounded-2xl p-3.5 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--muted)">Accuracy</div>
+          <div id="statAccuracy" class="font-mono-num font-extrabold text-xl sm:text-2xl text-indigo-600 dark:text-indigo-400 mt-0.5">0%</div>
+        </div>
+        <div class="app-card rounded-2xl p-3.5 shadow-sm cursor-pointer hover:border-rose-400 transition" onclick="switchTab('vault')">
+          <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--muted)">Mistake Vault</div>
+          <div id="statVault" class="font-mono-num font-extrabold text-xl sm:text-2xl text-rose-600 dark:text-rose-400 mt-0.5">0</div>
+        </div>
+      </div>
+
+      <!-- Compact 3-Box Quick Modules: संविधान, Marathon & Mind Map -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-3 mb-5">
+        <a href="articles.html" onclick="trackActivity('module', 'संविधान Revision खोला')" class="rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition flex flex-col items-center justify-center text-center group">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl mb-1.5 group-hover:scale-105 transition">📜</div>
+          <h2 class="font-extrabold text-xs sm:text-sm leading-tight">संविधान</h2>
+          <p class="text-[10px] text-blue-100 font-medium mt-0.5 truncate w-full">Articles • Test</p>
+        </a>
+
+        <a href="marathons.html" onclick="trackActivity('module', 'Marathon Mocks खोला')" class="rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-rose-500 to-orange-500 text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition flex flex-col items-center justify-center text-center group">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl mb-1.5 group-hover:scale-105 transition">🔥</div>
+          <h2 class="font-extrabold text-xs sm:text-sm leading-tight">Marathon</h2>
+          <p class="text-[10px] text-rose-100 font-medium mt-0.5 truncate w-full">SSC • CDS</p>
+        </a>
+
+        <a href="mindmap.html" onclick="trackActivity('module', 'Mind Map Revision खोला')" class="rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition flex flex-col items-center justify-center text-center group">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl mb-1.5 group-hover:scale-105 transition">🧠</div>
+          <h2 class="font-extrabold text-xs sm:text-sm leading-tight">Mind Map</h2>
+          <p class="text-[10px] text-emerald-100 font-medium mt-0.5 truncate w-full">Static GK</p>
+        </a>
+      </div>
+
+      <!-- Active Tab Section Title + Search -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 id="sectionHeading" class="font-extrabold text-base sm:text-lg leading-tight">📖 Class Notes (Line-by-Line)</h2>
+          <p id="sectionSubheading" class="text-xs font-semibold mt-0.5" style="color:var(--muted)">हर लेक्चर और बुक चैप्टर से लाइन-बाई-लाइन मॉक टेस्ट व रिवीज़न की</p>
+        </div>
+
+        <div id="searchBarWrap" class="relative sm:w-72 shrink-0">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm opacity-60">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="renderActiveTabContent()"
+            placeholder="Search Topic, Lecture..."
+            class="w-full pl-9 pr-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border outline-none focus:ring-2 focus:ring-blue-500/40"
+            style="background:var(--surface); border-color:var(--border); color:var(--text)"
+          />
+        </div>
+      </div>
+
+      <!-- Subject Filter Pills (hidden on Vault tab) -->
+      <div id="subjectPillsWrap" class="flex gap-2 overflow-x-auto hide-scrollbar pb-2 mb-4"></div>
+
+      <!-- ⚡ AI Mode Studio Bar (Visible ONLY on AI Tab) -->
+      <div id="aiStudioPanel" class="hidden app-card rounded-3xl p-4 sm:p-5 mb-5 shadow-sm border-2 border-blue-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+          <div>
+            <h3 class="font-extrabold text-sm sm:text-base leading-tight">⚡ AI Question Generator &amp; JSON Manager</h3>
+            <p class="text-[11px] font-semibold mt-0.5" style="color:var(--muted)">अपनी सेव की हुई ChatGPT या Gemini चैट सीधे खोलें, सवालों का JSON बनवाएं और यहाँ Import करें</p>
+          </div>
+          <button onclick="openAiLinksModal()" class="px-3 py-1.5 rounded-xl border text-[11px] font-extrabold transition hover:border-blue-500 flex items-center gap-1" style="border-color:var(--border); background:var(--surface-2)">
+            <span>🔗</span><span>Chat Link Set करें</span>
+          </button>
+        </div>
+
+        <!-- Direct Chat Buttons: ChatGPT & Gemini -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3.5">
+          <button onclick="openAiChat('chatgpt')" class="duo-btn p-3 rounded-2xl bg-emerald-600 border-emerald-800 text-white text-left flex items-center justify-between gap-2 shadow-sm hover:brightness-105 transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg shrink-0">🤖</span>
+              <div class="min-w-0">
+                <div class="font-extrabold text-xs sm:text-sm leading-tight">Open ChatGPT Chat</div>
+                <div id="chatgptLinkStatus" class="text-[10px] text-emerald-100 font-semibold truncate mt-0.5">Default (chatgpt.com)</div>
+              </div>
+            </div>
+            <span class="text-sm font-extrabold shrink-0">↗</span>
+          </button>
+
+          <button onclick="openAiChat('gemini')" class="duo-btn p-3 rounded-2xl bg-blue-600 border-blue-800 text-white text-left flex items-center justify-between gap-2 shadow-sm hover:brightness-105 transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg shrink-0">✨</span>
+              <div class="min-w-0">
+                <div class="font-extrabold text-xs sm:text-sm leading-tight">Open Gemini Chat</div>
+                <div id="geminiLinkStatus" class="text-[10px] text-blue-100 font-semibold truncate mt-0.5">Default (gemini.google.com)</div>
+              </div>
+            </div>
+            <span class="text-sm font-extrabold shrink-0">↗</span>
+          </button>
+        </div>
+
+        <!-- Prompt Copy, JSON Import & Delete Controls -->
+        <div class="flex flex-wrap items-center gap-2 pt-3 border-t" style="border-color:var(--border)">
+          <button onclick="copyAiJsonPrompt()" id="btnCopyAiPrompt" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-500 flex items-center gap-1.5" style="border-color:var(--border); background:var(--surface-2)">
+            <span>📋</span><span>Copy JSON Prompt</span>
+          </button>
+          <button onclick="openAiImportModal()" class="duo-btn px-4 py-2 rounded-xl bg-indigo-600 border-indigo-800 text-white text-xs font-extrabold flex items-center gap-1.5">
+            <span>📥</span><span>Import JSON</span>
+          </button>
+          <button onclick="clearAiCustomForSubject()" id="btnClearAiCustom" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/10 text-rose-600 border border-rose-500/25 text-xs font-extrabold hover:bg-rose-500/20 transition flex items-center gap-1">
+            <span>🗑️</span><span id="clearAiCustomLabel">Remove All</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Content Grid (Topics / PDFs / Vault) -->
+      <div id="contentArea"></div>
+
+    </section>
+
+    <!-- ================= QUIZ / TEST ENGINE VIEW ================= -->
+    <section id="quizView" class="hidden max-w-3xl mx-auto">
+      <div class="app-card rounded-3xl p-5 sm:p-7 shadow-sm">
+        <!-- Quiz Top Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span id="qzCounter" class="font-mono-num text-xs font-extrabold px-3 py-1 rounded-xl bg-blue-500/15 text-blue-600 dark:text-blue-400">Q 1 / 18</span>
+            <span id="qzModeTag" class="text-[11px] font-extrabold px-2.5 py-1 rounded-xl" style="background:var(--surface-2); color:var(--muted)">Practice</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="qzTimer" class="font-mono-num text-xs font-extrabold px-3 py-1 rounded-xl" style="background:var(--surface-2)">⏱ 00:00</span>
+            <button onclick="togglePalette()" class="text-xs font-extrabold px-3 py-1 rounded-xl border transition hover:border-blue-500" style="border-color:var(--border); background:var(--surface-2)">☰ Palette</button>
+            <button onclick="exitQuiz()" class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-rose-500/10 text-rose-600 hover:bg-rose-500/20">✕</button>
+          </div>
+        </div>
+
+        <div id="qzTopicTitle" class="text-xs font-bold mb-2 truncate" style="color:var(--muted)"></div>
+        <div class="w-full h-2 rounded-full overflow-hidden mb-5" style="background:var(--surface-2)">
+          <div id="qzProgress" class="h-full bg-blue-600 transition-all duration-300 rounded-full" style="width:0%"></div>
+        </div>
+
+        <!-- Question Palette -->
+        <div id="qzPalette" class="hidden mb-5 p-3.5 rounded-2xl border" style="border-color:var(--border); background:var(--surface-2)">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold">Question Palette</span>
+            <span class="text-[10px] font-bold" style="color:var(--muted)">🟢 Answered • 🟣 Review • ⚪ Unseen</span>
+          </div>
+          <div id="qzPaletteGrid" class="grid grid-cols-6 sm:grid-cols-10 gap-1.5"></div>
+        </div>
+
+        <!-- Question -->
+        <h2 id="qzQuestion" class="font-extrabold text-base sm:text-lg leading-relaxed mb-5"></h2>
+
+        <!-- Options -->
+        <div id="qzOptions" class="space-y-2.5 mb-5"></div>
+
+        <!-- Instant Feedback Box -->
+        <div id="qzFeedback" class="hidden rounded-2xl p-4 mb-5 border text-xs sm:text-sm leading-relaxed">
+          <div id="qzFbStatus" class="font-extrabold mb-1"></div>
+          <p id="qzFbExp" class="font-medium mb-2"></p>
+          <div id="qzFbNote" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300"></div>
+        </div>
+
+        <!-- Footer Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t" style="border-color:var(--border)">
+          <div class="flex items-center gap-2">
+            <button onclick="prevQ()" id="qzPrev" class="px-4 py-2 rounded-xl border text-xs font-extrabold transition" style="border-color:var(--border); background:var(--surface-2)">← पिछला</button>
+            <button onclick="toggleMarkReview()" id="qzReviewBtn" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold transition" style="border-color:var(--border); background:var(--surface-2)">🚩 Review</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="nextQ()" id="qzNext" class="duo-btn px-5 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">अगला →</button>
+            <button onclick="submitQuiz()" class="duo-btn px-5 py-2 rounded-xl bg-emerald-600 border-emerald-800 text-white text-xs font-extrabold">✓ Submit</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ RESULT VIEW ================= -->
+    <section id="resultView" class="hidden max-w-3xl mx-auto space-y-4">
+      <div class="app-card rounded-3xl p-6 sm:p-8 text-center shadow-sm">
+        <div id="resEmoji" class="text-5xl mb-2">🏆</div>
+        <h2 id="resTitle" class="font-extrabold text-xl sm:text-2xl mb-1">Test पूरा हुआ!</h2>
+        <p id="resSub" class="text-xs sm:text-sm font-semibold mb-5" style="color:var(--muted)"></p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="rounded-2xl p-3 bg-blue-500/10 border border-blue-500/25">
+            <div id="resScore" class="font-mono-num font-extrabold text-xl text-blue-600 dark:text-blue-400">0</div>
+            <div class="text-[11px] font-bold" style="color:var(--muted)">Score</div>
+          </div>
+          <div class="rounded-2xl p-3 bg-emerald-500/10 border border-emerald-500/25">
+            <div id="resCorrect" class="font-mono-num font-extrabold text-xl text-emerald-600 dark:text-emerald-400">0</div>
+            <div class="text-[11px] font-bold" style="color:var(--muted)">सही</div>
+          </div>
+          <div class="rounded-2xl p-3 bg-rose-500/10 border border-rose-500/25">
+            <div id="resWrong" class="font-mono-num font-extrabold text-xl text-rose-600 dark:text-rose-400">0</div>
+            <div class="text-[11px] font-bold" style="color:var(--muted)">गलत</div>
+          </div>
+          <div class="rounded-2xl p-3 bg-amber-500/10 border border-amber-500/25">
+            <div id="resAcc" class="font-mono-num font-extrabold text-xl text-amber-600 dark:text-amber-400">0%</div>
+            <div class="text-[11px] font-bold" style="color:var(--muted)">Accuracy</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <button id="resWrongRetryBtn" onclick="retryWrongFromResult()" class="hidden duo-btn px-5 py-2.5 rounded-2xl bg-rose-600 border-rose-800 text-white text-xs sm:text-sm font-extrabold">
+            🛡️ Practice Wrong Only
+          </button>
+          <button onclick="goHome()" class="duo-btn px-5 py-2.5 rounded-2xl bg-blue-600 border-blue-800 text-white text-xs sm:text-sm font-extrabold">
+            ← Home पर वापस
+          </button>
+        </div>
+      </div>
+
+      <div class="app-card rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-extrabold text-sm sm:text-base">📋 Answer Review</h3>
+          <div class="flex gap-1.5">
+            <button onclick="setReviewFilter('all')" data-rf="all" class="rf-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-blue-600 text-white">All</button>
+            <button onclick="setReviewFilter('wrong')" data-rf="wrong" class="rf-btn px-3 py-1 rounded-xl text-xs font-extrabold app-card">Wrong/Skip</button>
+            <button onclick="setReviewFilter('correct')" data-rf="correct" class="rf-btn px-3 py-1 rounded-xl text-xs font-extrabold app-card">Correct</button>
+          </div>
+        </div>
+        <div id="resReviewList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ================= 3D FLIP FLASHCARDS VIEW (PYQ / AI / Vault) ================= -->
+    <section id="flashcardView" class="hidden max-w-2xl mx-auto">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <button onclick="goHome()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface)">← वापस</button>
+        <div class="text-center min-w-0">
+          <div id="fcTitle" class="font-extrabold text-sm truncate">Flashcards</div>
+          <div id="fcCounter" class="font-mono-num text-xs font-bold text-blue-600 dark:text-blue-400">1 / 18</div>
+        </div>
+        <button onclick="shuffleFlashcards()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface)">🔀 Shuffle</button>
+      </div>
+
+      <div class="fc-scene mb-5" onclick="document.getElementById('fcCard').classList.toggle('flipped')">
+        <div id="fcCard" class="fc-card">
+          <div class="fc-face shadow-md">
+            <div>
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400">प्रश्न</span>
+              <h3 id="fcFrontQ" class="font-extrabold text-base sm:text-lg leading-relaxed mt-4"></h3>
+            </div>
+            <div class="pt-3 border-t flex items-center justify-between text-xs font-bold text-blue-600 dark:text-blue-400" style="border-color:var(--border)">
+              <span>🔄 Tap / Space to Flip</span>
+              <span>उत्तर देखें →</span>
+            </div>
+          </div>
+
+          <div class="fc-face fc-back shadow-md">
+            <div>
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">सही उत्तर</span>
+              <div id="fcBackAns" class="font-extrabold text-base sm:text-lg text-emerald-600 dark:text-emerald-400 mt-3 mb-2"></div>
+              <p id="fcBackExp" class="text-xs sm:text-sm font-medium leading-relaxed mb-3" style="color:var(--text)"></p>
+            </div>
+            <div id="fcBackNote" class="hidden text-xs font-extrabold p-3 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-3">
+        <button onclick="fcNav(-1)" class="duo-btn flex-1 py-3 rounded-2xl border-2 text-xs sm:text-sm font-extrabold" style="border-color:var(--border); background:var(--surface)">← पिछला कार्ड</button>
+        <button onclick="fcNav(1)" class="duo-btn flex-1 py-3 rounded-2xl bg-blue-600 border-blue-800 text-white text-xs sm:text-sm font-extrabold">अगला कार्ड →</button>
+      </div>
+    </section>
+
+    <!-- ================= LINE-BY-LINE REVISION KEY VIEW ================= -->
+    <section id="keyView" class="hidden max-w-4xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <button onclick="goHome()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface)">← वापस</button>
+          <div>
+            <h2 id="keyTitle" class="font-extrabold text-base sm:text-lg leading-tight">Revision Key</h2>
+            <p id="keyCount" class="text-xs font-semibold" style="color:var(--muted)"></p>
+          </div>
+        </div>
+      </div>
+      <div id="keyList" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- ================= TEST MODE MODAL ================= -->
+  <div id="modeModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="app-card rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border-2 border-blue-500/30">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <span id="mmBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400"></span>
+          <h3 id="mmTitle" class="font-extrabold text-base sm:text-lg leading-snug mt-1.5"></h3>
+        </div>
+        <button onclick="closeModeModal()" class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm hover:bg-rose-500/15 text-rose-500">✕</button>
+      </div>
+
+      <!-- Custom Question Count Selector (e.g. 10, 15, 25, 50, Custom, All) -->
+      <div id="mmCountBox" class="p-3 rounded-2xl border mb-4" style="border-color:var(--border); background:var(--surface-2)">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--muted)">🎯 प्रश्नों की संख्या चुनें (Mock Size)</span>
+          <span id="mmCountActiveTag" class="font-mono-num text-[11px] font-extrabold text-blue-600 dark:text-blue-400"></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div id="mmPresetBtns" class="flex flex-wrap gap-1.5"></div>
+          <div class="flex items-center gap-1 ml-auto">
+            <input
+              type="number"
+              id="mmCustomCountInput"
+              min="1"
+              oninput="onCustomCountTyped(this.value)"
+              placeholder="Custom"
+              class="w-20 px-2.5 py-1 rounded-xl border font-mono-num text-xs font-extrabold text-center outline-none focus:ring-2 focus:ring-blue-500/40"
+              style="background:var(--surface); border-color:var(--border); color:var(--text)"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2.5 mb-5">
+        <button onclick="startTestWithMode('practice')" class="w-full text-left p-3.5 rounded-2xl border-2 transition hover:border-blue-500 flex items-center gap-3" style="border-color:var(--border); background:var(--surface-2)">
+          <span class="text-2xl">🎯</span>
+          <div>
+            <div class="font-extrabold text-sm">Practice Mode (Instant Answer)</div>
+            <div class="text-[11px] font-semibold" style="color:var(--muted)">तुरंत सही उत्तर, व्याख्या और 📌 Note Line</div>
+          </div>
+        </button>
+
+        <button onclick="startTestWithMode('ssc')" class="w-full text-left p-3.5 rounded-2xl border-2 transition hover:border-blue-500 flex items-center gap-3" style="border-color:var(--border); background:var(--surface-2)">
+          <span class="text-2xl">⏱️</span>
+          <div>
+            <div class="font-extrabold text-sm">SSC Exam Mode (+2 / -0.5)</div>
+            <div class="text-[11px] font-semibold" style="color:var(--muted)">एग्जाम टाइमर व SSC नेगेटिव मार्किंग के साथ</div>
+          </div>
+        </button>
+
+        <button onclick="startTestWithMode('cds')" class="w-full text-left p-3.5 rounded-2xl border-2 transition hover:border-blue-500 flex items-center gap-3" style="border-color:var(--border); background:var(--surface-2)">
+          <span class="text-2xl">🎖️</span>
+          <div>
+            <div class="font-extrabold text-sm">CDS Exam Mode (+0.83 / -0.27)</div>
+            <div class="text-[11px] font-semibold" style="color:var(--muted)">UPSC CDS पैटर्न नेगेटिव मार्किंग के साथ</div>
+          </div>
+        </button>
+      </div>
+
+      <label class="flex items-center gap-2 text-xs font-bold cursor-pointer select-none" style="color:var(--muted)">
+        <input type="checkbox" id="shuffleCheck" class="w-4 h-4 accent-blue-600 rounded" />
+        <span>प्रश्नों का क्रम Shuffle करें</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- ================= AI CHAT LINKS SETUP MODAL ================= -->
+  <div id="aiLinksModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="app-card rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border-2 border-blue-500/30">
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div>
+          <h3 class="font-extrabold text-base sm:text-lg leading-tight">🔗 अपनी Fixed AI Chat लिंक सेव करें</h3>
+          <p class="text-[11px] font-semibold mt-0.5" style="color:var(--muted)">एक बार अपनी ChatGPT / Gemini चैट का URL सेव कर दें — हर बार वही चैट खुलेगी!</p>
+        </div>
+        <button onclick="closeAiLinksModal()" class="w-8 h-8 rounded-xl text-rose-500 font-bold hover:bg-rose-500/15 shrink-0">✕</button>
+      </div>
+
+      <div class="space-y-3 mb-4">
+        <div>
+          <label class="block text-xs font-extrabold mb-1 text-emerald-600 dark:text-emerald-400">🤖 ChatGPT Chat URL</label>
+          <input id="inputChatgptUrl" type="url" placeholder="https://chatgpt.com/c/your-chat-id" class="w-full px-3.5 py-2.5 rounded-xl border text-xs font-semibold outline-none focus:ring-2 focus:ring-emerald-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold mb-1 text-blue-600 dark:text-blue-400">✨ Gemini Chat URL</label>
+          <input id="inputGeminiUrl" type="url" placeholder="https://gemini.google.com/app/your-chat-id" class="w-full px-3.5 py-2.5 rounded-xl border text-xs font-semibold outline-none focus:ring-2 focus:ring-blue-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)" />
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="resetAiLinks()" class="px-3.5 py-2.5 rounded-xl bg-rose-500/10 text-rose-600 text-xs font-extrabold hover:bg-rose-500/20">Reset</button>
+        <button onclick="saveAiLinks()" class="duo-btn flex-1 py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">💾 Links Save करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= AI JSON IMPORT MODAL ================= -->
+  <div id="aiImportModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="app-card rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-indigo-500/30 overflow-hidden">
+      <div class="px-5 py-4 border-b flex items-center justify-between gap-2" style="border-color:var(--border); background:var(--surface-2)">
+        <div>
+          <h3 class="font-extrabold text-base leading-tight">📥 AI JSON Import करें</h3>
+          <p id="aiImportSubLabel" class="text-[11px] font-semibold mt-0.5 text-blue-600 dark:text-blue-400"></p>
+        </div>
+        <button onclick="closeAiImportModal()" class="w-8 h-8 rounded-xl text-rose-500 font-bold hover:bg-rose-500/15">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-3.5 flex-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-extrabold mb-1" style="color:var(--muted)">Set का नाम (Optional)</label>
+            <input id="aiImportTitleInput" type="text" placeholder="जैसे: Polity AI Practice Set 1" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold outline-none focus:ring-2 focus:ring-blue-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold mb-1" style="color:var(--muted)">या .json फाइल चुनें</label>
+            <label class="w-full px-3 py-2 rounded-xl border text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1.5 hover:border-blue-500 transition" style="background:var(--surface-2); border-color:var(--border)">
+              <span>📁</span><span>Upload .json File</span>
+              <input id="aiJsonFileInput" type="file" accept=".json,application/json,text/plain" onchange="handleAiFileUpload(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[11px] font-extrabold" style="color:var(--muted)">ChatGPT / Gemini से मिला JSON यहाँ Paste करें</label>
+            <button onclick="document.getElementById('aiJsonTextarea').value=''" class="text-[11px] font-bold text-rose-500 hover:underline">Clear</button>
+          </div>
+          <textarea id="aiJsonTextarea" rows="8" placeholder='{"title": "AI Practice Set", "questions": [{"q": "प्रश्न...", "options": ["A", "B", "C", "D"], "ans": 0, "exp": "व्याख्या...", "note": "शॉर्ट नोट"}]}' class="w-full p-3 rounded-2xl border font-mono-num text-[11px] leading-relaxed outline-none focus:ring-2 focus:ring-blue-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)"></textarea>
+        </div>
+
+        <div id="aiImportError" class="hidden text-xs font-bold p-3 rounded-xl bg-rose-500/10 text-rose-600 border border-rose-500/25"></div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t flex items-center justify-end gap-2" style="border-color:var(--border)">
+        <button onclick="closeAiImportModal()" class="px-4 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface-2)">Cancel</button>
+        <button onclick="importAiJsonData()" class="duo-btn px-5 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">✅ Import &amp; Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= NAME LOGIN OVERLAY ================= -->
+  <div id="loginModal" class="hidden fixed inset-0 z-[70] bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="app-card rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-blue-500/40">
+      <div class="text-center mb-5">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-3xl bg-gradient-to-br from-blue-500 to-blue-700 text-white font-extrabold text-2xl flex items-center justify-center shadow-lg border-b-4 border-blue-900">
+          GS
+        </div>
+        <h2 class="font-extrabold text-xl sm:text-2xl tracking-tight">GS Master में स्वागत है!</h2>
+        <p class="text-xs font-semibold mt-1" style="color:var(--muted)">अपना नाम डालकर लॉगिन करें और स्मार्ट रिविज़न शुरू करें</p>
+      </div>
+
+      <form onsubmit="submitNameLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold mb-1.5" style="color:var(--muted)">👤 आपका नाम (Full Name)</label>
+          <input
+            type="text"
+            id="loginNameInput"
+            required
+            minlength="2"
+            maxlength="40"
+            autocomplete="name"
+            placeholder="जैसे: राहुल कुमार"
+            class="w-full px-4 py-3 rounded-2xl border-2 text-sm font-bold outline-none focus:border-blue-500 transition"
+            style="background:var(--surface-2); border-color:var(--border); color:var(--text)"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold mb-1.5" style="color:var(--muted)">🎯 टारगेट एग्जाम (Optional)</label>
+          <div class="grid grid-cols-4 gap-1.5" id="loginExamPills">
+            <button type="button" onclick="selectLoginExam('SSC')" data-exam="SSC" class="lexam-btn py-2 rounded-xl text-xs font-extrabold border bg-blue-600 text-white border-blue-700">SSC</button>
+            <button type="button" onclick="selectLoginExam('CDS')" data-exam="CDS" class="lexam-btn py-2 rounded-xl text-xs font-extrabold border app-card">CDS</button>
+            <button type="button" onclick="selectLoginExam('Railway')" data-exam="Railway" class="lexam-btn py-2 rounded-xl text-xs font-extrabold border app-card">Railway</button>
+            <button type="button" onclick="selectLoginExam('UPSSSC')" data-exam="UPSSSC" class="lexam-btn py-2 rounded-xl text-xs font-extrabold border app-card">UPSSSC</button>
+          </div>
+        </div>
+
+        <button type="submit" class="duo-btn w-full py-3.5 rounded-2xl bg-blue-600 border-blue-800 text-white text-sm font-extrabold shadow-md hover:brightness-105 transition">
+          🚀 लॉगिन करें &amp; पढ़ाई शुरू करें
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= USER PROFILE / SWITCH MODAL ================= -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="app-card rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border-2 border-blue-500/30">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-extrabold text-base">👤 आपकी प्रोफ़ाइल</h3>
+        <button onclick="closeProfileModal()" class="w-8 h-8 rounded-xl text-rose-500 font-bold hover:bg-rose-500/15">✕</button>
+      </div>
+
+      <div class="p-4 rounded-2xl mb-4 flex items-center gap-3" style="background:var(--surface-2)">
+        <div id="profAvatar" class="w-12 h-12 rounded-2xl bg-blue-600 text-white font-extrabold text-lg flex items-center justify-center shrink-0">S</div>
+        <div class="min-w-0">
+          <div id="profName" class="font-extrabold text-base truncate">Student</div>
+          <div id="profMeta" class="text-[11px] font-semibold mt-0.5" style="color:var(--muted)">Target: SSC</div>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <button onclick="switchUserLogout()" class="w-full py-2.5 rounded-xl bg-rose-500/10 text-rose-600 border border-rose-500/25 text-xs font-extrabold hover:bg-rose-500/20 transition">
+          🔄 नाम बदलें / Logout करें
+        </button>
+        <button onclick="closeProfileModal()" class="duo-btn w-full py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">
+          बंद करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN PIN PROMPT MODAL ================= -->
+  <div id="adminPinModal" class="hidden fixed inset-0 z-[65] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="app-card rounded-3xl max-w-xs w-full p-5 shadow-2xl border-2 border-indigo-500/40">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-extrabold text-sm">🔐 Admin Access</h3>
+        <button onclick="closeAdminPinModal()" class="w-7 h-7 rounded-xl text-rose-500 font-bold hover:bg-rose-500/15">✕</button>
+      </div>
+      <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+        <input
+          type="password"
+          id="adminPinInput"
+          inputmode="numeric"
+          placeholder="Admin PIN डालें"
+          class="w-full px-3.5 py-2.5 rounded-xl border text-center font-mono-num text-base font-extrabold tracking-widest outline-none focus:ring-2 focus:ring-indigo-500/40"
+          style="background:var(--surface-2); border-color:var(--border); color:var(--text)"
+        />
+        <div id="adminPinErr" class="hidden text-[11px] font-bold text-rose-600 text-center">❌ गलत PIN!</div>
+        <button type="submit" class="duo-btn w-full py-2.5 rounded-xl bg-indigo-600 border-indigo-800 text-white text-xs font-extrabold">
+          🔓 Admin Panel खोलें
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN LIVE ACTIVITY TRACKER MODAL ================= -->
+  <div id="adminModal" class="hidden fixed inset-0 z-[65] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="app-card rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border-2 border-indigo-500/40 overflow-hidden">
+      <!-- Header -->
+      <div class="px-4 sm:px-5 py-3.5 border-b flex flex-wrap items-center justify-between gap-2" style="border-color:var(--border); background:var(--surface-2)">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="font-extrabold text-base sm:text-lg leading-tight">🛡️ GS Master — Live User &amp; Activity Tracker</h2>
+            <span id="adminSyncBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300">Local</span>
+          </div>
+          <p class="text-[11px] font-semibold mt-0.5" style="color:var(--muted)">किसने कब Login किया, क्या किया और क्या Rating/सुझाव दिया — पूरा लाइव रिकॉर्ड</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="refreshAdminTracker()" id="btnAdminRefresh" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold hover:bg-blue-700 transition">🔄 Refresh</button>
+          <button onclick="closeAdminModal()" class="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-600 font-extrabold hover:bg-rose-500/20">✕</button>
+        </div>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 px-4 sm:px-5 pt-3.5">
+        <div class="rounded-2xl p-3 border" style="border-color:var(--border); background:var(--surface-2)">
+          <div class="text-[10px] font-extrabold uppercase" style="color:var(--muted)">Total Users</div>
+          <div id="admTotalUsers" class="font-mono-num font-extrabold text-lg text-blue-600 dark:text-blue-400">0</div>
+        </div>
+        <div class="rounded-2xl p-3 border" style="border-color:var(--border); background:var(--surface-2)">
+          <div class="text-[10px] font-extrabold uppercase" style="color:var(--muted)">Active Today</div>
+          <div id="admActiveToday" class="font-mono-num font-extrabold text-lg text-emerald-600 dark:text-emerald-400">0</div>
+        </div>
+        <div class="rounded-2xl p-3 border" style="border-color:var(--border); background:var(--surface-2)">
+          <div class="text-[10px] font-extrabold uppercase" style="color:var(--muted)">Total Actions</div>
+          <div id="admTotalLogs" class="font-mono-num font-extrabold text-lg text-indigo-600 dark:text-indigo-400">0</div>
+        </div>
+        <div class="rounded-2xl p-3 border" style="border-color:var(--border); background:var(--surface-2)">
+          <div class="text-[10px] font-extrabold uppercase" style="color:var(--muted)">Tests / Avg ★</div>
+          <div id="admTestsDone" class="font-mono-num font-extrabold text-lg text-amber-600 dark:text-amber-400">0</div>
+        </div>
+      </div>
+
+      <!-- Admin Sub-Tabs -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 px-4 sm:px-5 py-3 border-b" style="border-color:var(--border)">
+        <button onclick="switchAdminTab('users')" id="atab-users" class="py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white">👥 Users</button>
+        <button onclick="switchAdminTab('logs')" id="atab-logs" class="py-2 rounded-xl text-xs font-extrabold app-card">📜 Live Activity</button>
+        <button onclick="switchAdminTab('feedback')" id="atab-feedback" class="py-2 rounded-xl text-xs font-extrabold app-card">⭐ Feedback (0)</button>
+        <button onclick="switchAdminTab('cloud')" id="atab-cloud" class="py-2 rounded-xl text-xs font-extrabold app-card">☁️ Firebase Setup</button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-3">
+
+        <!-- Panel 1: Users List -->
+        <div id="apanel-users" class="space-y-3">
+          <input type="text" id="admUserSearch" oninput="renderAdminUsers()" placeholder="🔍 यूज़र का नाम खोजें..." class="w-full px-3.5 py-2 rounded-xl border text-xs font-semibold outline-none focus:ring-2 focus:ring-blue-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)" />
+          <div id="admUsersList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Panel 2: Activity Timeline -->
+        <div id="apanel-logs" class="hidden space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <select id="admLogUserFilter" onchange="renderAdminLogs()" class="px-3 py-2 rounded-xl border text-xs font-extrabold outline-none" style="background:var(--surface-2); border-color:var(--border); color:var(--text)">
+              <option value="all">सभी Users</option>
+            </select>
+            <select id="admLogTypeFilter" onchange="renderAdminLogs()" class="px-3 py-2 rounded-xl border text-xs font-extrabold outline-none" style="background:var(--surface-2); border-color:var(--border); color:var(--text)">
+              <option value="all">सभी Activities</option>
+              <option value="login">🔑 Login</option>
+              <option value="feedback">⭐ Feedback / Rating</option>
+              <option value="test_complete">🏆 Test Completed</option>
+              <option value="test_start">▶ Test Started</option>
+              <option value="flashcards">🃏 Flashcards</option>
+              <option value="key">📖 Revision Key</option>
+              <option value="book">📚 3D Books</option>
+              <option value="module">🧠 Modules</option>
+            </select>
+            <input type="text" id="admLogSearch" oninput="renderAdminLogs()" placeholder="🔍 एक्टिविटी खोजें..." class="flex-1 px-3.5 py-2 rounded-xl border text-xs font-semibold outline-none focus:ring-2 focus:ring-blue-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)" />
+          </div>
+          <div id="admLogsList" class="space-y-2"></div>
+        </div>
+
+        <!-- Panel 3: Student Feedback & Ratings -->
+        <div id="apanel-feedback" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl border" style="border-color:var(--border); background:var(--surface-2)">
+            <div id="admFeedbackSummary" class="text-xs font-extrabold">⭐ औसत रेटिंग: — (0 सुझाव)</div>
+            <div class="flex items-center gap-2">
+              <select id="admFbStarFilter" onchange="renderAdminFeedback()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold outline-none" style="background:var(--surface); border-color:var(--border); color:var(--text)">
+                <option value="all">सभी Ratings</option>
+                <option value="5">★★★★★ (5)</option>
+                <option value="4">★★★★ (4)</option>
+                <option value="3">★★★ (3)</option>
+                <option value="2">★★ (2)</option>
+                <option value="1">★ (1)</option>
+              </select>
+            </div>
+          </div>
+          <div id="admFeedbackList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Panel 4: Firebase Cloud Sync Setup -->
+        <div id="apanel-cloud" class="hidden space-y-4">
+          <div class="p-4 rounded-2xl border space-y-2.5" style="border-color:var(--border); background:var(--surface-2)">
+            <h3 class="font-extrabold text-sm">☁️ Live Multi-Device Tracking (Firebase Realtime Database)</h3>
+            <p class="text-xs leading-relaxed" style="color:var(--muted)">
+              सभी दूसरे फ़ोन/यूज़र्स का डेटा और सुझाव लाइव देखने के लिए अपना <strong>Firebase Realtime Database URL</strong> यहाँ पेस्ट करें और कोड में भी <code class="font-mono-num text-blue-600">DEFAULT_FIREBASE_DB_URL</code> पर डाल दें:
+            </p>
+            <input type="url" id="admFirebaseUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl border font-mono-num text-xs font-semibold outline-none focus:ring-2 focus:ring-blue-500/40" style="background:var(--surface); border-color:var(--border); color:var(--text)" />
+            <div class="flex flex-wrap gap-2">
+              <button onclick="saveAdminFirebaseUrl()" class="duo-btn px-4 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">💾 Save &amp; Test Live Sync</button>
+              <button onclick="exportTrackerLogs()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface)">📥 Export Logs JSON</button>
+              <button onclick="clearTrackerLogs()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 text-rose-600 border border-rose-500/25 text-xs font-extrabold">🗑️ Clear Logs</button>
+            </div>
+            <div id="admFirebaseMsg" class="hidden text-xs font-bold pt-1"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl border text-xs space-y-1.5" style="border-color:var(--border); background:var(--surface-2)">
+            <div class="font-extrabold text-blue-600 dark:text-blue-400">💡 सभी यूज़र्स के फ़ोन से ऑटो-ट्रैक कैसे होगा?</div>
+            <p style="color:var(--muted)">जब आपका Firebase Realtime DB URL <code class="font-mono-num">DEFAULT_FIREBASE_DB_URL</code> में सेट रहता है, तो जो भी व्यक्ति GS Master खोलेगा उसका Login, एक्टिविटी और Suggestion/Rating अपने आप आपके Admin Panel में लाइव दिखने लगेगी।</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PWA INSTALL GUIDE MODAL ================= -->
+  <div id="installModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="app-card rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-blue-500/30">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white font-extrabold text-sm flex items-center justify-center border-b-2 border-blue-900">GS</div>
+          <h3 class="font-extrabold text-base">GS Master App Install करें</h3>
+        </div>
+        <button onclick="document.getElementById('installModal').classList.add('hidden')" class="w-8 h-8 rounded-xl text-rose-500 font-bold hover:bg-rose-500/15">✕</button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm font-medium leading-relaxed" style="color:var(--muted)">
+        <div class="p-3 rounded-2xl" style="background:var(--surface-2)">
+          <div class="font-extrabold text-blue-600 dark:text-blue-400 mb-1">🤖 Android (Chrome)</div>
+          ऊपर दाईं ओर <strong>⋮ (3 Dots)</strong> पर टैप करें → <strong>"Install app"</strong> या <strong>"Add to Home screen"</strong> चुनें।
+        </div>
+        <div class="p-3 rounded-2xl" style="background:var(--surface-2)">
+          <div class="font-extrabold text-blue-600 dark:text-blue-400 mb-1">🍎 iPhone / iPad (Safari)</div>
+          नीचे <strong>Share (⬆️)</strong> आइकन पर टैप करें → <strong>"Add to Home Screen"</strong> चुनें।
+        </div>
+      </div>
+      <button onclick="document.getElementById('installModal').classList.add('hidden')" class="duo-btn w-full mt-4 py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">
+        समझ गया 👍
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= NOTIFICATION-STYLE SUGGESTION & RATING POPUP ================= -->
+  <button id="fbFab" type="button" onclick="openFbToast(true)" title="सुझाव या रेटिंग दें">
+    <span>💬</span><span>सुझाव / रेटिंग</span>
+  </button>
+
+  <div id="fbToast" role="dialog" aria-label="Suggestion and Rating Box">
+    <div class="flex items-center justify-between gap-2 mb-2">
+      <span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/40">
+        🔔 GS Master फ़ीडबैक
+      </span>
+      <button type="button" onclick="dismissFbToast(3)" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold hover:bg-rose-500/15 text-slate-400 hover:text-rose-500" title="बंद करें">✕</button>
     </div>
 
-    <!-- Sticky Navbar -->
-    <header class="fixed top-0 left-0 right-0 z-50 neon-nav">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <a href="#home" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF1E38] to-[#7F091A] p-[1px] shadow-lg shadow-[#FF1E38]/30">
-                        <div class="w-full h-full bg-[#050507] rounded-[11px] flex items-center justify-center group-hover:bg-transparent transition-colors">
-                            <span class="font-display font-extrabold text-base tracking-wider text-white">VIP</span>
-                        </div>
-                    </div>
-                    <div id="navBrandTitle">
-                        <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white block leading-none">
-                            VIP Tech <span class="text-[#FF1E38]">Creations</span>
-                        </span>
-                        <span class="text-[10px] font-mono text-zinc-400 tracking-widest uppercase">MSME • UDYAM-UP-01-0220047</span>
-                    </div>
-                </a>
+    <div class="font-extrabold text-sm leading-snug">ऐप और नोट्स कैसे लगे? रेटिंग व सुझाव दें</div>
+    <div id="fbStarLabel" class="text-[11px] font-bold text-amber-600 dark:text-amber-400 mt-0.5">5/5 — बहुत बढ़िया! 🤩</div>
 
-                <nav class="hidden md:flex items-center space-x-8 text-xs font-mono uppercase tracking-widest text-zinc-400">
-                    <a href="#home" class="hover:text-white transition-colors">Home</a>
-                    <a href="#projects" onclick="filterProjects('all')" class="hover:text-white transition-colors">Projects</a>
-                    <a href="#about" class="hover:text-white transition-colors">About</a>
-                    <a href="#services" class="hover:text-white transition-colors">Services</a>
-                    <a href="#skills" class="hover:text-white transition-colors">Skills</a>
-                    <a href="#contact" class="hover:text-[#FF1E38] transition-colors">Contact</a>
-                </nav>
-
-                <div class="flex items-center gap-3">
-                    <a href="https://viptechcreations.github.io/ExamCracker/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-crimson text-white font-semibold text-xs uppercase tracking-wider">
-                        <span>ExamCracker AI</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </a>
-                    <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white">
-                        <i class="fa-solid fa-bars text-lg"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div id="mobileMenu" class="hidden md:hidden bg-[#07070A]/98 border-b border-zinc-800 px-4 pt-3 pb-6 space-y-2">
-            <a href="#home" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">Home</a>
-            <a href="#projects" onclick="filterProjects('all')" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">All Projects (9)</a>
-            <a href="#about" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">About Studio</a>
-            <a href="#services" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">Services</a>
-            <a href="#skills" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">Skills &amp; Toolkit</a>
-            <a href="#contact" class="block px-4 py-2.5 rounded-lg text-[#FF1E38] hover:bg-zinc-900 text-sm font-semibold">Contact Us</a>
-        </div>
-    </header>
-
-    <main class="relative z-10">
-
-        <!-- 1. RED NEON SLASH HERO SECTION -->
-        <section id="home" class="relative min-h-screen flex flex-col justify-center pt-28 pb-16 hero-radial-red overflow-hidden">
-            <div id="heroSlash1" class="hero-slash-1" aria-hidden="true"></div>
-            <div id="heroSlash2" class="hero-slash-2" aria-hidden="true"></div>
-
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-                <div class="max-w-4xl mx-auto text-center">
-                    <div class="hero-anim inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-2 rounded-full bg-zinc-950/90 border border-[#FF1E38]/40 text-xs font-mono text-zinc-300 mb-8 shadow-lg shadow-[#FF1E38]/15">
-                        <span class="w-2 h-2 rounded-full bg-[#FF1E38] animate-ping"></span>
-                        <span class="text-white font-semibold">GOVT. OF INDIA MSME REGISTERED</span>
-                        <span class="text-zinc-600">•</span>
-                        <span class="text-[#FF3B5C] font-bold">UDYAM-UP-01-0220047</span>
-                        <button onclick="copyUdyamNumber('heroCopyTooltip')" class="ml-1 px-2.5 py-0.5 rounded-full bg-zinc-900 hover:bg-[#FF1E38] text-zinc-300 hover:text-white border border-zinc-700 text-[10px] transition-colors">
-                            <span id="heroCopyTooltip">COPY</span>
-                        </button>
-                    </div>
-
-                    <h1 class="hero-anim font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.02] text-white mb-6 uppercase">
-                        Forging <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FF1E38] via-[#FF5E73] to-white">Next-Gen</span><br>AI EdTech
-                    </h1>
-
-                    <p class="hero-anim text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10">
-                        Official studio of <strong class="text-white">VIP Tech Creations</strong>. Engineering AI-powered mock platforms, Master revision apps (GS, Math, Vocab), Sarkari exam utilities, and the flagship <strong class="text-white">Super Speedo</strong> Android app.
-                    </p>
-
-                    <div class="hero-anim flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-                        <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full btn-crimson text-white font-bold text-sm uppercase tracking-wider">
-                            <span>Explore 9 Projects</span>
-                            <i class="fa-solid fa-arrow-down text-xs"></i>
-                        </a>
-                        <a href="https://github.com/viptechcreations" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-zinc-950/90 hover:bg-zinc-900 text-zinc-200 font-bold text-sm uppercase tracking-wider border border-zinc-800 hover:border-[#FF1E38]/50 transition-all">
-                            <i class="fa-brands fa-github text-base text-[#FF1E38]"></i>
-                            <span>@viptechcreations</span>
-                        </a>
-                    </div>
-
-                    <!-- Animated Stats Strip (Like Video 00:05) -->
-                    <div id="statsStrip" class="grid grid-cols-3 gap-4 max-w-2xl mx-auto pt-8 border-t border-zinc-800/80">
-                        <div class="stat-card bento-card rounded-2xl p-4 sm:p-5 text-center">
-                            <div class="font-display text-3xl sm:text-5xl font-extrabold text-white">
-                                <span class="stat-num" data-target="8">0</span><span class="text-[#FF1E38]">+</span>
-                            </div>
-                            <div class="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-zinc-500 mt-1">Web &amp; AI Suites</div>
-                        </div>
-                        <div class="stat-card bento-card rounded-2xl p-4 sm:p-5 text-center">
-                            <div class="font-display text-3xl sm:text-5xl font-extrabold text-white">
-                                <span class="stat-num" data-target="1">0</span>
-                            </div>
-                            <div class="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-zinc-500 mt-1">Android App</div>
-                        </div>
-                        <div class="stat-card bento-card rounded-2xl p-4 sm:p-5 text-center">
-                            <div class="font-display text-3xl sm:text-5xl font-extrabold text-white">
-                                <span class="stat-num" data-target="100">0</span><span class="text-[#FF1E38]">%</span>
-                            </div>
-                            <div class="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-zinc-500 mt-1">MSME Verified</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. 3D ZOOM-POP BENTO PROJECTS GRID (Like Video 00:07-00:09) -->
-        <section id="projects" class="py-24 relative border-t border-zinc-900">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="reveal-header flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-                    <div>
-                        <p class="font-mono text-xs uppercase tracking-[0.25em] text-[#FF1E38] mb-2">// LIVE ECOSYSTEM</p>
-                        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight uppercase">
-                            Platforms<span class="text-[#FF1E38]">.</span>
-                        </h2>
-                    </div>
-
-                    <div class="inline-flex flex-wrap p-1.5 rounded-full bg-zinc-950 border border-zinc-800 gap-1 self-start md:self-auto">
-                        <button onclick="filterProjects('all')" id="tab-all" class="filter-btn px-5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all bg-[#FF1E38] text-white font-bold">
-                            All (9)
-                        </button>
-                        <button onclick="filterProjects('web')" id="tab-web" class="filter-btn px-5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all text-zinc-400 hover:text-white">
-                            Web &amp; AI (8)
-                        </button>
-                        <button onclick="filterProjects('app')" id="tab-app" class="filter-btn px-5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all text-zinc-400 hover:text-white">
-                            Mobile App (1)
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Dynamic 3D Pop-In Grid -->
-                <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" style="perspective: 1200px;"></div>
-            </div>
-        </section>
-
-        <!-- 3. ABOUT STUDIO WITH SWINGING LANYARD ID CARD (Like Video 00:10-00:12) -->
-        <section id="about" class="py-24 relative border-t border-zinc-900 bg-zinc-950/35 overflow-hidden">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                    <!-- Left Copy -->
-                    <div class="lg:col-span-7 about-left space-y-6">
-                        <p class="font-mono text-xs uppercase tracking-[0.25em] text-[#FF1E38]">// ABOUT THE STUDIO</p>
-                        <h2 class="font-display text-4xl sm:text-5xl font-extrabold text-white uppercase leading-tight">
-                            About <span class="text-[#FF1E38]">VIP Tech</span> Creations
-                        </h2>
-                        <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
-                            <strong class="text-white">VIP Tech Creations</strong> is a Government of India MSME-registered digital product studio engineered for competitive exam aspirants across India. From AI-driven mock tests on <strong class="text-white">ExamCracker</strong> to rapid revision Master suites (GS, Math, Vocab) and privacy-first Sarkari tools, every product is crafted for speed and clarity.
-                        </p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                            <div class="p-4 rounded-2xl bg-black/60 border border-zinc-800/90">
-                                <span class="text-[10px] font-mono uppercase tracking-widest text-[#FF3B5C] block mb-1">MSME Registration</span>
-                                <span class="font-mono text-sm font-bold text-white">UDYAM-UP-01-0220047</span>
-                            </div>
-                            <div class="p-4 rounded-2xl bg-black/60 border border-zinc-800/90">
-                                <span class="text-[10px] font-mono uppercase tracking-widest text-[#FF3B5C] block mb-1">NIC Classification</span>
-                                <span class="text-sm font-semibold text-zinc-200">62011 • EdTech &amp; Software</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right Hanging / Swinging Studio ID Card -->
-                    <div class="lg:col-span-5 flex justify-center about-right">
-                        <div class="relative flex flex-col items-center">
-                            <!-- Top Anchor Pin -->
-                            <div class="w-4 h-4 rounded-full bg-zinc-800 border-2 border-[#FF1E38] shadow-[0_0_12px_#FF1E38] z-20"></div>
-                            <!-- Swinging Lanyard + Card -->
-                            <div class="lanyard-swing flex flex-col items-center -mt-1">
-                                <div class="w-[2px] h-14 bg-gradient-to-b from-[#FF1E38] to-zinc-700"></div>
-                                <div class="w-72 sm:w-80 rounded-3xl p-6 bg-gradient-to-b from-[#161014] to-[#08080B] border border-[#FF1E38]/45 shadow-[0_25px_60px_-15px_rgba(255,30,56,0.35)] relative overflow-hidden">
-                                    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#FF1E38] to-transparent"></div>
-                                    <div class="flex items-center justify-between mb-6">
-                                        <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">OFFICIAL PASS</span>
-                                        <span class="px-2.5 py-0.5 rounded-full bg-[#FF1E38]/20 text-[#FF3B5C] border border-[#FF1E38]/40 text-[10px] font-mono font-bold">VERIFIED</span>
-                                    </div>
-                                    <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-[#FF1E38] to-[#7F091A] p-[2px] mb-5 shadow-lg shadow-[#FF1E38]/30">
-                                        <div class="w-full h-full bg-[#050507] rounded-[14px] flex flex-col items-center justify-center">
-                                            <span class="font-display font-extrabold text-3xl text-white tracking-wider">VIP</span>
-                                            <span class="text-[9px] font-mono tracking-widest text-[#FF3B5C] uppercase mt-0.5">STUDIO</span>
-                                        </div>
-                                    </div>
-                                    <div class="text-center">
-                                        <h3 class="font-display text-xl font-bold text-white">VIP Tech Creations</h3>
-                                        <p class="text-xs font-mono text-zinc-400 mt-1">AI EdTech &amp; App Studio</p>
-                                        <div class="mt-4 pt-4 border-t border-zinc-800/90 flex items-center justify-between text-[10px] font-mono text-zinc-500">
-                                            <span>UP-01 • INDIA</span>
-                                            <span class="text-white">UDYAM-UP-01-0220047</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. STAGGERED SERVICES ACCORDION (Like Video 00:13-00:15) -->
-        <section id="services" class="py-24 relative border-t border-zinc-900">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="reveal-header text-center mb-14">
-                    <p class="font-mono text-xs uppercase tracking-[0.25em] text-[#FF1E38] mb-2">// WHAT WE BUILD</p>
-                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight uppercase">
-                        Services<span class="text-[#FF1E38]">.</span>
-                    </h2>
-                </div>
-
-                <div class="border-t border-zinc-800/80">
-                    <div class="service-row service-anim open py-6 px-4 cursor-pointer" onclick="toggleService(this)">
-                        <div class="flex items-center justify-between gap-4">
-                            <div class="flex items-center gap-6">
-                                <span class="font-mono text-xs text-[#FF1E38]">01</span>
-                                <h3 class="font-display text-xl sm:text-2xl font-bold text-white">AI-Powered EdTech &amp; Mock Platforms</h3>
-                            </div>
-                            <i class="fa-solid fa-plus service-plus text-zinc-400 transition-transform duration-300"></i>
-                        </div>
-                        <div class="service-body pl-10 sm:pl-12 pr-6">
-                            <p class="text-zinc-400 text-sm leading-relaxed pt-3">
-                                Real-exam interface simulations, instant accuracy analytics, and Master revision apps (GS, Math, Vocab) built specifically for SSC, UPSC CDS, and State Stenographer aspirants.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="service-row service-anim py-6 px-4 cursor-pointer" onclick="toggleService(this)">
-                        <div class="flex items-center justify-between gap-4">
-                            <div class="flex items-center gap-6">
-                                <span class="font-mono text-xs text-[#FF1E38]">02</span>
-                                <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Privacy-First Sarkari Exam Utilities</h3>
-                            </div>
-                            <i class="fa-solid fa-plus service-plus text-zinc-400 transition-transform duration-300"></i>
-                        </div>
-                        <div class="service-body pl-10 sm:pl-12 pr-6">
-                            <p class="text-zinc-400 text-sm leading-relaxed pt-3">
-                                Client-side image resizers, PDF libraries, and study trackers that run directly inside the browser with zero server uploads and ultra-fast loading on low-RAM devices.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="service-row service-anim py-6 px-4 cursor-pointer" onclick="toggleService(this)">
-                        <div class="flex items-center justify-between gap-4">
-                            <div class="flex items-center gap-6">
-                                <span class="font-mono text-xs text-[#FF1E38]">03</span>
-                                <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Flutter Android Applications</h3>
-                            </div>
-                            <i class="fa-solid fa-plus service-plus text-zinc-400 transition-transform duration-300"></i>
-                        </div>
-                        <div class="service-body pl-10 sm:pl-12 pr-6">
-                            <p class="text-zinc-400 text-sm leading-relaxed pt-3">
-                                Lightweight, high-performance Android utilities like Super Speedo published officially under VIP Tech Creations on Amazon Appstore and Uptodown.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. ANIMATED SKILL BARS & INFINITE TOOLKIT MARQUEE (Like Video 00:16-00:17) -->
-        <section id="skills" class="py-24 relative border-t border-zinc-900 bg-zinc-950/40 overflow-hidden">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="reveal-header text-center mb-14">
-                    <p class="font-mono text-xs uppercase tracking-[0.25em] text-[#FF1E38] mb-2">// CORE CAPABILITIES</p>
-                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight uppercase">
-                        Tech Skills<span class="text-[#FF1E38]">.</span>
-                    </h2>
-                </div>
-
-                <!-- 2-Column Animated Progress Bars -->
-                <div id="skillsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-7 mb-20">
-                    <div class="skill-item">
-                        <div class="flex justify-between text-xs font-mono uppercase mb-2">
-                            <span class="text-white font-semibold">AI EdTech Systems</span>
-                            <span class="text-[#FF3B5C]">96%</span>
-                        </div>
-                        <div class="h-2 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800">
-                            <div class="skill-bar-fill h-full rounded-full" data-width="96%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="flex justify-between text-xs font-mono uppercase mb-2">
-                            <span class="text-white font-semibold">HTML5 / Tailwind / JS</span>
-                            <span class="text-[#FF3B5C]">95%</span>
-                        </div>
-                        <div class="h-2 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800">
-                            <div class="skill-bar-fill h-full rounded-full" data-width="95%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="flex justify-between text-xs font-mono uppercase mb-2">
-                            <span class="text-white font-semibold">Flutter &amp; Android Apps</span>
-                            <span class="text-[#FF3B5C]">90%</span>
-                        </div>
-                        <div class="h-2 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800">
-                            <div class="skill-bar-fill h-full rounded-full" data-width="90%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="flex justify-between text-xs font-mono uppercase mb-2">
-                            <span class="text-white font-semibold">Firebase &amp; Cloud Hosting</span>
-                            <span class="text-[#FF3B5C]">92%</span>
-                        </div>
-                        <div class="h-2 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800">
-                            <div class="skill-bar-fill h-full rounded-full" data-width="92%"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Infinite Scrolling Toolkit Marquee -->
-            <div class="w-full overflow-hidden border-y border-zinc-800/80 bg-black/50 py-5">
-                <p class="font-mono text-[10px] uppercase tracking-[0.28em] text-zinc-500 mb-4 text-center">MY TOOLKIT</p>
-                <div class="animate-toolkit-marquee gap-4">
-                    <div class="flex items-center gap-4 px-2">
-                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-mobile-screen-button text-[#FF1E38]"></i>Flutter &amp; Dart</span>
-                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-brands fa-html5 text-orange-400"></i>HTML5 &amp; JS</span>
-                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-wind text-cyan-400"></i>Tailwind CSS</span>
-                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-fire text-amber-400"></i>Firebase</span>
-                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-brain text-[#FF3B5C]"></i>AI Integration</span>
-                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-brands fa-github text-white"></i>GitHub Pages</span>
-                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-bolt text-emerald-400"></i>Vercel</span>
-                    </div>
-                    <!-- Duplicate for seamless loop -->
-                    <div class="flex items-center gap-4 px-2">
-                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-mobile-screen-button text-[#FF1E38]"></i>Flutter &amp; Dart</span>
-                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-brands fa-html5 text-orange-400"></i>HTML5 &amp; JS</span>
-                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-wind text-cyan-400"></i>Tailwind CSS</span>
-                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-fire text-amber-400"></i>Firebase</span>
-                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-brain text-[#FF3B5C]"></i>AI Integration</span>
-                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-brands fa-github text-white"></i>GitHub Pages</span>
-                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-bolt text-emerald-400"></i>Vercel</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. OFFICIAL CHANNELS (SOCIAL CARDS) -->
-        <section id="channels" class="py-24 relative border-t border-zinc-900">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="reveal-header text-center max-w-2xl mx-auto mb-14">
-                    <p class="font-mono text-xs uppercase tracking-[0.25em] text-[#FF1E38] mb-2">// CONNECT WITH US</p>
-                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight uppercase">
-                        Official Channels<span class="text-[#FF1E38]">.</span>
-                    </h2>
-                </div>
-
-                <div class="grid w-full max-w-5xl mx-auto grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    <!-- GitHub Social Card -->
-                    <a href="https://github.com/viptechcreations" target="_blank" rel="noopener noreferrer"
-                       class="social-anim group relative flex aspect-[34/35] w-full max-w-[340px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-left shadow-md ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:ring-[#FF1E38]/60 bg-gradient-to-br from-zinc-900 to-black text-white">
-                        <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-10 w-[250px] h-[250px] opacity-15 blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6">
-                            <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.1 4.6 18 4.9 18 4.9c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
-                        </div>
-                        <div class="relative z-10 flex w-14 h-14 items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm">
-                            <svg viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.1 4.6 18 4.9 18 4.9c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
-                        </div>
-                        <div class="relative z-10">
-                            <p class="font-display text-3xl font-bold tracking-tight">GitHub</p>
-                            <p class="mt-1 text-xs font-mono text-zinc-400">@viptechcreations</p>
-                        </div>
-                    </a>
-
-                    <!-- Instagram Social Card -->
-                    <a href="https://www.instagram.com/viptechcreations/" target="_blank" rel="noopener noreferrer"
-                       class="social-anim group relative flex aspect-[34/35] w-full max-w-[340px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-left shadow-md ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl bg-gradient-to-br from-rose-600 via-pink-700 to-zinc-950 text-white">
-                        <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-10 w-[250px] h-[250px] opacity-20 blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6">
-                            <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
-                        </div>
-                        <div class="relative z-10 flex w-14 h-14 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm">
-                            <svg viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
-                        </div>
-                        <div class="relative z-10">
-                            <p class="font-display text-3xl font-bold tracking-tight">Instagram</p>
-                            <p class="mt-1 text-xs font-mono opacity-80">@viptechcreations</p>
-                        </div>
-                    </a>
-
-                    <!-- YouTube Social Card -->
-                    <a href="http://www.youtube.com/@VIPTechCreations" target="_blank" rel="noopener noreferrer"
-                       class="social-anim group relative flex aspect-[34/35] w-full max-w-[340px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-left shadow-md ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl bg-gradient-to-br from-[#FF1E38] via-red-700 to-zinc-950 text-white">
-                        <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-10 w-[250px] h-[250px] opacity-20 blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6">
-                            <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-                        </div>
-                        <div class="relative z-10 flex w-14 h-14 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm">
-                            <svg viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-                        </div>
-                        <div class="relative z-10">
-                            <p class="font-display text-3xl font-bold tracking-tight">YouTube</p>
-                            <p class="mt-1 text-xs font-mono opacity-80">@VIPTechCreations</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. GLOWING CONTACT CARD (Like Video 00:18) -->
-        <section id="contact" class="py-24 relative border-t border-zinc-900">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="reveal-header text-center mb-10">
-                    <p class="font-mono text-xs uppercase tracking-[0.25em] text-[#FF1E38] mb-2">// GET IN TOUCH</p>
-                    <h2 class="font-display text-4xl sm:text-5xl font-extrabold text-white uppercase">
-                        Contact<span class="text-[#FF1E38]">.</span>
-                    </h2>
-                </div>
-
-                <div id="contactCard" class="contact-glow-box rounded-3xl p-8 sm:p-12">
-                    <form onsubmit="handleContactSubmit(event)" class="space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">Your Name</label>
-                                <input type="text" required placeholder="Enter your name" class="w-full px-4 py-3.5 rounded-xl bg-black/75 border border-zinc-800 text-white text-sm focus:outline-none focus:border-[#FF1E38] transition-colors">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">Topic</label>
-                                <select class="w-full px-4 py-3.5 rounded-xl bg-black/75 border border-zinc-800 text-white text-sm focus:outline-none focus:border-[#FF1E38] transition-colors">
-                                    <option>Examcracker Education (AI Mock)</option>
-                                    <option>GS Master / Math Master / Vocab Master</option>
-                                    <option>Super Speedo Android App</option>
-                                    <option>Sarkari Resizer / Lingua Officer</option>
-                                    <option>Collaboration / Inquiry</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">Message</label>
-                            <textarea rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3.5 rounded-xl bg-black/75 border border-zinc-800 text-white text-sm focus:outline-none focus:border-[#FF1E38] transition-colors"></textarea>
-                        </div>
-                        <button type="submit" class="w-full py-4 rounded-xl btn-crimson text-white font-bold text-sm uppercase tracking-wider">
-                            Send Inquiry <i class="fa-regular fa-paper-plane ml-2"></i>
-                        </button>
-                    </form>
-                    <div id="contactSuccess" class="hidden mt-4 p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs text-center">
-                        <i class="fa-solid fa-circle-check mr-1"></i> Thank you! Your inquiry has been logged for VIP Tech Creations.
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Minimal Footer -->
-    <footer class="relative z-10 bg-black border-t border-zinc-900 py-10 text-zinc-500 text-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="font-mono">
-                © <span id="currentYear"></span> <strong class="text-white">VIP Tech Creations</strong> • URN: <span class="text-[#FF3B5C]">UDYAM-UP-01-0220047</span>
-            </div>
-            <div class="flex items-center gap-5">
-                <button onclick="downloadOfficialVipLogo()" class="hover:text-white transition-colors">VIP Logo</button>
-                <a href="https://github.com/viptechcreations" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
-                <a href="http://www.youtube.com/@VIPTechCreations" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF1E38] transition-colors">YouTube</a>
-                <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="w-9 h-9 rounded-full bg-zinc-900 hover:bg-[#FF1E38] text-zinc-300 hover:text-white border border-zinc-800 flex items-center justify-center transition-colors" aria-label="Back to top">
-                    <i class="fa-solid fa-arrow-up text-xs"></i>
-                </button>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Project Detail Modal -->
-    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-        <div class="bento-card rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-[#FF1E38]/35 relative">
-            <button onclick="closeProjectModal()" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div id="modalContent"></div>
-        </div>
+    <div id="fbStarsRow" class="flex items-center gap-1.5 my-2">
+      <span class="fb-star active" data-val="1" onclick="setFbRating(1)">★</span>
+      <span class="fb-star active" data-val="2" onclick="setFbRating(2)">★</span>
+      <span class="fb-star active" data-val="3" onclick="setFbRating(3)">★</span>
+      <span class="fb-star active" data-val="4" onclick="setFbRating(4)">★</span>
+      <span class="fb-star active" data-val="5" onclick="setFbRating(5)">★</span>
     </div>
 
-    <script>
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    <div class="flex flex-wrap gap-1.5 mb-2.5" id="fbChipsRow">
+      <button type="button" class="fb-chip selected" data-tag="नया चैप्टर" onclick="selectFbTag(this)">📚 नया चैप्टर</button>
+      <button type="button" class="fb-chip" data-tag="सुधार / Error" onclick="selectFbTag(this)">🛠️ सुधार</button>
+      <button type="button" class="fb-chip" data-tag="नया फ़ीचर" onclick="selectFbTag(this)">⚡ फ़ीचर</button>
+      <button type="button" class="fb-chip" data-tag="तारीफ़" onclick="selectFbTag(this)">⭐ तारीफ़</button>
+    </div>
 
-        // ---------- 1. Crimson Red Neon Forge Splash Screen ----------
-        let heroRevealTriggered = false;
-        function triggerHeroEntrance() {
-            if (heroRevealTriggered || typeof gsap === 'undefined') return;
-            heroRevealTriggered = true;
-            gsap.fromTo('.hero-anim',
-                { y: 36, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.85, stagger: 0.12, ease: 'power3.out' }
-            );
+    <textarea
+      id="fbInputText"
+      rows="2"
+      maxlength="350"
+      placeholder="अगला कौन-सा चैप्टर या सुधार चाहिए? यहाँ लिखें..."
+      class="w-full p-2.5 rounded-xl border text-xs font-semibold outline-none focus:border-amber-500 resize-none"
+      style="background:var(--surface-2); border-color:var(--border); color:var(--text)"
+    ></textarea>
+
+    <div class="flex items-center gap-2 mt-2.5">
+      <button type="button" onclick="dismissFbToast(3)" class="px-3 py-2 rounded-xl border text-[11px] font-extrabold" style="border-color:var(--border); background:var(--surface-2); color:var(--muted)">
+        बाद में
+      </button>
+      <button type="button" id="fbSubmitBtn" onclick="submitUserFeedback()" class="duo-btn flex-1 py-2 rounded-xl bg-slate-900 dark:bg-amber-500 border-amber-600 dark:border-amber-700 text-amber-300 dark:text-slate-950 text-xs font-extrabold">
+        🚀 सुझाव भेजें
+      </button>
+    </div>
+    <div id="fbStatusMsg" class="hidden text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 mt-2 text-center"></div>
+  </div>
+
+  <!-- ================= FIXED 5-TAB BOTTOM NAVIGATION BAR ================= -->
+  <nav id="bottomNav" class="fixed bottom-0 inset-x-0 z-40 app-card border-x-0 border-b-0 backdrop-blur-md bg-white/95 dark:bg-[#0f172a]/95 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
+    <div class="max-w-3xl mx-auto grid grid-cols-5 px-1.5 py-1.5">
+      <button onclick="switchTab('notes')" id="nav-notes" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="text-lg leading-none">📖</span>
+        <span class="text-[10px] font-extrabold mt-1">Notes</span>
+      </button>
+      <button onclick="switchTab('pyq')" id="nav-pyq" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="text-lg leading-none">🏛️</span>
+        <span class="text-[10px] font-extrabold mt-1">PYQs</span>
+      </button>
+      <button onclick="switchTab('ai')" id="nav-ai" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="text-lg leading-none">⚡</span>
+        <span class="text-[10px] font-extrabold mt-1">AI</span>
+      </button>
+      <a href="books.html" id="nav-books" onclick="trackActivity('book', '3D AI Books Library खोला')" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl transition hover:bg-blue-500/10">
+        <span class="text-lg leading-none">📚</span>
+        <span class="text-[10px] font-extrabold mt-1">Books</span>
+      </a>
+      <button onclick="switchTab('vault')" id="nav-vault" class="nav-tab relative flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="text-lg leading-none">🛡️</span>
+        <span class="text-[10px] font-extrabold mt-1">Vault</span>
+        <span id="navVaultBadge" class="hidden absolute top-0.5 right-2 sm:right-6 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // ================= STORAGE KEYS (Synced across GS Master) =================
+    const STORAGE_THEME = "gs_master_theme_v2";
+    const STORAGE_STATS = "gs_master_stats_v2";
+    const STORAGE_VAULT = "gs_master_vault_v2";
+    const STORAGE_AI_LINKS = "gs_master_ai_links_v1";
+    const STORAGE_AI_CUSTOM = "gs_master_ai_custom_v1";
+    const STORAGE_USER = "gs_master_user_v1";
+    const STORAGE_TRACK_USERS = "gs_master_track_users_v1";
+    const STORAGE_TRACK_LOGS = "gs_master_track_logs_v1";
+    const STORAGE_FB_URL = "gs_master_firebase_url_v1";
+    const STORAGE_FEEDBACK = "gs_master_feedback_v1";
+    const STORAGE_FB_COOLDOWN = "gs_master_fb_cooldown_v1";
+
+    // 🔥 Multi-Device Live Tracking ke liye Firebase Realtime DB URL:
+    const DEFAULT_FIREBASE_DB_URL = "https://vocab-master-a761f-default-rtdb.firebaseio.com";
+    const ADMIN_PIN = "9999";
+
+    const SUBJECTS = [
+      { key: "polity",    name: "Polity",    icon: "⚖️" },
+      { key: "history",   name: "History",   icon: "🏛️" },
+      { key: "geography", name: "Geography", icon: "🌍" },
+      { key: "static_gk", name: "Static GK", icon: "🎯" },
+      { key: "science",   name: "Science",   icon: "🔬" },
+      { key: "economics", name: "Economics", icon: "📊" }
+    ];
+
+    const TAB_META = {
+      notes: { title: "📖 Class Notes (Line-by-Line)", sub: "हर लेक्चर और बुक चैप्टर से लाइन-बाई-लाइन मॉक टेस्ट व रिवीज़न की" },
+      pyq:   { title: "🏛️ Exam PYQs (SSC & CDS)",      sub: "पिछले वर्षों के महत्वपूर्ण प्रश्नों का विषयवार अभ्यास" },
+      ai:    { title: "⚡ AI New Pattern Tests",       sub: "कथन-निष्कर्ष, मिलान और नए ट्रेंड आधारित प्रश्न" },
+      vault: { title: "🛡️ Mistake Vault",              sub: "गलत हुए प्रश्नों का ऑटो-सेव संग्रह — कमजोर टॉपिक्स पक्के करें" }
+    };
+
+    const FALLBACK_POLITY_NOTES = {"subject": "Polity", "topics": [{"id": "polity-lec-1", "lec": "Lec 01", "title": "संविधान निर्माण (Making of Constitution)", "subtitle": "सरकार के स्वरूप, कालानुक्रम, कैबिनेट मिशन, अंतरिम सरकार, 8 प्रमुख व 13 लघु समितियाँ, प्रारूप समिति, वाचन, सत्र व प्रमुख तथ्य", "questionCount": 75, "boxCount": 8, "sections": ["1. संविधान निर्माण व सरकार के स्वरूप", "2. संविधान सभा की मांग व ब्रिटिश प्रस्ताव", "3. कैबिनेट मिशन प्रावधान व चुनाव", "4. अंतरिम सरकार (1946)", "5. कार्यप्रणाली व उद्देश्य प्रस्ताव", "6. संविधान सभा की प्रमुख व लघु समितियाँ", "7. प्रारूप समिति, प्रारूप व तीन वाचन", "8. महत्वपूर्ण सत्र, लागू होना व प्रमुख तथ्य"], "file": "data/notes/polity/lec1.json"}, {"id": "polity-lec-2", "lec": "Lec 02", "title": "संविधान की प्रमुख विशेषताएँ (Salient Features)", "subtitle": "मूल बनाम वर्तमान भाग/अनुच्छेद, जोड़े गए भाग, लिखित/अलिखित, संघवाद व टिप्पणियाँ, 12 अनुसूचियाँ (TEARS OF OLD PM) व 5 परिस्थितियाँ", "questionCount": 82, "boxCount": 6, "sections": ["1. प्रमुख विशेषताएँ, जोड़े गए भाग व लिखित/अलिखित संविधान", "2. संघवाद, विद्वानों की टिप्पणियाँ व संसदीय प्रणाली", "3. अनुसूची 1 से 6 (वेतन, शपथ, राज्यसभा व जनजातीय क्षेत्र)", "4. अनुसूची 7 — संघ, राज्य, समवर्ती व अवशिष्ट सूची", "5. राज्य सूची पर संसद की शक्ति व 42वें संशोधन के विषय", "6. अनुसूची 8 से 12 व 'TEARS OF OLD PM' ट्रिक"], "file": "data/notes/polity/lec2.json"}]};
+
+    // ================= APP STATE =================
+    let activeTab = "notes";
+    let activeSubject = "polity";
+    let activeDrillTopicId = null;
+    let dataCache = {};
+    let stats = { solved: 0, correct: 0 };
+    let mistakeVault = [];
+    let aiLinks = { chatgpt: "", gemini: "" };
+    let aiCustomSets = {};
+    let currentUser = null;
+    let selectedLoginExam = "SSC";
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    let adminCacheUsers = [];
+    let adminCacheLogs = [];
+    let adminCacheFeedback = [];
+    let deferredInstallPrompt = null;
+
+    // Feedback Widget State
+    let fbRating = 5;
+    let fbTag = "नया चैप्टर";
+    let fbAutoTimer = null;
+
+    // Active Quiz State
+    let pendingTopic = null;
+    let activeQuiz = { title: "", mode: "practice", isVault: false, questions: [], answers: [], review: [], idx: 0, timer: 0, timerId: null };
+    let reviewFilter = "all";
+
+    // Flashcard State (PYQ / AI / Vault)
+    let fcState = { title: "", list: [], idx: 0 };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ================= INIT & THEME =================
+    function initApp() {
+      if (localStorage.getItem(STORAGE_THEME) === "dark") {
+        document.documentElement.classList.add("dark");
+        document.getElementById("themeBtn").textContent = "☀️";
+      }
+      try { stats = JSON.parse(localStorage.getItem(STORAGE_STATS)) || { solved: 0, correct: 0 }; } catch { stats = { solved: 0, correct: 0 }; }
+      try { mistakeVault = JSON.parse(localStorage.getItem(STORAGE_VAULT)) || []; } catch { mistakeVault = []; }
+      try { aiLinks = Object.assign({ chatgpt: "", gemini: "" }, JSON.parse(localStorage.getItem(STORAGE_AI_LINKS) || "{}")); } catch { aiLinks = { chatgpt: "", gemini: "" }; }
+      try { aiCustomSets = JSON.parse(localStorage.getItem(STORAGE_AI_CUSTOM) || "{}") || {}; } catch { aiCustomSets = {}; }
+
+      updateOfflineBadge();
+      window.addEventListener("online", updateOfflineBadge);
+      window.addEventListener("offline", updateOfflineBadge);
+
+      // PWA Install handling
+      if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
+        document.getElementById("installAppBtn").classList.add("hidden");
+      }
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        document.getElementById("installAppBtn").classList.remove("hidden");
+      });
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        document.getElementById("installAppBtn").classList.add("hidden");
+      });
+
+      // Keyboard shortcuts for Flashcards
+      document.addEventListener("keydown", (e) => {
+        if (!document.getElementById("flashcardView").classList.contains("hidden")) {
+          if (e.code === "Space") { e.preventDefault(); document.getElementById("fcCard").classList.toggle("flipped"); }
+          else if (e.code === "ArrowRight") fcNav(1);
+          else if (e.code === "ArrowLeft") fcNav(-1);
         }
+      });
 
-        (function initForgeSplash() {
-            const splash = document.getElementById('vipSplash');
-            if (!splash) { triggerHeroEntrance(); return; }
+      updateStatsUI();
+      initUserSession();
+      switchTab("notes");
+    }
 
-            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (reducedMotion) { splash.remove(); triggerHeroEntrance(); return; }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem(STORAGE_THEME, isDark ? "dark" : "light");
+      document.getElementById("themeBtn").textContent = isDark ? "☀️" : "🌙";
+    }
 
-            const backdrop = document.getElementById('splashBackdrop');
-            const heat = document.getElementById('splashHeat');
-            const stage = document.getElementById('splashStage');
-            const word = document.getElementById('splashWord');
-            const anvil = document.getElementById('splashAnvil');
-            const tagline = document.getElementById('splashTagline');
-            const skipHint = document.getElementById('splashSkipHint');
-            const navBrand = document.getElementById('navBrandTitle');
+    function updateOfflineBadge() {
+      document.getElementById("offlineBadge").classList.toggle("hidden", navigator.onLine);
+    }
 
-            const brandText = 'VIP Tech Creations';
-            const creationsStartIdx = brandText.indexOf('Creations');
-            const letterNodes = [];
+    async function handleInstallClick() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        document.getElementById("installModal").classList.remove("hidden");
+      }
+    }
 
-            brandText.split('').forEach((char, i) => {
-                if (char === ' ') {
-                    const space = document.createElement('span');
-                    space.className = 'splash-space';
-                    space.innerHTML = '&nbsp;';
-                    word.appendChild(space);
-                    return;
-                }
-                const wrap = document.createElement('span');
-                wrap.className = 'splash-letter-wrap';
-                const letter = document.createElement('span');
-                letter.className = 'splash-letter';
-                letter.textContent = char;
-                const flash = document.createElement('span');
-                flash.className = 'splash-flash';
-                const sparkOrigin = document.createElement('span');
-                sparkOrigin.className = 'splash-spark-origin';
-                wrap.appendChild(letter); wrap.appendChild(flash); wrap.appendChild(sparkOrigin);
-                word.appendChild(wrap);
-                letterNodes.push({ letter, flash, sparkOrigin, finalColor: i >= creationsStartIdx ? '#FF1E38' : '#F8FAFC' });
-            });
+    function updateStatsUI(topicCount = null) {
+      if (topicCount !== null) document.getElementById("statTopics").textContent = topicCount;
+      document.getElementById("statSolved").textContent = stats.solved;
+      const acc = stats.solved ? Math.round((stats.correct / stats.solved) * 100) : 0;
+      document.getElementById("statAccuracy").textContent = `${acc}%`;
+      document.getElementById("statVault").textContent = mistakeVault.length;
 
-            const timers = [];
-            let finished = false;
-            const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+      const navBadge = document.getElementById("navVaultBadge");
+      if (mistakeVault.length > 0) {
+        navBadge.textContent = mistakeVault.length > 99 ? "99+" : mistakeVault.length;
+        navBadge.classList.remove("hidden");
+      } else {
+        navBadge.classList.add("hidden");
+      }
+    }
 
-            function jolt(px) {
-                if (!stage || finished) return;
-                stage.animate([{ transform: 'translateX(0px)' }, { transform: `translateX(${-px}px)` }, { transform: `translateX(${px * 0.6}px)` }, { transform: 'translateX(0px)' }], { duration: 150, easing: 'ease-out' });
-            }
+    function saveStatsAndVault() {
+      localStorage.setItem(STORAGE_STATS, JSON.stringify(stats));
+      localStorage.setItem(STORAGE_VAULT, JSON.stringify(mistakeVault));
+      updateStatsUI();
+    }
 
-            function emitSparks(container, count) {
-                if (!container || finished) return;
-                for (let i = 0; i < count; i++) {
-                    const spark = document.createElement('span');
-                    spark.className = 'splash-spark';
-                    const size = 2 + Math.random() * 2.2;
-                    spark.style.width = `${size}px`; spark.style.height = `${size}px`;
-                    container.appendChild(spark);
-                    const angle = -Math.PI * (0.12 + 0.76 * Math.random());
-                    const speed = 40 + Math.random() * 75;
-                    const x = Math.cos(angle) * speed, y = Math.sin(angle) * speed;
-                    const fall = 30 + Math.random() * 45;
-                    spark.animate([
-                        { opacity: 0, transform: 'translate(0px, 0px)', offset: 0 },
-                        { opacity: 1, transform: 'translate(0px, 0px)', offset: 0.05 },
-                        { opacity: 1, transform: `translate(${x * 0.6}px, ${y * 0.6}px)`, offset: 0.42 },
-                        { opacity: 0, transform: `translate(${x}px, ${y + fall}px)`, offset: 1 }
-                    ], { duration: 550 + Math.random() * 300, easing: 'ease-out', fill: 'forwards' });
-                }
-            }
+    // ================= NAVIGATION & DATA LOADING =================
+    function setVisibleView(viewId) {
+      ["homeView", "quizView", "resultView", "flashcardView", "keyView"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      const isHome = viewId === "homeView";
+      document.getElementById("bottomNav").classList.toggle("hidden", !isHome);
+      const fbFab = document.getElementById("fbFab");
+      const fbToast = document.getElementById("fbToast");
+      if (fbFab) fbFab.classList.toggle("hidden", !isHome);
+      if (fbToast && !isHome) fbToast.classList.remove("show");
+    }
 
-            function finishSplash() {
-                if (finished) return;
-                finished = true;
-                timers.forEach(clearTimeout);
-                splash.remove();
-                triggerHeroEntrance();
-            }
+    function goHome() {
+      stopQuizTimer();
+      activeDrillTopicId = null;
+      setVisibleView("homeView");
+      renderActiveTabContent();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-            function skipSplash() {
-                if (finished) return;
-                timers.forEach(clearTimeout);
-                backdrop.style.opacity = '0';
-                stage.style.transition = 'opacity 0.25s ease';
-                stage.style.opacity = '0';
-                skipHint.style.opacity = '0';
-                setTimeout(finishSplash, 260);
-            }
+    function switchTab(tab) {
+      activeTab = tab;
+      activeDrillTopicId = null;
+      setVisibleView("homeView");
 
-            splash.addEventListener('pointerdown', skipSplash, { once: true });
-            window.addEventListener('keydown', skipSplash, { once: true });
+      ["notes", "pyq", "ai", "vault"].forEach(t => {
+        const el = document.getElementById("nav-" + t);
+        const on = t === tab;
+        el.classList.toggle("bg-blue-600", on);
+        el.classList.toggle("text-white", on);
+        el.classList.toggle("shadow-sm", on);
+      });
 
-            later(120, () => { heat.classList.add('active'); anvil.classList.add('active'); });
+      document.getElementById("sectionHeading").textContent = TAB_META[tab].title;
+      document.getElementById("sectionSubheading").textContent = TAB_META[tab].sub;
+      document.getElementById("subjectPillsWrap").classList.toggle("hidden", tab === "vault");
+      document.getElementById("aiStudioPanel").classList.toggle("hidden", tab !== "ai");
 
-            const strikeStep = 135;
-            letterNodes.forEach((node, idx) => {
-                const startMs = 260 + idx * strikeStep;
-                const impactMs = startMs + 150;
-                const isLast = idx === letterNodes.length - 1;
-                later(startMs, () => {
-                    node.letter.animate([
-                        { opacity: 0, transform: 'translateY(-0.34em) scaleX(0.94) scaleY(1.12)', color: '#FFE4E8', textShadow: '0 0 32px rgba(255,30,56,1), 0 0 12px rgba(255,255,255,0.8)', offset: 0 },
-                        { opacity: 1, transform: 'translateY(0em) scaleX(1.12) scaleY(0.84)', color: '#FF5E73', textShadow: '0 0 24px rgba(255,30,56,0.9)', offset: 0.35 },
-                        { opacity: 1, transform: 'translateY(0em) scaleX(1) scaleY(1)', color: '#FF1E38', textShadow: '0 0 12px rgba(255,30,56,0.5)', offset: 0.65 },
-                        { opacity: 1, transform: 'translateY(0em) scaleX(1) scaleY(1)', color: node.finalColor, textShadow: '0 0 0px rgba(255,30,56,0)', offset: 1 }
-                    ], { duration: 1150, easing: 'ease-out', fill: 'forwards' });
-                });
-                later(impactMs, () => {
-                    jolt(isLast ? 3.5 : 1.6);
-                    node.flash.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 0 }], { duration: 480 });
-                    emitSparks(node.sparkOrigin, isLast ? 12 : 4);
-                    if (isLast) tagline.classList.add('active');
-                });
-            });
+      if (tab !== "vault") renderSubjectPills();
+      if (tab === "ai") updateAiStudioUI();
+      renderActiveTabContent();
+      if (currentUser && tab !== "notes") {
+        trackActivity("tab", `${TAB_META[tab].title} खोला`);
+      }
+    }
 
-            const lastImpactMs = 260 + (letterNodes.length - 1) * strikeStep + 150;
-            later(lastImpactMs + 1050, () => {
-                if (finished) return;
-                heat.classList.remove('active');
-                tagline.style.opacity = '0';
-                skipHint.style.opacity = '0';
-                anvil.style.opacity = '0';
-                backdrop.style.opacity = '0';
-                triggerHeroEntrance();
+    function renderSubjectPills() {
+      document.getElementById("subjectPillsWrap").innerHTML = SUBJECTS.map(s => {
+        const active = s.key === activeSubject;
+        return `
+          <button onclick="selectSubject('${s.key}')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 ${
+            active ? 'bg-blue-600 text-white border-blue-700 shadow-sm' : 'app-card hover:border-blue-400'
+          }">
+            <span>${s.icon}</span><span>${s.name}</span>
+          </button>`;
+      }).join("");
+    }
 
-                if (navBrand && word) {
-                    const from = word.getBoundingClientRect();
-                    const to = navBrand.getBoundingClientRect();
-                    const scale = Math.max(0.22, to.width / from.width);
-                    word.animate([
-                        { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
-                        { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${scale})`, opacity: 0.08 }
-                    ], { duration: 950, easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: 'forwards' }).onfinish = finishSplash;
-                } else {
-                    later(900, finishSplash);
-                }
-            });
-        })();
+    function selectSubject(key) {
+      activeSubject = key;
+      activeDrillTopicId = null;
+      renderSubjectPills();
+      if (activeTab === "ai") updateAiStudioUI();
+      renderActiveTabContent();
+    }
 
-        // ---------- 2. Glowing Floating Embers Canvas ----------
-        (function initEmbers() {
-            const canvas = document.getElementById('embersCanvas');
-            if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const ctx = canvas.getContext('2d');
-            let w, h, particles = [];
-            function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
-            window.addEventListener('resize', resize); resize();
+    function openLectureDrill(topicId) {
+      activeDrillTopicId = topicId;
+      document.getElementById("searchInput").value = "";
+      renderActiveTabContent();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      trackActivity("drill", `Sub-Topics खोले: ${topicId}`);
+    }
 
-            const count = window.innerWidth < 768 ? 38 : 75;
-            for (let i = 0; i < count; i++) {
-                particles.push({
-                    x: Math.random() * w, y: Math.random() * h,
-                    r: Math.random() * 2.2 + 0.6,
-                    vx: (Math.random() - 0.5) * 0.4,
-                    vy: -(Math.random() * 0.7 + 0.2),
-                    isRed: Math.random() > 0.3,
-                    alpha: Math.random() * 0.75 + 0.2
-                });
-            }
-            function draw() {
-                ctx.clearRect(0, 0, w, h);
-                for (const p of particles) {
-                    p.x += p.vx; p.y += p.vy;
-                    if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-                    if (p.x < -10) p.x = w + 10;
-                    if (p.x > w + 10) p.x = -10;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = p.isRed ? `rgba(255, 30, 56, ${p.alpha})` : `rgba(255, 255, 255, ${p.alpha * 0.55})`;
-                    ctx.fill();
-                }
-                requestAnimationFrame(draw);
-            }
-            draw();
-        })();
+    function closeLectureDrill() {
+      activeDrillTopicId = null;
+      document.getElementById("searchInput").value = "";
+      renderActiveTabContent();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-        // ---------- 3. Projects Data & 3D Tilt Cards ----------
-        const gsMasterSvg = `<svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gsGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient></defs><rect x="0" y="6" width="100" height="94" rx="26" fill="#1E3A8A"/><rect x="0" y="0" width="100" height="92" rx="26" fill="url(#gsGrad)"/><text x="50" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="40" letter-spacing="-1">GS</text></svg>`;
-        const mathMasterSvg = `<svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mathGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#5B5BF0"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#mathGrad)"/><path d="M72 28 V21 H26 L52 50 L26 79 H72 V72" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-        const vocabAppSvg = `<svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vocabGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#7E22CE"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#vocabGrad)"/><circle cx="50" cy="30" r="10.5" fill="#FFFFFF"/><path d="M47 46 C38 42 26 42 20 45 V75 C26 72 38 72 47 77 Z" fill="#FFFFFF"/><path d="M53 46 C62 42 74 42 80 45 V75 C74 72 62 72 53 77 Z" fill="#FFFFFF"/></svg>`;
+    // ================= HYBRID BOOK-TO-MOCK AUTO CONVERTER =================
+    function stripBookMarkup(str) {
+      return String(str || "")
+        .replace(/==(.*?)==/g, "$1")
+        .replace(/\*\*(.*?)\*\*/g, "$1")
+        .replace(/\*(.*?)\*/g, "$1")
+        .replace(/`/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
 
-        const projectsData = [
-            { id: 'examcracker-education', title: 'Examcracker Education', category: 'web', badge: 'AI Mock Platform', icon: 'fa-solid fa-brain', shortDesc: 'AI-powered mock tests, analytics, and competitive exam preparation platform engineered for aspirants.', fullDesc: 'Examcracker Education is a next-generation AI-powered mock test and competitive exam preparation platform engineered by VIP Tech Creations.', tech: ['AI', 'HTML5', 'Tailwind', 'JS'], actionLink: 'https://viptechcreations.github.io/ExamCracker/', isExternal: true },
-            { id: 'gs-master', title: 'GS Master', category: 'web', badge: 'Master Series • GK', customSvg: gsMasterSvg, shortDesc: 'Focused General Studies & GK mastery platform for SSC, CDS, and competitive exams.', fullDesc: 'GS Master is part of the VIP Tech Creations Master Series for History, Polity, Geography, Economy, and Static GK revision.', tech: ['HTML5', 'Tailwind', 'JS', 'GS'], actionLink: 'https://viptechcreations.github.io/GS-Master/', isExternal: true },
-            { id: 'math-master', title: 'Math Master', category: 'web', badge: 'Master Series • Quant', customSvg: mathMasterSvg, shortDesc: 'Quantitative aptitude, calculation speed drills, and formula mastery web app.', fullDesc: 'Math Master sharpens calculation speed, arithmetic tricks, and advanced math problem-solving right in the browser.', tech: ['HTML5', 'Tailwind', 'JS', 'Math'], actionLink: 'https://viptechcreations.github.io/Math-master/', isExternal: true },
-            { id: 'vocab-app', title: 'Vocab Master App', category: 'web', badge: 'Master Series • Vocab', customSvg: vocabAppSvg, shortDesc: 'Interactive vocabulary builder, idioms, and revision flashcards for competitive exams.', fullDesc: 'Vocab Master App helps aspirants master high-frequency English words, synonyms, antonyms, and idioms via flashcards.', tech: ['HTML5', 'Tailwind', 'JS', 'Vercel'], actionLink: 'https://vocab-master-sigma.vercel.app/index.html', isExternal: true },
-            { id: 'sarkari-resizer', title: 'Sarkari Resizer', category: 'web', badge: 'Exam Form Utility', icon: 'fa-solid fa-crop-simple', shortDesc: 'Instant photo, signature, and document resizer tailored for online government exam forms.', fullDesc: 'Resize, compress, and format passport photos and signatures to exact KB and pixel dimensions right in the browser.', tech: ['Canvas', 'JS', 'Client-Side'], actionLink: 'https://viptechcreations.github.io/sarkari-resizer/', isExternal: true },
-            { id: 'lingua-officer', title: 'Lingua Officer', category: 'web', badge: 'CDS & SSC English', icon: 'fa-solid fa-language', shortDesc: 'Specialized English comprehension, grammar, and communication suite for CDS & SSC.', fullDesc: 'Lingua Officer sharpens reading comprehension, grammar rules, and officer-grade communication skills.', tech: ['HTML5', 'Tailwind', 'JS'], actionLink: 'https://viptechcreations.github.io/lingua-officer/', isExternal: true },
-            { id: 'smart-abhyas', title: 'Smart Abhyas', category: 'web', badge: 'Practice & Tracker', icon: 'fa-solid fa-microchip', shortDesc: 'Practice, speed drills, and structured study tracker for government exams.', fullDesc: 'Distraction-free practice environment featuring speed drills, topic-wise testing, and a structured study tracker.', tech: ['HTML5', 'JS', 'Analytics'], actionLink: 'https://viptechcreations.github.io/SmartAbhyas/', isExternal: true },
-            { id: 'devi-ji-library', title: 'Devi Ji Digital Library', category: 'web', badge: 'Digital Study Hub', icon: 'fa-solid fa-book-bookmark', shortDesc: 'Digital study hub and resource library for students and competitive exam aspirants.', fullDesc: 'Accessible digital study hub providing structured competitive exam books and organized learning PDFs.', tech: ['HTML5', 'Tailwind', 'GitHub Pages'], actionLink: 'https://viptechcreations.github.io/library/', isExternal: true },
-            { id: 'super-speedo', title: 'Super Speedo', category: 'app', badge: 'Amazon & Uptodown', icon: 'fa-solid fa-gauge-high', shortDesc: 'Flagship Android utility & speed tracking app published under VIP Tech Creations.', fullDesc: 'Published under VIP Tech Creations on Amazon Appstore and Uptodown for real-time speed tracking and lightweight performance.', tech: ['Flutter', 'Dart', 'Android'], actionLink: '#projects', isExternal: false }
-        ];
+    function shortenOptText(str, maxLen = 135) {
+      if (str.length <= maxLen) return str;
+      const cut = str.slice(0, maxLen).replace(/\s+\S*$/, "");
+      return (cut.length > 40 ? cut : str.slice(0, maxLen)) + "…";
+    }
 
-        function getIconHtml(p, size = 'w-12 h-12') {
-            if (p.customSvg) return `<div class="${size} rounded-2xl overflow-hidden shadow-lg shrink-0">${p.customSvg}</div>`;
-            return `<div class="${size} rounded-2xl bg-[#FF1E38]/15 border border-[#FF1E38]/35 flex items-center justify-center text-[#FF1E38] text-xl shrink-0"><i class="${p.icon}"></i></div>`;
-        }
+    function extractChapterNumber(obj) {
+      const candidates = [obj.lec, obj.num, obj.file, obj.id];
+      for (const c of candidates) {
+        const m = String(c || "").match(/(\d+)/);
+        if (m) return Number(m[1]);
+      }
+      return null;
+    }
 
-        function attach3DTilt(card) {
-            card.addEventListener('mousemove', (e) => {
-                const r = card.getBoundingClientRect();
-                const x = (e.clientX - r.left) / r.width - 0.5;
-                const y = (e.clientY - r.top) / r.height - 0.5;
-                gsap.to(card, { rotateY: x * 10, rotateX: -y * 10, y: -6, duration: 0.3, ease: 'power2.out' });
-            });
-            card.addEventListener('mouseleave', () => {
-                gsap.to(card, { rotateY: 0, rotateX: 0, y: 0, duration: 0.5, ease: 'power2.out' });
-            });
-        }
+    function convertBookChapterToQuestions(ch) {
+      const quizQs = [];
+      const facts = [];
+      const pages = Array.isArray(ch.pages) ? ch.pages : [];
+      const chNote = stripBookMarkup(`${ch.num || ""} — ${ch.title || ""}`).replace(/^—\s*|\s*—$/g, "");
+      let poolId = 0;
 
-        function renderProjects(filter = 'all', animatePop = false) {
-            const grid = document.getElementById('projectsGrid');
-            grid.innerHTML = '';
-            const list = filter === 'all' ? projectsData : projectsData.filter(p => p.category === filter);
+      pages.forEach((p, pIdx) => {
+        if (!p || p.type === "cover") return;
+        const secTitle = stripBookMarkup(p.title || p.tag || `भाग ${pIdx}`);
+        const blocks = Array.isArray(p.blocks) ? p.blocks : [];
 
-            list.forEach(p => {
-                const card = document.createElement('div');
-                card.className = 'project-card bento-card rounded-3xl p-6 flex flex-col justify-between group';
-                card.innerHTML = `
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-5">
-                            ${getIconHtml(p)}
-                            <span class="px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-zinc-900 text-zinc-300 border border-zinc-800">${p.badge}</span>
-                        </div>
-                        <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-[#FF3B5C] transition-colors">${p.title}</h3>
-                        <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed mb-5">${p.shortDesc}</p>
-                    </div>
-                    <div>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            ${p.tech.map(t => `<span class="px-2.5 py-1 rounded-lg bg-black/60 border border-zinc-800 text-[10px] font-mono text-zinc-400">${t}</span>`).join('')}
-                        </div>
-                        <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between">
-                            <button onclick="openProjectModal('${p.id}')" class="text-xs font-mono text-zinc-400 hover:text-white transition-colors">Details</button>
-                            ${p.isExternal
-                                ? `<a href="${p.actionLink}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-[#FF1E38]/15 hover:bg-[#FF1E38] text-[#FF3B5C] hover:text-white border border-[#FF1E38]/40 text-xs font-semibold flex items-center gap-1.5 transition-all"><span>Launch</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>`
-                                : `<button onclick="openProjectModal('${p.id}')" class="px-4 py-2 rounded-full bg-zinc-900 hover:bg-[#FF1E38] text-zinc-200 hover:text-white border border-zinc-800 text-xs font-semibold transition-all">App Specs</button>`
-                            }
-                        </div>
-                    </div>
-                `;
-                attach3DTilt(card);
-                grid.appendChild(card);
-            });
-
-            if (animatePop && typeof gsap !== 'undefined') {
-                gsap.fromTo('.project-card',
-                    { scale: 0.72, y: 45, opacity: 0, rotateX: 16 },
-                    { scale: 1, y: 0, opacity: 1, rotateX: 0, duration: 0.6, stagger: 0.06, ease: 'back.out(1.4)' }
-                );
-            }
-        }
-
-        function filterProjects(type) {
-            renderProjects(type, true);
-            ['all', 'web', 'app'].forEach(t => {
-                const btn = document.getElementById(`tab-${t}`);
-                btn.className = t === type
-                    ? 'filter-btn px-5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all bg-[#FF1E38] text-white font-bold'
-                    : 'filter-btn px-5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all text-zinc-400 hover:text-white';
-            });
-            document.getElementById('mobileMenu').classList.add('hidden');
-        }
-
-        // ---------- 4. GSAP ScrollTrigger Animations (Matching Video) ----------
-        function initScrollAnimations() {
-            if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
-            gsap.registerPlugin(ScrollTrigger);
-
-            // Subtle Mouse Parallax on Hero Slashes
-            window.addEventListener('mousemove', (e) => {
-                const x = (e.clientX / window.innerWidth - 0.5) * 20;
-                const y = (e.clientY / window.innerHeight - 0.5) * 14;
-                gsap.to('#heroSlash1', { x, y, duration: 1.2, ease: 'power2.out' });
-                gsap.to('#heroSlash2', { x: -x, y: -y, duration: 1.2, ease: 'power2.out' });
-            });
-
-            // Stats Strip Pop-In + Number Count-Up
-            gsap.from('.stat-card', {
-                scale: 0.75, y: 30, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'back.out(1.6)',
-                scrollTrigger: {
-                    trigger: '#statsStrip',
-                    start: 'top 88%',
-                    once: true,
-                    onEnter: () => {
-                        document.querySelectorAll('.stat-num').forEach(el => {
-                            const target = parseInt(el.dataset.target, 10);
-                            const obj = { val: 0 };
-                            gsap.to(obj, {
-                                val: target, duration: 1.5, ease: 'power2.out',
-                                onUpdate: () => { el.textContent = target < 10 ? '0' + Math.round(obj.val) : Math.round(obj.val); }
-                            });
-                        });
-                    }
-                }
-            });
-
-            // Section Headers Reveal
-            gsap.utils.toArray('.reveal-header').forEach(el => {
-                gsap.from(el, {
-                    y: 40, opacity: 0, duration: 0.75, ease: 'power3.out',
-                    scrollTrigger: { trigger: el, start: 'top 86%', once: true }
-                });
-            });
-
-            // Projects 3D Zoom-Pop Stagger (Video 00:07 -> 00:09)
-            gsap.from('.project-card', {
-                scale: 0.55, y: 70, opacity: 0, rotateX: 22,
-                duration: 0.75, stagger: { amount: 0.55, from: 'center' },
-                ease: 'back.out(1.4)',
-                scrollTrigger: { trigger: '#projectsGrid', start: 'top 82%', once: true }
-            });
-
-            // About Section Slide-In
-            gsap.from('.about-left', {
-                x: -50, opacity: 0, duration: 0.85, ease: 'power3.out',
-                scrollTrigger: { trigger: '#about', start: 'top 80%', once: true }
-            });
-            gsap.from('.about-right', {
-                y: -60, opacity: 0, duration: 1, ease: 'elastic.out(1, 0.55)',
-                scrollTrigger: { trigger: '#about', start: 'top 80%', once: true }
-            });
-
-            // Services Rows Stagger
-            gsap.from('.service-anim', {
-                x: -35, opacity: 0, duration: 0.65, stagger: 0.14, ease: 'power3.out',
-                scrollTrigger: { trigger: '#services', start: 'top 80%', once: true }
-            });
-
-            // Skill Progress Bars Fill Animation (Video 00:16)
-            document.querySelectorAll('.skill-bar-fill').forEach(bar => {
-                gsap.to(bar, {
-                    width: bar.dataset.width,
-                    duration: 1.35,
-                    ease: 'power3.out',
-                    scrollTrigger: { trigger: '#skillsGrid', start: 'top 82%', once: true }
-                });
-            });
-
-            // Social Cards Stagger
-            gsap.from('.social-anim', {
-                y: 50, scale: 0.88, opacity: 0, duration: 0.7, stagger: 0.14, ease: 'back.out(1.3)',
-                scrollTrigger: { trigger: '#channels', start: 'top 82%', once: true }
-            });
-
-            // Contact Card Scale-In (Video 00:18)
-            gsap.from('#contactCard', {
-                scale: 0.9, y: 45, opacity: 0, duration: 0.85, ease: 'power3.out',
-                scrollTrigger: { trigger: '#contactCard', start: 'top 85%', once: true }
-            });
-        }
-
-        // ---------- 5. UI Controls ----------
-        function toggleService(row) { row.classList.toggle('open'); }
-
-        function copyUdyamNumber(tooltipId) {
-            const tempInput = document.createElement('textarea');
-            tempInput.value = 'UDYAM-UP-01-0220047';
-            document.body.appendChild(tempInput); tempInput.select(); document.execCommand('copy'); document.body.removeChild(tempInput);
-            const el = document.getElementById(tooltipId);
-            if (el) { el.textContent = 'COPIED'; setTimeout(() => { el.textContent = 'COPY'; }, 2000); }
-        }
-
-        function downloadOfficialVipLogo() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 512; canvas.height = 512;
-            const ctx = canvas.getContext('2d');
-            const grad = ctx.createLinearGradient(0, 0, 512, 512);
-            grad.addColorStop(0, '#FF1E38'); grad.addColorStop(1, '#7F091A');
-            ctx.fillStyle = grad; ctx.beginPath(); ctx.roundRect(0, 0, 512, 512, 115); ctx.fill();
-            ctx.fillStyle = '#050507'; ctx.beginPath(); ctx.roundRect(22, 22, 468, 468, 96); ctx.fill();
-            ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 185px "Space Grotesk", Arial, sans-serif';
-            ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('VIP', 256, 268);
-            const link = document.createElement('a'); link.download = 'favicon.png'; link.href = canvas.toDataURL('image/png'); link.click();
-        }
-
-        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-            document.getElementById('mobileMenu').classList.toggle('hidden');
+        let pageTrick = "";
+        blocks.forEach(b => {
+          if (b && b.type === "trick") {
+            pageTrick = stripBookMarkup(`${b.title || ""}: ${b.text || ""}`);
+          }
         });
 
-        function openProjectModal(id) {
-            const p = projectsData.find(x => x.id === id);
-            if (!p) return;
-            document.getElementById('modalContent').innerHTML = `
-                <div class="flex items-center gap-4 mb-5">
-                    ${getIconHtml(p, 'w-14 h-14')}
-                    <div>
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-[#FF3B5C]">${p.badge}</span>
-                        <h3 class="font-display text-2xl font-bold text-white">${p.title}</h3>
-                    </div>
-                </div>
-                <p class="text-zinc-300 text-sm leading-relaxed mb-5">${p.fullDesc}</p>
-                ${p.isExternal ? `<div class="mb-5 p-3 rounded-xl bg-black border border-zinc-800 text-xs font-mono text-zinc-300 break-all">${p.actionLink}</div>` : ''}
-                <div class="flex items-center justify-between pt-4 border-t border-zinc-800">
-                    <span class="text-xs text-zinc-500">VIP Tech Creations • MSME</span>
-                    ${p.isExternal
-                        ? `<a href="${p.actionLink}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full btn-crimson text-white text-xs font-bold">Launch Live</a>`
-                        : `<button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-full btn-crimson text-white text-xs font-bold">Close</button>`
+        blocks.forEach(b => {
+          if (!b || !b.type) return;
+
+          if (b.type === "quiz" && Array.isArray(b.questions)) {
+            b.questions.forEach(q => {
+              if (q && q.q && Array.isArray(q.options) && q.options.length >= 2) {
+                quizQs.push({
+                  q: stripBookMarkup(q.q),
+                  options: q.options.map(o => stripBookMarkup(o)),
+                  ans: parseAnswerIndex(q.ans !== undefined ? q.ans : q.answer),
+                  exp: stripBookMarkup(q.exp || ""),
+                  note: stripBookMarkup(q.note || pageTrick || chNote),
+                  section: "⚡ परीक्षा परीक्षण (Chapter Quiz)"
+                });
+              }
+            });
+          } else if (b.type === "table" && Array.isArray(b.headers) && Array.isArray(b.rows)) {
+            poolId++;
+            const hdrs = b.headers.map(h => stripBookMarkup(h));
+            const ncols = hdrs.length;
+
+            if (ncols === 2) {
+              b.rows.forEach(r => {
+                if (!Array.isArray(r) || r.length < 2) return;
+                const k = stripBookMarkup(r[0]);
+                const v = stripBookMarkup(r[1]);
+                if (!k || !v || v === "—") return;
+                facts.push({
+                  q: `${hdrs[0]} '${k}' के संबंध में सही तथ्य/प्रावधान कौन-सा है?`,
+                  ansText: shortenOptText(v),
+                  exp: `${k}: ${v}`,
+                  note: pageTrick || chNote,
+                  section: secTitle,
+                  pool: `tbl_${poolId}`
+                });
+              });
+            } else if (ncols === 3) {
+              b.rows.forEach(r => {
+                if (!Array.isArray(r) || r.length < 3) return;
+                const c0 = stripBookMarkup(r[0]);
+                const c1 = stripBookMarkup(r[1]);
+                const c2 = stripBookMarkup(r[2]);
+                if (!c0 || !c2 || c2 === "—") return;
+                facts.push({
+                  q: `${c0} (${c1}) किस विषय से संबंधित है?`,
+                  ansText: shortenOptText(c2),
+                  exp: `${c0} (${c1}): ${c2}`,
+                  note: pageTrick || chNote,
+                  section: secTitle,
+                  pool: `tbl_${poolId}`
+                });
+              });
+            } else if (ncols === 4) {
+              const isPaired = hdrs[0] === hdrs[2] && !hdrs[0].includes("क्र");
+              const isRanked = hdrs[0].includes("क्र") && hdrs[0] !== hdrs[2];
+              if (isPaired) {
+                b.rows.forEach(r => {
+                  [[0, 1], [2, 3]].forEach(([a, c]) => {
+                    if (!Array.isArray(r) || r.length <= c) return;
+                    const k = stripBookMarkup(r[a]);
+                    const v = stripBookMarkup(r[c]);
+                    if (k && v && v !== "—") {
+                      facts.push({
+                        q: `${hdrs[a]} '${k}' के लिए सही ${hdrs[c]} क्या है?`,
+                        ansText: shortenOptText(v),
+                        exp: `${k} → ${hdrs[c]}: ${v}`,
+                        note: pageTrick || chNote,
+                        section: secTitle,
+                        pool: `tbl_${poolId}`
+                      });
                     }
-                </div>
-            `;
-            const modal = document.getElementById('projectModal');
-            modal.classList.remove('hidden'); modal.classList.add('flex');
-        }
-
-        function closeProjectModal() {
-            const modal = document.getElementById('projectModal');
-            modal.classList.add('hidden'); modal.classList.remove('flex');
-        }
-
-        function handleContactSubmit(e) {
-            e.preventDefault();
-            document.getElementById('contactSuccess').classList.remove('hidden');
-            e.target.reset();
-        }
-
-        window.addEventListener('click', (e) => {
-            if (e.target === document.getElementById('projectModal')) closeProjectModal();
+                  });
+                });
+              } else if (isRanked) {
+                b.rows.forEach(r => {
+                  if (!Array.isArray(r) || r.length < 4) return;
+                  const name = stripBookMarkup(r[1]);
+                  const tenure = stripBookMarkup(r[2]);
+                  const desc = stripBookMarkup(r[3]);
+                  if (desc && desc !== "—" && desc.length >= 4) {
+                    facts.push({
+                      q: `${hdrs[1]} '${name}' (${tenure}) से संबंधित प्रमुख तथ्य कौन-सा है?`,
+                      ansText: shortenOptText(desc),
+                      exp: `${name} (${tenure}): ${desc}`,
+                      note: pageTrick || chNote,
+                      section: secTitle,
+                      pool: `tbl_${poolId}_desc`
+                    });
+                  } else if (name && tenure) {
+                    facts.push({
+                      q: `${hdrs[1]} '${name}' का कार्यकाल क्या रहा?`,
+                      ansText: shortenOptText(tenure),
+                      exp: `${name} का कार्यकाल: ${tenure}`,
+                      note: pageTrick || chNote,
+                      section: secTitle,
+                      pool: `tbl_${poolId}_ten`
+                    });
+                  }
+                });
+              } else if (!hdrs[0].includes("क्र")) {
+                b.rows.forEach(r => {
+                  if (!Array.isArray(r) || r.length < 4) return;
+                  const k = stripBookMarkup(r[0]);
+                  const v = [1, 2, 3].map(i => `${hdrs[i]}: ${stripBookMarkup(r[i])}`).join(" | ");
+                  if (k && v) {
+                    facts.push({
+                      q: `'${k}' के संदर्भ में सही विवरण कौन-सा है?`,
+                      ansText: shortenOptText(v),
+                      exp: `${k} — ${v}`,
+                      note: pageTrick || chNote,
+                      section: secTitle,
+                      pool: `tbl_${poolId}`
+                    });
+                  }
+                });
+              }
+            } else if (ncols === 6 && hdrs[0].includes("क्र") && hdrs[3].includes("क्र")) {
+              b.rows.forEach(r => {
+                [[1, 2], [4, 5]].forEach(([nIdx, tIdx]) => {
+                  if (!Array.isArray(r) || r.length <= tIdx) return;
+                  const name = stripBookMarkup(r[nIdx]);
+                  const ten = stripBookMarkup(r[tIdx]);
+                  if (name && ten) {
+                    facts.push({
+                      q: `${hdrs[nIdx]} '${name}' का कार्यकाल क्या रहा?`,
+                      ansText: shortenOptText(ten),
+                      exp: `${name} — कार्यकाल: ${ten}`,
+                      note: pageTrick || chNote,
+                      section: secTitle,
+                      pool: `tbl_${poolId}`
+                    });
+                  }
+                });
+              });
+            }
+          } else if (b.type === "cards" && Array.isArray(b.items)) {
+            poolId++;
+            b.items.forEach(item => {
+              if (!item) return;
+              const title = stripBookMarkup(item.title || "");
+              const body = stripBookMarkup(item.text || (Array.isArray(item.points) ? item.points.join(" • ") : ""));
+              if (title && body.length >= 12) {
+                facts.push({
+                  q: `'${title}' के संदर्भ में सही कथन कौन-सा है?`,
+                  ansText: shortenOptText(body),
+                  exp: `${title}: ${body}`,
+                  note: pageTrick || chNote,
+                  section: secTitle,
+                  pool: `card_${poolId}`
+                });
+              }
+            });
+          } else if (b.type === "bullets" && Array.isArray(b.items)) {
+            poolId++;
+            b.items.forEach(rawItem => {
+              const m = String(rawItem || "").match(/^\s*\*\*(.+?)\*\*\s*[:：\-—]?\s*(.+)$/);
+              if (m) {
+                const k = stripBookMarkup(m[1]).replace(/[:：\-—\s]+$/, "");
+                const v = stripBookMarkup(m[2]);
+                if (k.length >= 3 && v.length >= 12) {
+                  facts.push({
+                    q: `'${k}' के संबंध में सही तथ्य कौन-सा है?`,
+                    ansText: shortenOptText(v),
+                    exp: `${k}: ${v}`,
+                    note: pageTrick || chNote,
+                    section: secTitle,
+                    pool: `bul_${poolId}`
+                  });
+                }
+              }
+            });
+          } else if (b.type === "callout") {
+            const title = stripBookMarkup(b.title || "");
+            const body = stripBookMarkup(b.text || "");
+            if (title && body.length >= 15) {
+              facts.push({
+                q: `'${title}' के विषय में कौन-सा कथन सही है?`,
+                ansText: shortenOptText(body),
+                exp: `${title}: ${body}`,
+                note: pageTrick || chNote,
+                section: secTitle,
+                pool: "callout_pool"
+              });
+            }
+          }
         });
+      });
 
-        window.onload = function () {
-            renderProjects('all', false);
-            initScrollAnimations();
+      // Deduplicate by question text
+      const seenQ = new Set();
+      const uniqFacts = [];
+      facts.forEach(f => {
+        if (!seenQ.has(f.q)) {
+          seenQ.add(f.q);
+          uniqFacts.push(f);
+        }
+      });
+
+      const allAns = [];
+      const byPool = {};
+      uniqFacts.forEach(f => {
+        if (!allAns.includes(f.ansText)) allAns.push(f.ansText);
+        if (!byPool[f.pool]) byPool[f.pool] = [];
+        if (!byPool[f.pool].includes(f.ansText)) byPool[f.pool].push(f.ansText);
+      });
+
+      const generatedQs = [];
+      uniqFacts.forEach((f, idx) => {
+        const correct = f.ansText;
+        let distractors = (byPool[f.pool] || []).filter(x => x !== correct);
+        if (distractors.length < 3) {
+          const extra = allAns.filter(x => x !== correct && !distractors.includes(x));
+          distractors = distractors.concat(extra);
+        }
+        if (distractors.length < 3) return;
+        const opts = [correct, distractors[0], distractors[1], distractors[2]];
+        const rot = idx % 4;
+        const rotated = opts.slice(rot).concat(opts.slice(0, rot));
+        generatedQs.push({
+          q: f.q,
+          options: rotated,
+          ans: rotated.indexOf(correct),
+          exp: f.exp,
+          note: f.note,
+          section: f.section
+        });
+      });
+
+      return generatedQs.concat(quizQs);
+    }
+
+    async function fetchSubjectTopics(tab, subject) {
+      const cacheKey = `${tab}_${subject}`;
+      if (dataCache[cacheKey]) return dataCache[cacheKey];
+
+      let remoteTopics = [];
+      try {
+        const res = await fetch(`data/${tab}/${subject}.json`, { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          remoteTopics = normalizeTopics(json);
+        }
+      } catch {}
+
+      if (!remoteTopics.length && tab === "notes" && subject === "polity") {
+        remoteTopics = normalizeTopics(FALLBACK_POLITY_NOTES);
+      }
+
+      // Hybrid Bridge: On Notes tab, automatically pull missing chapters directly from data/books/{subject}.json
+      if (tab === "notes") {
+        try {
+          const bRes = await fetch(`data/books/${subject}.json`, { cache: "no-store" });
+          if (bRes.ok) {
+            const bJson = await bRes.json();
+            const chapters = Array.isArray(bJson.chapters) ? bJson.chapters : [];
+            const coveredNums = new Set();
+            remoteTopics.forEach(t => {
+              const n = extractChapterNumber(t);
+              if (n !== null) coveredNums.add(n);
+            });
+
+            const bookTopics = chapters
+              .filter(ch => {
+                const n = extractChapterNumber(ch);
+                return n === null || !coveredNums.has(n);
+              })
+              .map((ch, idx) => {
+                const pagesMinusCover = Math.max(0, (Number(ch.pageCount) || 0) - 1);
+                return {
+                  id: ch.id || `book-${subject}-${idx}`,
+                  lec: ch.num || `Ch ${String(idx + 1).padStart(2, "0")}`,
+                  title: ch.title || `Chapter ${idx + 1}`,
+                  subtitle: ch.subtitle || "",
+                  file: ch.file || "",
+                  questions: [],
+                  subTopics: [],
+                  previewSections: [],
+                  questionCount: 0,
+                  boxCount: pagesMinusCover,
+                  hasSubTopics: pagesMinusCover > 1,
+                  loaded: false,
+                  isCustomAi: false,
+                  isBookSource: true
+                };
+              });
+
+            const merged = [...remoteTopics, ...bookTopics].sort((a, b) => {
+              const na = extractChapterNumber(a);
+              const nb = extractChapterNumber(b);
+              if (na !== null && nb !== null) return na - nb;
+              return 0;
+            });
+            dataCache[cacheKey] = merged;
+            return merged;
+          }
+        } catch {}
+      }
+
+      if (tab === "ai") {
+        const customList = Array.isArray(aiCustomSets[subject]) ? normalizeTopics(aiCustomSets[subject], true) : [];
+        const combined = [...customList, ...remoteTopics];
+        dataCache[cacheKey] = combined;
+        return combined;
+      }
+
+      dataCache[cacheKey] = remoteTopics;
+      return remoteTopics;
+    }
+
+    function parseAnswerIndex(val) {
+      if (typeof val === "number" && val >= 0 && val <= 3) return val;
+      if (typeof val === "string") {
+        const s = val.trim().toUpperCase();
+        if (["0", "1", "2", "3"].includes(s)) return Number(s);
+        const map = { A: 0, B: 1, C: 2, D: 3 };
+        if (s in map) return map[s];
+      }
+      return 0;
+    }
+
+    function buildSubTopics(topicId, normQs) {
+      const secOrder = [];
+      const secMap = {};
+      normQs.forEach(q => {
+        if (q.section) {
+          if (!secMap[q.section]) {
+            secMap[q.section] = [];
+            secOrder.push(q.section);
+          }
+          secMap[q.section].push(q);
+        }
+      });
+      return secOrder.length > 1
+        ? secOrder.map((title, sIdx) => ({
+            id: `${topicId}__sub-${sIdx}`,
+            num: String(sIdx + 1).padStart(2, "0"),
+            title,
+            questions: secMap[title]
+          }))
+        : [];
+    }
+
+    function normalizeQuestionsArray(rawQs) {
+      return (rawQs || []).map(q => ({
+        q: q.q || q.question || "",
+        options: Array.isArray(q.options) ? q.options : (Array.isArray(q.opts) ? q.opts : []),
+        ans: parseAnswerIndex(q.ans !== undefined ? q.ans : q.answer),
+        exp: q.exp || q.explanation || "",
+        note: q.note || q.sourceLine || q.trick || "",
+        section: q.section || q.subtopic || ""
+      })).filter(q => q.q && q.options.length >= 2);
+    }
+
+    function normalizeTopics(raw, forceCustomAi = false) {
+      let list = [];
+      if (Array.isArray(raw)) {
+        if (raw.length && (raw[0].q || raw[0].question) && !raw[0].questions) {
+          list = [{ title: "AI Imported Set", lec: "AI Set", questions: raw }];
+        } else {
+          list = raw;
+        }
+      } else if (raw && typeof raw === "object") {
+        if (Array.isArray(raw.topics)) list = raw.topics;
+        else if (Array.isArray(raw.lectures)) list = raw.lectures;
+        else if (Array.isArray(raw.sets)) list = raw.sets;
+        else if (Array.isArray(raw.questions)) list = [raw];
+      }
+
+      return list.map((t, idx) => {
+        const id = t.id || `topic-${idx}`;
+        const normQs = normalizeQuestionsArray(t.questions);
+        const subTopics = buildSubTopics(id, normQs);
+        const previewSections = Array.isArray(t.sections) && t.sections.length
+          ? t.sections
+          : subTopics.map(s => s.title);
+        const qCount = normQs.length || Number(t.questionCount) || 0;
+        const bCount = subTopics.length || Number(t.boxCount) || (previewSections.length > 1 ? previewSections.length : 0);
+
+        return {
+          id,
+          lec: t.lec || t.tag || `Set ${String(idx + 1).padStart(2, "0")}`,
+          title: t.title || t.name || `Topic ${idx + 1}`,
+          subtitle: t.subtitle || t.sub || t.description || "",
+          file: t.file || "",
+          questions: normQs,
+          subTopics,
+          previewSections,
+          questionCount: qCount,
+          boxCount: bCount,
+          hasSubTopics: subTopics.length > 1 || bCount > 1,
+          loaded: normQs.length > 0,
+          isCustomAi: forceCustomAi || Boolean(t.isCustomAi),
+          isBookSource: Boolean(t.isBookSource)
         };
-    </script>
-</body>
-</html>
+      }).filter(t => t.questions.length > 0 || Boolean(t.file));
+    }
+
+    async function ensureTopicLoaded(topic) {
+      if (!topic) return null;
+      if (topic.loaded && topic.questions.length > 0) return topic;
+      if (!topic.file) return topic;
+
+      const fileName = topic.file.split("/").pop();
+      const candidates = [topic.file, `./${topic.file}`, `data/notes/${fileName}`, `data/books/${fileName}`, fileName];
+      let rawJson = null;
+
+      for (const path of candidates) {
+        try {
+          const res = await fetch(path, { cache: "no-store" });
+          if (res.ok) {
+            rawJson = await res.json();
+            break;
+          }
+        } catch {}
+      }
+
+      if (!rawJson) return null;
+
+      let normQs = [];
+      // Detect Book Chapter JSON (has pages array) and auto-convert to Line-by-Line MCQs!
+      if (rawJson && !Array.isArray(rawJson) && Array.isArray(rawJson.pages)) {
+        normQs = convertBookChapterToQuestions(rawJson);
+      } else {
+        let rawQs = [];
+        if (Array.isArray(rawJson)) {
+          rawQs = (rawJson[0] && rawJson[0].questions) ? rawJson[0].questions : rawJson;
+        } else if (Array.isArray(rawJson.questions)) {
+          rawQs = rawJson.questions;
+        } else if (Array.isArray(rawJson.topics) && rawJson.topics[0]) {
+          rawQs = rawJson.topics[0].questions || [];
+        }
+        normQs = normalizeQuestionsArray(rawQs);
+      }
+
+      if (!normQs.length) return null;
+
+      topic.questions = normQs;
+      topic.subTopics = buildSubTopics(topic.id, normQs);
+      topic.questionCount = normQs.length;
+      topic.boxCount = topic.subTopics.length;
+      topic.previewSections = topic.subTopics.map(s => s.title);
+      topic.hasSubTopics = topic.subTopics.length > 1;
+      topic.loaded = true;
+      return topic;
+    }
+
+    async function renderActiveTabContent() {
+      const area = document.getElementById("contentArea");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const showCardsBtn = activeTab !== "notes";
+
+      if (activeTab === "vault") {
+        renderVaultTab(area, query);
+        return;
+      }
+
+      area.innerHTML = `<div class="app-card rounded-3xl p-10 text-center text-sm font-bold" style="color:var(--muted)">टॉपिक्स लोड हो रहे हैं...</div>`;
+      const topics = await fetchSubjectTopics(activeTab, activeSubject);
+      updateStatsUI(topics.length);
+
+      if (activeDrillTopicId) {
+        let parent = topics.find(t => t.id === activeDrillTopicId);
+        if (parent) {
+          if (!parent.loaded && parent.file) {
+            area.innerHTML = `<div class="app-card rounded-3xl p-10 text-center text-sm font-bold" style="color:var(--muted)">${escapeHtml(parent.lec)} लोड हो रहा है...</div>`;
+            const loadedParent = await ensureTopicLoaded(parent);
+            if (!loadedParent) {
+              area.innerHTML = `
+                <div class="app-card rounded-3xl p-8 text-center max-w-md mx-auto">
+                  <div class="text-3xl mb-2">⚠️</div>
+                  <h3 class="font-extrabold text-base mb-1">${escapeHtml(parent.lec)} फाइल लोड नहीं हो सकी</h3>
+                  <p class="text-xs font-medium mb-4" style="color:var(--muted)">कृपया चेक करें कि <code class="font-mono-num text-blue-600">${escapeHtml(parent.file)}</code> अपलोड है।</p>
+                  <button onclick="closeLectureDrill()" class="duo-btn px-4 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">← वापस जाएं</button>
+                </div>`;
+              return;
+            }
+          }
+          if (parent.hasSubTopics && parent.subTopics.length > 1) {
+            const filteredSubs = parent.subTopics.filter(sub => {
+              if (!query) return true;
+              const qHay = sub.questions.map(x => `${x.q} ${x.note}`).join(" ").toLowerCase();
+              return sub.title.toLowerCase().includes(query) || qHay.includes(query);
+            });
+
+            const headerBar = `
+              <div class="app-card rounded-3xl p-4 sm:p-5 mb-4 border-2 border-blue-500/35 shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                  <div class="flex items-start sm:items-center gap-3 min-w-0">
+                    <button onclick="closeLectureDrill()" class="duo-btn shrink-0 px-3.5 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">
+                      ← सभी Lectures
+                    </button>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-blue-500/15 text-blue-600 dark:text-blue-400">${escapeHtml(parent.lec)}</span>
+                        <span class="text-[11px] font-bold" style="color:var(--muted)">${parent.subTopics.length} Sub-Topics • ${parent.questions.length} Qs</span>
+                      </div>
+                      <h3 class="font-extrabold text-base sm:text-lg leading-snug mt-0.5 truncate">${escapeHtml(parent.title)}</h3>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="duo-btn px-3.5 py-2 rounded-xl bg-indigo-600 border-indigo-800 text-white text-xs font-extrabold flex items-center gap-1">
+                      <span>🔥</span><span>Full Lec Test (${parent.questions.length})</span>
+                    </button>
+                    ${showCardsBtn ? `<button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">🃏 All Cards</button>` : ''}
+                    <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                      📖 Full Key
+                    </button>
+                  </div>
+                </div>
+              </div>`;
+
+            if (!filteredSubs.length) {
+              area.innerHTML = headerBar + `
+                <div class="app-card rounded-3xl p-8 text-center text-sm font-semibold" style="color:var(--muted)">
+                  इस सर्च से मिलता कोई Sub-Topic नहीं मिला।
+                </div>`;
+              return;
+            }
+
+            area.innerHTML = headerBar + `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">` +
+              filteredSubs.map(sub => {
+                const previewQ = sub.questions[0] ? sub.questions[0].q : "";
+                return `
+                  <div class="app-card rounded-2xl p-5 flex flex-col justify-between hover:border-blue-400 hover:shadow-md transition">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">Box ${sub.num} / ${String(parent.subTopics.length).padStart(2, "0")}</span>
+                        <span class="font-mono-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg" style="background:var(--surface-2); color:var(--muted)">${sub.questions.length} Qs</span>
+                      </div>
+                      <h4 class="font-extrabold text-base leading-snug mb-2">${escapeHtml(sub.title)}</h4>
+                      ${previewQ ? `<p class="text-xs font-medium leading-relaxed line-clamp-2 mb-4" style="color:var(--muted)">• ${escapeHtml(previewQ)}</p>` : '<div class="mb-4"></div>'}
+                    </div>
+
+                    <div class="space-y-2 pt-3 border-t" style="border-color:var(--border)">
+                      <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="duo-btn w-full py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
+                        <span>▶</span><span>Start Test</span>
+                      </button>
+                      ${showCardsBtn ? `
+                        <div class="grid grid-cols-2 gap-2">
+                          <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                            🃏 Cards
+                          </button>
+                          <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.
