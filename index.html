@@ -71,7 +71,7 @@
       background: rgba(37, 99, 235, 0.06);
     }
 
-    /* 3D Flip Flashcard (Used on PYQ / AI / Vault) */
+    /* 3D Flip Flashcard */
     .fc-scene {
       perspective: 1200px;
       min-height: 300px;
@@ -273,7 +273,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
           <h2 id="sectionHeading" class="font-extrabold text-base sm:text-lg leading-tight">📖 Class Notes (Line-by-Line)</h2>
-          <p id="sectionSubheading" class="text-xs font-semibold mt-0.5" style="color:var(--muted)">हर लेक्चर और बुक चैप्टर से लाइन-बाई-लाइन मॉक टेस्ट व रिवीज़न की</p>
+          <p id="sectionSubheading" class="text-xs font-semibold mt-0.5" style="color:var(--muted)">हर लेक्चर से लाइन-बाई-लाइन अभ्यास, फ्लैशकार्ड व रिवीज़न की</p>
         </div>
 
         <div id="searchBarWrap" class="relative sm:w-72 shrink-0">
@@ -454,7 +454,7 @@
       </div>
     </section>
 
-    <!-- ================= 3D FLIP FLASHCARDS VIEW (PYQ / AI / Vault) ================= -->
+    <!-- ================= 3D FLIP FLASHCARDS VIEW ================= -->
     <section id="flashcardView" class="hidden max-w-2xl mx-auto">
       <div class="flex items-center justify-between gap-3 mb-4">
         <button onclick="goHome()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface)">← वापस</button>
@@ -998,7 +998,7 @@
     ];
 
     const TAB_META = {
-      notes: { title: "📖 Class Notes (Line-by-Line)", sub: "हर लेक्चर और बुक चैप्टर से लाइन-बाई-लाइन मॉक टेस्ट व रिवीज़न की" },
+      notes: { title: "📖 Class Notes (Line-by-Line)", sub: "हर लेक्चर से लाइन-बाई-लाइन अभ्यास, फ्लैशकार्ड व रिवीज़न की" },
       pyq:   { title: "🏛️ Exam PYQs (SSC & CDS)",      sub: "पिछले वर्षों के महत्वपूर्ण प्रश्नों का विषयवार अभ्यास" },
       ai:    { title: "⚡ AI New Pattern Tests",       sub: "कथन-निष्कर्ष, मिलान और नए ट्रेंड आधारित प्रश्न" },
       vault: { title: "🛡️ Mistake Vault",              sub: "गलत हुए प्रश्नों का ऑटो-सेव संग्रह — कमजोर टॉपिक्स पक्के करें" }
@@ -1034,7 +1034,7 @@
     let activeQuiz = { title: "", mode: "practice", isVault: false, questions: [], answers: [], review: [], idx: 0, timer: 0, timerId: null };
     let reviewFilter = "all";
 
-    // Flashcard State (PYQ / AI / Vault)
+    // Flashcard State
     let fcState = { title: "", list: [], idx: 0 };
 
     function escapeHtml(str) {
@@ -1060,6 +1060,7 @@
       window.addEventListener("online", updateOfflineBadge);
       window.addEventListener("offline", updateOfflineBadge);
 
+      // PWA Install handling
       if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
         document.getElementById("installAppBtn").classList.add("hidden");
       }
@@ -1073,6 +1074,7 @@
         document.getElementById("installAppBtn").classList.add("hidden");
       });
 
+      // Keyboard shortcuts for Flashcards
       document.addEventListener("keydown", (e) => {
         if (!document.getElementById("flashcardView").classList.contains("hidden")) {
           if (e.code === "Space") { e.preventDefault(); document.getElementById("fcCard").classList.toggle("flipped"); }
@@ -1133,6 +1135,7 @@
       ["homeView", "quizView", "resultView", "flashcardView", "keyView"].forEach(id => {
         document.getElementById(id).classList.toggle("hidden", id !== viewId);
       });
+      // Hide bottom nav & feedback widget during active study/test views
       const isHome = viewId === "homeView";
       document.getElementById("bottomNav").classList.toggle("hidden", !isHome);
       const fbFab = document.getElementById("fbFab");
@@ -1210,281 +1213,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // ================= HYBRID BOOK-TO-MOCK AUTO CONVERTER =================
-    function stripBookMarkup(str) {
-      return String(str || "")
-        .replace(/==(.*?)==/g, "$1")
-        .replace(/\*\*(.*?)\*\*/g, "$1")
-        .replace(/\*(.*?)\*/g, "$1")
-        .replace(/`/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
-    }
-
-    function shortenOptText(str, maxLen = 135) {
-      if (str.length <= maxLen) return str;
-      const cut = str.slice(0, maxLen).replace(/\s+\S*$/, "");
-      return (cut.length > 40 ? cut : str.slice(0, maxLen)) + "…";
-    }
-
-    function extractChapterNumber(obj) {
-      const candidates = [obj.lec, obj.num, obj.file, obj.id];
-      for (const c of candidates) {
-        const m = String(c || "").match(/(\d+)/);
-        if (m) return Number(m[1]);
-      }
-      return null;
-    }
-
-    function convertBookChapterToQuestions(ch) {
-      const quizQs = [];
-      const facts = [];
-      const pages = Array.isArray(ch.pages) ? ch.pages : [];
-      const chNote = stripBookMarkup(`${ch.num || ""} — ${ch.title || ""}`).replace(/^—\s*|\s*—$/g, "");
-      let poolId = 0;
-
-      pages.forEach((p, pIdx) => {
-        if (!p || p.type === "cover") return;
-        const secTitle = stripBookMarkup(p.title || p.tag || `भाग ${pIdx}`);
-        const blocks = Array.isArray(p.blocks) ? p.blocks : [];
-
-        let pageTrick = "";
-        blocks.forEach(b => {
-          if (b && b.type === "trick") {
-            pageTrick = stripBookMarkup(`${b.title || ""}: ${b.text || ""}`);
-          }
-        });
-
-        blocks.forEach(b => {
-          if (!b || !b.type) return;
-
-          if (b.type === "quiz" && Array.isArray(b.questions)) {
-            b.questions.forEach(q => {
-              if (q && q.q && Array.isArray(q.options) && q.options.length >= 2) {
-                quizQs.push({
-                  q: stripBookMarkup(q.q),
-                  options: q.options.map(o => stripBookMarkup(o)),
-                  ans: parseAnswerIndex(q.ans !== undefined ? q.ans : q.answer),
-                  exp: stripBookMarkup(q.exp || ""),
-                  note: stripBookMarkup(q.note || pageTrick || chNote),
-                  section: "⚡ परीक्षा परीक्षण (Chapter Quiz)"
-                });
-              }
-            });
-          } else if (b.type === "table" && Array.isArray(b.headers) && Array.isArray(b.rows)) {
-            poolId++;
-            const hdrs = b.headers.map(h => stripBookMarkup(h));
-            const ncols = hdrs.length;
-
-            if (ncols === 2) {
-              b.rows.forEach(r => {
-                if (!Array.isArray(r) || r.length < 2) return;
-                const k = stripBookMarkup(r[0]);
-                const v = stripBookMarkup(r[1]);
-                if (!k || !v || v === "—") return;
-                facts.push({
-                  q: `${hdrs[0]} '${k}' के संबंध में सही तथ्य/प्रावधान कौन-सा है?`,
-                  ansText: shortenOptText(v),
-                  exp: `${k}: ${v}`,
-                  note: pageTrick || chNote,
-                  section: secTitle,
-                  pool: `tbl_${poolId}`
-                });
-              });
-            } else if (ncols === 3) {
-              b.rows.forEach(r => {
-                if (!Array.isArray(r) || r.length < 3) return;
-                const c0 = stripBookMarkup(r[0]);
-                const c1 = stripBookMarkup(r[1]);
-                const c2 = stripBookMarkup(r[2]);
-                if (!c0 || !c2 || c2 === "—") return;
-                facts.push({
-                  q: `${c0} (${c1}) किस विषय से संबंधित है?`,
-                  ansText: shortenOptText(c2),
-                  exp: `${c0} (${c1}): ${c2}`,
-                  note: pageTrick || chNote,
-                  section: secTitle,
-                  pool: `tbl_${poolId}`
-                });
-              });
-            } else if (ncols === 4) {
-              const isPaired = hdrs[0] === hdrs[2] && !hdrs[0].includes("क्र");
-              const isRanked = hdrs[0].includes("क्र") && hdrs[0] !== hdrs[2];
-              if (isPaired) {
-                b.rows.forEach(r => {
-                  [[0, 1], [2, 3]].forEach(([a, c]) => {
-                    if (!Array.isArray(r) || r.length <= c) return;
-                    const k = stripBookMarkup(r[a]);
-                    const v = stripBookMarkup(r[c]);
-                    if (k && v && v !== "—") {
-                      facts.push({
-                        q: `${hdrs[a]} '${k}' के लिए सही ${hdrs[c]} क्या है?`,
-                        ansText: shortenOptText(v),
-                        exp: `${k} → ${hdrs[c]}: ${v}`,
-                        note: pageTrick || chNote,
-                        section: secTitle,
-                        pool: `tbl_${poolId}`
-                      });
-                    }
-                  });
-                });
-              } else if (isRanked) {
-                b.rows.forEach(r => {
-                  if (!Array.isArray(r) || r.length < 4) return;
-                  const name = stripBookMarkup(r[1]);
-                  const tenure = stripBookMarkup(r[2]);
-                  const desc = stripBookMarkup(r[3]);
-                  if (desc && desc !== "—" && desc.length >= 4) {
-                    facts.push({
-                      q: `${hdrs[1]} '${name}' (${tenure}) से संबंधित प्रमुख तथ्य कौन-सा है?`,
-                      ansText: shortenOptText(desc),
-                      exp: `${name} (${tenure}): ${desc}`,
-                      note: pageTrick || chNote,
-                      section: secTitle,
-                      pool: `tbl_${poolId}_desc`
-                    });
-                  } else if (name && tenure) {
-                    facts.push({
-                      q: `${hdrs[1]} '${name}' का कार्यकाल क्या रहा?`,
-                      ansText: shortenOptText(tenure),
-                      exp: `${name} का कार्यकाल: ${tenure}`,
-                      note: pageTrick || chNote,
-                      section: secTitle,
-                      pool: `tbl_${poolId}_ten`
-                    });
-                  }
-                });
-              } else if (!hdrs[0].includes("क्र")) {
-                b.rows.forEach(r => {
-                  if (!Array.isArray(r) || r.length < 4) return;
-                  const k = stripBookMarkup(r[0]);
-                  const v = [1, 2, 3].map(i => `${hdrs[i]}: ${stripBookMarkup(r[i])}`).join(" | ");
-                  if (k && v) {
-                    facts.push({
-                      q: `'${k}' के संदर्भ में सही विवरण कौन-सा है?`,
-                      ansText: shortenOptText(v),
-                      exp: `${k} — ${v}`,
-                      note: pageTrick || chNote,
-                      section: secTitle,
-                      pool: `tbl_${poolId}`
-                    });
-                  }
-                });
-              }
-            } else if (ncols === 6 && hdrs[0].includes("क्र") && hdrs[3].includes("क्र")) {
-              b.rows.forEach(r => {
-                [[1, 2], [4, 5]].forEach(([nIdx, tIdx]) => {
-                  if (!Array.isArray(r) || r.length <= tIdx) return;
-                  const name = stripBookMarkup(r[nIdx]);
-                  const ten = stripBookMarkup(r[tIdx]);
-                  if (name && ten) {
-                    facts.push({
-                      q: `${hdrs[nIdx]} '${name}' का कार्यकाल क्या रहा?`,
-                      ansText: shortenOptText(ten),
-                      exp: `${name} — कार्यकाल: ${ten}`,
-                      note: pageTrick || chNote,
-                      section: secTitle,
-                      pool: `tbl_${poolId}`
-                    });
-                  }
-                });
-              });
-            }
-          } else if (b.type === "cards" && Array.isArray(b.items)) {
-            poolId++;
-            b.items.forEach(item => {
-              if (!item) return;
-              const title = stripBookMarkup(item.title || "");
-              const body = stripBookMarkup(item.text || (Array.isArray(item.points) ? item.points.join(" • ") : ""));
-              if (title && body.length >= 12) {
-                facts.push({
-                  q: `'${title}' के संदर्भ में सही कथन कौन-सा है?`,
-                  ansText: shortenOptText(body),
-                  exp: `${title}: ${body}`,
-                  note: pageTrick || chNote,
-                  section: secTitle,
-                  pool: `card_${poolId}`
-                });
-              }
-            });
-          } else if (b.type === "bullets" && Array.isArray(b.items)) {
-            poolId++;
-            b.items.forEach(rawItem => {
-              const m = String(rawItem || "").match(/^\s*\*\*(.+?)\*\*\s*[:：\-—]?\s*(.+)$/);
-              if (m) {
-                const k = stripBookMarkup(m[1]).replace(/[:：\-—\s]+$/, "");
-                const v = stripBookMarkup(m[2]);
-                if (k.length >= 3 && v.length >= 12) {
-                  facts.push({
-                    q: `'${k}' के संबंध में सही तथ्य कौन-सा है?`,
-                    ansText: shortenOptText(v),
-                    exp: `${k}: ${v}`,
-                    note: pageTrick || chNote,
-                    section: secTitle,
-                    pool: `bul_${poolId}`
-                  });
-                }
-              }
-            });
-          } else if (b.type === "callout") {
-            const title = stripBookMarkup(b.title || "");
-            const body = stripBookMarkup(b.text || "");
-            if (title && body.length >= 15) {
-              facts.push({
-                q: `'${title}' के विषय में कौन-सा कथन सही है?`,
-                ansText: shortenOptText(body),
-                exp: `${title}: ${body}`,
-                note: pageTrick || chNote,
-                section: secTitle,
-                pool: "callout_pool"
-              });
-            }
-          }
-        });
-      });
-
-      const seenQ = new Set();
-      const uniqFacts = [];
-      facts.forEach(f => {
-        if (!seenQ.has(f.q)) {
-          seenQ.add(f.q);
-          uniqFacts.push(f);
-        }
-      });
-
-      const allAns = [];
-      const byPool = {};
-      uniqFacts.forEach(f => {
-        if (!allAns.includes(f.ansText)) allAns.push(f.ansText);
-        if (!byPool[f.pool]) byPool[f.pool] = [];
-        if (!byPool[f.pool].includes(f.ansText)) byPool[f.pool].push(f.ansText);
-      });
-
-      const generatedQs = [];
-      uniqFacts.forEach((f, idx) => {
-        const correct = f.ansText;
-        let distractors = (byPool[f.pool] || []).filter(x => x !== correct);
-        if (distractors.length < 3) {
-          const extra = allAns.filter(x => x !== correct && !distractors.includes(x));
-          distractors = distractors.concat(extra);
-        }
-        if (distractors.length < 3) return;
-        const opts = [correct, distractors[0], distractors[1], distractors[2]];
-        const rot = idx % 4;
-        const rotated = opts.slice(rot).concat(opts.slice(0, rot));
-        generatedQs.push({
-          q: f.q,
-          options: rotated,
-          ans: rotated.indexOf(correct),
-          exp: f.exp,
-          note: f.note,
-          section: f.section
-        });
-      });
-
-      return generatedQs.concat(quizQs);
-    }
-
     async function fetchSubjectTopics(tab, subject) {
       const cacheKey = `${tab}_${subject}`;
       if (dataCache[cacheKey]) return dataCache[cacheKey];
@@ -1500,56 +1228,6 @@
 
       if (!remoteTopics.length && tab === "notes" && subject === "polity") {
         remoteTopics = normalizeTopics(FALLBACK_POLITY_NOTES);
-      }
-
-      // Hybrid Bridge: On Notes tab, automatically pull missing chapters directly from data/books/{subject}.json
-      if (tab === "notes") {
-        try {
-          const bRes = await fetch(`data/books/${subject}.json`, { cache: "no-store" });
-          if (bRes.ok) {
-            const bJson = await bRes.json();
-            const chapters = Array.isArray(bJson.chapters) ? bJson.chapters : [];
-            const coveredNums = new Set();
-            remoteTopics.forEach(t => {
-              const n = extractChapterNumber(t);
-              if (n !== null) coveredNums.add(n);
-            });
-
-            const bookTopics = chapters
-              .filter(ch => {
-                const n = extractChapterNumber(ch);
-                return n === null || !coveredNums.has(n);
-              })
-              .map((ch, idx) => {
-                const pagesMinusCover = Math.max(0, (Number(ch.pageCount) || 0) - 1);
-                return {
-                  id: ch.id || `book-${subject}-${idx}`,
-                  lec: ch.num || `Ch ${String(idx + 1).padStart(2, "0")}`,
-                  title: ch.title || `Chapter ${idx + 1}`,
-                  subtitle: ch.subtitle || "",
-                  file: ch.file || "",
-                  questions: [],
-                  subTopics: [],
-                  previewSections: [],
-                  questionCount: 0,
-                  boxCount: pagesMinusCover,
-                  hasSubTopics: pagesMinusCover > 1,
-                  loaded: false,
-                  isCustomAi: false,
-                  isBookSource: true
-                };
-              });
-
-            const merged = [...remoteTopics, ...bookTopics].sort((a, b) => {
-              const na = extractChapterNumber(a);
-              const nb = extractChapterNumber(b);
-              if (na !== null && nb !== null) return na - nb;
-              return 0;
-            });
-            dataCache[cacheKey] = merged;
-            return merged;
-          }
-        } catch {}
       }
 
       if (tab === "ai") {
@@ -1645,8 +1323,7 @@
           boxCount: bCount,
           hasSubTopics: subTopics.length > 1 || bCount > 1,
           loaded: normQs.length > 0,
-          isCustomAi: forceCustomAi || Boolean(t.isCustomAi),
-          isBookSource: Boolean(t.isBookSource)
+          isCustomAi: forceCustomAi || Boolean(t.isCustomAi)
         };
       }).filter(t => t.questions.length > 0 || Boolean(t.file));
     }
@@ -1657,7 +1334,7 @@
       if (!topic.file) return topic;
 
       const fileName = topic.file.split("/").pop();
-      const candidates = [topic.file, `./${topic.file}`, `data/notes/${fileName}`, `data/books/${fileName}`, fileName];
+      const candidates = [topic.file, `./${topic.file}`, `data/notes/${fileName}`, fileName];
       let rawJson = null;
 
       for (const path of candidates) {
@@ -1672,21 +1349,16 @@
 
       if (!rawJson) return null;
 
-      let normQs = [];
-      if (rawJson && !Array.isArray(rawJson) && Array.isArray(rawJson.pages)) {
-        normQs = convertBookChapterToQuestions(rawJson);
-      } else {
-        let rawQs = [];
-        if (Array.isArray(rawJson)) {
-          rawQs = (rawJson[0] && rawJson[0].questions) ? rawJson[0].questions : rawJson;
-        } else if (Array.isArray(rawJson.questions)) {
-          rawQs = rawJson.questions;
-        } else if (Array.isArray(rawJson.topics) && rawJson.topics[0]) {
-          rawQs = rawJson.topics[0].questions || [];
-        }
-        normQs = normalizeQuestionsArray(rawQs);
+      let rawQs = [];
+      if (Array.isArray(rawJson)) {
+        rawQs = (rawJson[0] && rawJson[0].questions) ? rawJson[0].questions : rawJson;
+      } else if (Array.isArray(rawJson.questions)) {
+        rawQs = rawJson.questions;
+      } else if (Array.isArray(rawJson.topics) && rawJson.topics[0]) {
+        rawQs = rawJson.topics[0].questions || [];
       }
 
+      const normQs = normalizeQuestionsArray(rawQs);
       if (!normQs.length) return null;
 
       topic.questions = normQs;
@@ -1702,8 +1374,6 @@
     async function renderActiveTabContent() {
       const area = document.getElementById("contentArea");
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      // Line-by-Line (Notes) tab par Flashcards nahi dikhenge
-      const showCardsBtn = activeTab !== "notes";
 
       if (activeTab === "vault") {
         renderVaultTab(area, query);
@@ -1758,7 +1428,9 @@
                     <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="duo-btn px-3.5 py-2 rounded-xl bg-indigo-600 border-indigo-800 text-white text-xs font-extrabold flex items-center gap-1">
                       <span>🔥</span><span>Full Lec Test (${parent.questions.length})</span>
                     </button>
-                    ${showCardsBtn ? `<button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">🃏 All Cards</button>` : ''}
+                    <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                      🃏 All Cards
+                    </button>
                     <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
                       📖 Full Key
                     </button>
@@ -1792,18 +1464,14 @@
                       <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="duo-btn w-full py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
                         <span>▶</span><span>Start Test</span>
                       </button>
-                      ${showCardsBtn ? `
-                        <div class="grid grid-cols-2 gap-2">
-                          <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
-                            🃏 Cards
-                          </button>
-                          <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
-                            📖 Key
-                          </button>
-                        </div>` : `
-                        <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="w-full py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
-                          📖 Revision Key
-                        </button>`}
+                      <div class="grid grid-cols-2 gap-2">
+                        <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                          🃏 Cards
+                        </button>
+                        <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                          📖 Key
+                        </button>
+                      </div>
                     </div>
                   </div>`;
               }).join("") + `</div>`;
@@ -1843,9 +1511,6 @@
         filtered.map(t => {
           const totalQs = t.questionCount || t.questions.length;
           const totalBoxes = t.boxCount || t.subTopics.length || t.previewSections.length;
-          const badgeMeta = totalQs > 0
-            ? `${totalBoxes} Boxes • ${totalQs} Qs`
-            : `${totalBoxes} Sections • Book Mock`;
 
           if (t.hasSubTopics) {
             const previewPills = (t.previewSections || []).slice(0, 3).map(s =>
@@ -1861,14 +1526,13 @@
                   <div class="flex items-center justify-between gap-2 mb-2.5">
                     <div class="flex items-center gap-1.5 min-w-0">
                       <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400">${escapeHtml(t.lec)}</span>
-                      ${t.isBookSource ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">📚 Book</span>` : ''}
                       ${t.isCustomAi ? `<button onclick="event.stopPropagation(); deleteAiCustomTopic('${activeSubject}','${escapeHtml(t.id)}')" class="text-[10px] font-extrabold px-2 py-1 rounded-lg bg-rose-500/15 text-rose-600 hover:bg-rose-500/25 transition" title="इस AI Set को हटाएं">🗑️ हटाएं</button>` : ''}
                     </div>
-                    <span class="font-mono-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 shrink-0">${badgeMeta}</span>
+                    <span class="font-mono-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 shrink-0">${totalBoxes} Boxes • ${totalQs} Qs</span>
                   </div>
                   <h3 class="font-extrabold text-base leading-snug mb-1.5">${escapeHtml(t.title)}</h3>
                   ${t.subtitle ? `<p class="text-xs font-medium leading-relaxed mb-3" style="color:var(--muted)">${escapeHtml(t.subtitle)}</p>` : ''}
-                  ${previewPills ? `<div class="flex flex-wrap gap-1.5 mb-4">${previewPills}${extraCount}</div>` : '<div class="mb-2"></div>'}
+                  <div class="flex flex-wrap gap-1.5 mb-4">${previewPills}${extraCount}</div>
                 </div>
 
                 <div class="space-y-2 pt-3 border-t" style="border-color:var(--border)">
@@ -1877,15 +1541,11 @@
                   </button>
                   <div class="grid grid-cols-2 gap-2">
                     <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
-                      ⚡ Full Test${totalQs ? ` (${totalQs})` : ''}
+                      ⚡ Full Test (${totalQs})
                     </button>
-                    ${showCardsBtn ? `
-                      <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
-                        🃏 All Cards
-                      </button>` : `
-                      <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
-                        📖 Full Key
-                      </button>`}
+                    <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                      🃏 All Cards
+                    </button>
                   </div>
                 </div>
               </div>`;
@@ -1897,10 +1557,9 @@
                 <div class="flex items-center justify-between gap-2 mb-2.5">
                   <div class="flex items-center gap-1.5 min-w-0">
                     <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400">${escapeHtml(t.lec)}</span>
-                    ${t.isBookSource ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">📚 Book</span>` : ''}
                     ${t.isCustomAi ? `<button onclick="deleteAiCustomTopic('${activeSubject}','${escapeHtml(t.id)}')" class="text-[10px] font-extrabold px-2 py-1 rounded-lg bg-rose-500/15 text-rose-600 hover:bg-rose-500/25 transition" title="इस AI Set को हटाएं">🗑️ हटाएं</button>` : ''}
                   </div>
-                  <span class="font-mono-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg shrink-0" style="background:var(--surface-2); color:var(--muted)">${totalQs ? `${totalQs} Qs` : 'Book Mock'}</span>
+                  <span class="font-mono-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg shrink-0" style="background:var(--surface-2); color:var(--muted)">${totalQs} Qs</span>
                 </div>
                 <h3 class="font-extrabold text-base leading-snug mb-1.5">${escapeHtml(t.title)}</h3>
                 ${t.subtitle ? `<p class="text-xs font-medium leading-relaxed mb-4" style="color:var(--muted)">${escapeHtml(t.subtitle)}</p>` : '<div class="mb-4"></div>'}
@@ -1910,18 +1569,14 @@
                 <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="duo-btn w-full py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
                   <span>▶</span><span>Start Test</span>
                 </button>
-                ${showCardsBtn ? `
-                  <div class="grid grid-cols-2 gap-2">
-                    <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
-                      🃏 Cards
-                    </button>
-                    <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
-                      📖 Key
-                    </button>
-                  </div>` : `
-                  <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="w-full py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
-                    📖 Revision Key
-                  </button>`}
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                    🃏 Cards
+                  </button>
+                  <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                    📖 Key
+                  </button>
+                </div>
               </div>
             </div>`;
         }).join("") + `</div>`;
@@ -2345,7 +2000,7 @@
       if (wrongQs.length) launchQuiz(activeQuiz.title + " (Wrong Only)", wrongQs, "practice", activeQuiz.isVault);
     }
 
-    // ================= 3D FLIP FLASHCARDS (PYQ / AI / Vault) =================
+    // ================= 3D FLIP FLASHCARDS =================
     async function openFlashcards(tab, subject, id, subId = null) {
       const topic = await findTopic(tab, subject, id, subId);
       if (!topic) return;
@@ -2654,6 +2309,7 @@
       if (manual) {
         toast.classList.toggle("show");
       } else {
+        // Auto-popup only on Home view and when Login/Admin modals are closed
         const homeVisible = !document.getElementById("homeView").classList.contains("hidden");
         const loginClosed = document.getElementById("loginModal").classList.contains("hidden");
         const adminClosed = document.getElementById("adminModal").classList.contains("hidden");
@@ -2705,11 +2361,13 @@
       btnEl.disabled = true;
       btnEl.textContent = "⏳ भेजा जा रहा है...";
 
+      // 1. Save locally
       const list = getLocalFeedbackArr();
       list.unshift(entry);
       if (list.length > 200) list.length = 200;
       try { localStorage.setItem(STORAGE_FEEDBACK, JSON.stringify(list)); } catch {}
 
+      // 2. Push live to Firebase Realtime Database
       const fbUrl = getFirebaseDbUrl();
       if (fbUrl && navigator.onLine) {
         try {
@@ -2721,6 +2379,7 @@
         } catch {}
       }
 
+      // 3. Also record in Live Activity feed
       trackActivity("feedback", `⭐ ${fbRating}/5 (${fbTag}): ${entry.suggestion}`);
 
       inputEl.value = "";
@@ -2781,6 +2440,7 @@
           sessionStorage.setItem("gs_master_session_logged", "1");
           trackActivity("login", `App खोला (${currentUser.exam || "SSC"} • ${getDeviceLabel()})`);
         }
+        // App khulte hi 4 sec baad notification-style suggestion popup
         scheduleFeedbackPopup(4000);
       } else {
         document.getElementById("loginModal").classList.remove("hidden");
