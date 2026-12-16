@@ -108,6 +108,84 @@
     .fc-card .fc-back { pointer-events: none; }
     .fc-card.flipped .fc-back { pointer-events: auto; }
     .fc-card.flipped .fc-face:not(.fc-back) { pointer-events: none; }
+
+    /* Notification-Style Suggestion & Rating Widget */
+    #fbFab {
+      position: fixed;
+      bottom: 76px;
+      right: 14px;
+      z-index: 45;
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid #d4af37;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    #fbFab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.28);
+    }
+    #fbToast {
+      position: fixed;
+      bottom: 124px;
+      right: 14px;
+      width: 325px;
+      max-width: calc(100vw - 28px);
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid #d4af37;
+      border-radius: 1.25rem;
+      padding: 15px 16px;
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.22);
+      z-index: 48;
+      transform: translateY(130%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+    #fbToast.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .fb-star {
+      font-size: 25px;
+      line-height: 1;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s ease, transform 0.12s ease;
+    }
+    html.dark .fb-star { color: #334155; }
+    .fb-star.active { color: #eab308; }
+    .fb-star:hover { transform: scale(1.15); }
+    .fb-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .fb-chip.selected {
+      background: rgba(234, 179, 8, 0.18);
+      border-color: #d4af37;
+      color: #a16207;
+    }
+    html.dark .fb-chip.selected {
+      color: #facc15;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col pb-24">
@@ -677,7 +755,7 @@
             <h2 class="font-extrabold text-base sm:text-lg leading-tight">🛡️ GS Master — Live User &amp; Activity Tracker</h2>
             <span id="adminSyncBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300">Local</span>
           </div>
-          <p class="text-[11px] font-semibold mt-0.5" style="color:var(--muted)">किसने कब Login किया और App पर क्या-क्या किया — पूरा लाइव रिकॉर्ड</p>
+          <p class="text-[11px] font-semibold mt-0.5" style="color:var(--muted)">किसने कब Login किया, क्या किया और क्या Rating/सुझाव दिया — पूरा लाइव रिकॉर्ड</p>
         </div>
         <div class="flex items-center gap-1.5">
           <button onclick="refreshAdminTracker()" id="btnAdminRefresh" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold hover:bg-blue-700 transition">🔄 Refresh</button>
@@ -700,15 +778,16 @@
           <div id="admTotalLogs" class="font-mono-num font-extrabold text-lg text-indigo-600 dark:text-indigo-400">0</div>
         </div>
         <div class="rounded-2xl p-3 border" style="border-color:var(--border); background:var(--surface-2)">
-          <div class="text-[10px] font-extrabold uppercase" style="color:var(--muted)">Tests Submitted</div>
+          <div class="text-[10px] font-extrabold uppercase" style="color:var(--muted)">Tests / Avg ★</div>
           <div id="admTestsDone" class="font-mono-num font-extrabold text-lg text-amber-600 dark:text-amber-400">0</div>
         </div>
       </div>
 
       <!-- Admin Sub-Tabs -->
-      <div class="grid grid-cols-3 gap-1.5 px-4 sm:px-5 py-3 border-b" style="border-color:var(--border)">
-        <button onclick="switchAdminTab('users')" id="atab-users" class="py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white">👥 Users (Login)</button>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 px-4 sm:px-5 py-3 border-b" style="border-color:var(--border)">
+        <button onclick="switchAdminTab('users')" id="atab-users" class="py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white">👥 Users</button>
         <button onclick="switchAdminTab('logs')" id="atab-logs" class="py-2 rounded-xl text-xs font-extrabold app-card">📜 Live Activity</button>
+        <button onclick="switchAdminTab('feedback')" id="atab-feedback" class="py-2 rounded-xl text-xs font-extrabold app-card">⭐ Feedback (0)</button>
         <button onclick="switchAdminTab('cloud')" id="atab-cloud" class="py-2 rounded-xl text-xs font-extrabold app-card">☁️ Firebase Setup</button>
       </div>
 
@@ -730,6 +809,7 @@
             <select id="admLogTypeFilter" onchange="renderAdminLogs()" class="px-3 py-2 rounded-xl border text-xs font-extrabold outline-none" style="background:var(--surface-2); border-color:var(--border); color:var(--text)">
               <option value="all">सभी Activities</option>
               <option value="login">🔑 Login</option>
+              <option value="feedback">⭐ Feedback / Rating</option>
               <option value="test_complete">🏆 Test Completed</option>
               <option value="test_start">▶ Test Started</option>
               <option value="flashcards">🃏 Flashcards</option>
@@ -742,12 +822,30 @@
           <div id="admLogsList" class="space-y-2"></div>
         </div>
 
-        <!-- Panel 3: Firebase Cloud Sync Setup -->
+        <!-- Panel 3: Student Feedback & Ratings -->
+        <div id="apanel-feedback" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl border" style="border-color:var(--border); background:var(--surface-2)">
+            <div id="admFeedbackSummary" class="text-xs font-extrabold">⭐ औसत रेटिंग: — (0 सुझाव)</div>
+            <div class="flex items-center gap-2">
+              <select id="admFbStarFilter" onchange="renderAdminFeedback()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold outline-none" style="background:var(--surface); border-color:var(--border); color:var(--text)">
+                <option value="all">सभी Ratings</option>
+                <option value="5">★★★★★ (5)</option>
+                <option value="4">★★★★ (4)</option>
+                <option value="3">★★★ (3)</option>
+                <option value="2">★★ (2)</option>
+                <option value="1">★ (1)</option>
+              </select>
+            </div>
+          </div>
+          <div id="admFeedbackList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Panel 4: Firebase Cloud Sync Setup -->
         <div id="apanel-cloud" class="hidden space-y-4">
           <div class="p-4 rounded-2xl border space-y-2.5" style="border-color:var(--border); background:var(--surface-2)">
             <h3 class="font-extrabold text-sm">☁️ Live Multi-Device Tracking (Firebase Realtime Database)</h3>
             <p class="text-xs leading-relaxed" style="color:var(--muted)">
-              सभी दूसरे फ़ोन/यूज़र्स का डेटा लाइव देखने के लिए अपना <strong>Firebase Realtime Database URL</strong> (आप Vocab Master वाला वही Firebase प्रोजेक्ट भी इस्तेमाल कर सकते हैं — यहाँ डेटा अलग <code class="font-mono-num text-blue-600">/gs_master_tracker</code> फोल्डर में सेव होगा) यहाँ पेस्ट करें और कोड में भी <code class="font-mono-num text-blue-600">DEFAULT_FIREBASE_DB_URL</code> पर डाल दें:
+              सभी दूसरे फ़ोन/यूज़र्स का डेटा और सुझाव लाइव देखने के लिए अपना <strong>Firebase Realtime Database URL</strong> यहाँ पेस्ट करें और कोड में भी <code class="font-mono-num text-blue-600">DEFAULT_FIREBASE_DB_URL</code> पर डाल दें:
             </p>
             <input type="url" id="admFirebaseUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl border font-mono-num text-xs font-semibold outline-none focus:ring-2 focus:ring-blue-500/40" style="background:var(--surface); border-color:var(--border); color:var(--text)" />
             <div class="flex flex-wrap gap-2">
@@ -760,7 +858,7 @@
 
           <div class="p-4 rounded-2xl border text-xs space-y-1.5" style="border-color:var(--border); background:var(--surface-2)">
             <div class="font-extrabold text-blue-600 dark:text-blue-400">💡 सभी यूज़र्स के फ़ोन से ऑटो-ट्रैक कैसे होगा?</div>
-            <p style="color:var(--muted)">जब आप अपना Firebase Realtime DB URL <code class="font-mono-num">index.html</code> की लाइन <code class="font-mono-num">const DEFAULT_FIREBASE_DB_URL = "...";</code> में पेस्ट करके GitHub पर अपलोड कर देंगे, तो जो भी व्यक्ति GS Master खोलेगा उसका Login व हर एक्टिविटी अपने आप आपके Admin Panel में लाइव दिखने लगेगी।</p>
+            <p style="color:var(--muted)">जब आपका Firebase Realtime DB URL <code class="font-mono-num">DEFAULT_FIREBASE_DB_URL</code> में सेट रहता है, तो जो भी व्यक्ति GS Master खोलेगा उसका Login, एक्टिविटी और Suggestion/Rating अपने आप आपके Admin Panel में लाइव दिखने लगेगी।</p>
           </div>
         </div>
 
@@ -792,6 +890,57 @@
         समझ गया 👍
       </button>
     </div>
+  </div>
+
+  <!-- ================= NOTIFICATION-STYLE SUGGESTION & RATING POPUP ================= -->
+  <button id="fbFab" type="button" onclick="openFbToast(true)" title="सुझाव या रेटिंग दें">
+    <span>💬</span><span>सुझाव / रेटिंग</span>
+  </button>
+
+  <div id="fbToast" role="dialog" aria-label="Suggestion and Rating Box">
+    <div class="flex items-center justify-between gap-2 mb-2">
+      <span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/40">
+        🔔 GS Master फ़ीडबैक
+      </span>
+      <button type="button" onclick="dismissFbToast(3)" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold hover:bg-rose-500/15 text-slate-400 hover:text-rose-500" title="बंद करें">✕</button>
+    </div>
+
+    <div class="font-extrabold text-sm leading-snug">ऐप और नोट्स कैसे लगे? रेटिंग व सुझाव दें</div>
+    <div id="fbStarLabel" class="text-[11px] font-bold text-amber-600 dark:text-amber-400 mt-0.5">5/5 — बहुत बढ़िया! 🤩</div>
+
+    <div id="fbStarsRow" class="flex items-center gap-1.5 my-2">
+      <span class="fb-star active" data-val="1" onclick="setFbRating(1)">★</span>
+      <span class="fb-star active" data-val="2" onclick="setFbRating(2)">★</span>
+      <span class="fb-star active" data-val="3" onclick="setFbRating(3)">★</span>
+      <span class="fb-star active" data-val="4" onclick="setFbRating(4)">★</span>
+      <span class="fb-star active" data-val="5" onclick="setFbRating(5)">★</span>
+    </div>
+
+    <div class="flex flex-wrap gap-1.5 mb-2.5" id="fbChipsRow">
+      <button type="button" class="fb-chip selected" data-tag="नया चैप्टर" onclick="selectFbTag(this)">📚 नया चैप्टर</button>
+      <button type="button" class="fb-chip" data-tag="सुधार / Error" onclick="selectFbTag(this)">🛠️ सुधार</button>
+      <button type="button" class="fb-chip" data-tag="नया फ़ीचर" onclick="selectFbTag(this)">⚡ फ़ीचर</button>
+      <button type="button" class="fb-chip" data-tag="तारीफ़" onclick="selectFbTag(this)">⭐ तारीफ़</button>
+    </div>
+
+    <textarea
+      id="fbInputText"
+      rows="2"
+      maxlength="350"
+      placeholder="अगला कौन-सा चैप्टर या सुधार चाहिए? यहाँ लिखें..."
+      class="w-full p-2.5 rounded-xl border text-xs font-semibold outline-none focus:border-amber-500 resize-none"
+      style="background:var(--surface-2); border-color:var(--border); color:var(--text)"
+    ></textarea>
+
+    <div class="flex items-center gap-2 mt-2.5">
+      <button type="button" onclick="dismissFbToast(3)" class="px-3 py-2 rounded-xl border text-[11px] font-extrabold" style="border-color:var(--border); background:var(--surface-2); color:var(--muted)">
+        बाद में
+      </button>
+      <button type="button" id="fbSubmitBtn" onclick="submitUserFeedback()" class="duo-btn flex-1 py-2 rounded-xl bg-slate-900 dark:bg-amber-500 border-amber-600 dark:border-amber-700 text-amber-300 dark:text-slate-950 text-xs font-extrabold">
+        🚀 सुझाव भेजें
+      </button>
+    </div>
+    <div id="fbStatusMsg" class="hidden text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 mt-2 text-center"></div>
   </div>
 
   <!-- ================= FIXED 5-TAB BOTTOM NAVIGATION BAR ================= -->
@@ -832,9 +981,10 @@
     const STORAGE_TRACK_USERS = "gs_master_track_users_v1";
     const STORAGE_TRACK_LOGS = "gs_master_track_logs_v1";
     const STORAGE_FB_URL = "gs_master_firebase_url_v1";
+    const STORAGE_FEEDBACK = "gs_master_feedback_v1";
+    const STORAGE_FB_COOLDOWN = "gs_master_fb_cooldown_v1";
 
-    // 🔥 Multi-Device Live Tracking ke liye apna Firebase Realtime DB URL yahan paste karein:
-    // Example: "https://vocab-master-xxxx-default-rtdb.firebaseio.com"
+    // 🔥 Multi-Device Live Tracking ke liye Firebase Realtime DB URL:
     const DEFAULT_FIREBASE_DB_URL = "https://vocab-master-a761f-default-rtdb.firebaseio.com";
     const ADMIN_PIN = "9999";
 
@@ -864,14 +1014,20 @@
     let stats = { solved: 0, correct: 0 };
     let mistakeVault = [];
     let aiLinks = { chatgpt: "", gemini: "" };
-    let aiCustomSets = {}; // { polity: [topicObj, ...], history: [...] }
+    let aiCustomSets = {};
     let currentUser = null;
     let selectedLoginExam = "SSC";
     let logoTapCount = 0;
     let logoTapTimer = null;
     let adminCacheUsers = [];
     let adminCacheLogs = [];
+    let adminCacheFeedback = [];
     let deferredInstallPrompt = null;
+
+    // Feedback Widget State
+    let fbRating = 5;
+    let fbTag = "नया चैप्टर";
+    let fbAutoTimer = null;
 
     // Active Quiz State
     let pendingTopic = null;
@@ -979,8 +1135,13 @@
       ["homeView", "quizView", "resultView", "flashcardView", "keyView"].forEach(id => {
         document.getElementById(id).classList.toggle("hidden", id !== viewId);
       });
-      // Hide bottom nav during active study/test views
-      document.getElementById("bottomNav").classList.toggle("hidden", viewId !== "homeView");
+      // Hide bottom nav & feedback widget during active study/test views
+      const isHome = viewId === "homeView";
+      document.getElementById("bottomNav").classList.toggle("hidden", !isHome);
+      const fbFab = document.getElementById("fbFab");
+      const fbToast = document.getElementById("fbToast");
+      if (fbFab) fbFab.classList.toggle("hidden", !isHome);
+      if (fbToast && !isHome) fbToast.classList.remove("show");
     }
 
     function goHome() {
@@ -1080,7 +1241,6 @@
       return remoteTopics;
     }
 
-    // Supports both { topics: [...] } and { lectures: [...] } or flat array + auto-groups Sub-Topics
     function parseAnswerIndex(val) {
       if (typeof val === "number" && val >= 0 && val <= 3) return val;
       if (typeof val === "string") {
@@ -1189,7 +1349,6 @@
 
       if (!rawJson) return null;
 
-      // Support single topic object { id, title, questions: [...] } or { topics: [...] } or flat questions array
       let rawQs = [];
       if (Array.isArray(rawJson)) {
         rawQs = (rawJson[0] && rawJson[0].questions) ? rawJson[0].questions : rawJson;
@@ -1225,7 +1384,6 @@
       const topics = await fetchSubjectTopics(activeTab, activeSubject);
       updateStatsUI(topics.length);
 
-      // Level-2 Drill-Down View: Inside a Lecture's Sub-Topic Boxes (Auto-fetches lecX.json on demand!)
       if (activeDrillTopicId) {
         let parent = topics.find(t => t.id === activeDrillTopicId);
         if (parent) {
@@ -1323,7 +1481,6 @@
         activeDrillTopicId = null;
       }
 
-      // Level-1 View: Lecture / Topic Boxes
       const filtered = topics.filter(t => {
         if (!query) return true;
         const subHay = (t.previewSections || []).join(" ").toLowerCase();
@@ -1560,7 +1717,6 @@
       const inp = document.getElementById("mmCustomCountInput");
       inp.max = maxQ;
 
-      // Build preset buttons: 10, 15, 25, 50 (only those < maxQ) + All (maxQ)
       const presets = [10, 15, 25, 50].filter(n => n < maxQ);
       presets.push(maxQ);
 
@@ -1596,7 +1752,6 @@
       let qs;
       let quizTitle = pendingTopic.title;
       if (count < maxQ) {
-        // Pick 'count' random questions spread across the entire lecture/topic
         qs = shuffleArr(pendingTopic.questions).slice(0, count);
         quizTitle = `${pendingTopic.title} (${count}/${maxQ} Qs Mock)`;
       } else {
@@ -2032,9 +2187,7 @@
 
     function extractCleanJson(rawText) {
       let s = String(rawText || "").trim();
-      // Remove markdown ```json ... ``` fences if pasted directly from ChatGPT/Gemini
       s = s.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
-      // Extract outermost JSON object or array if AI added intro/outro text
       const firstObj = s.indexOf("{");
       const firstArr = s.indexOf("[");
       let start = -1;
@@ -2126,6 +2279,121 @@
       renderActiveTabContent();
     }
 
+    // ================= NOTIFICATION-STYLE SUGGESTION & RATING SYSTEM =================
+    const FB_RATING_LABELS = {
+      1: "1/5 — बहुत सुधार की ज़रूरत है 😕",
+      2: "2/5 — ठीक है, बेहतर हो सकता है 🙂",
+      3: "3/5 — अच्छा है 👍",
+      4: "4/5 — काफ़ी बढ़िया! 😊",
+      5: "5/5 — बहुत बढ़िया! 🤩"
+    };
+
+    function setFbRating(val) {
+      fbRating = val;
+      document.querySelectorAll("#fbStarsRow .fb-star").forEach(el => {
+        el.classList.toggle("active", Number(el.dataset.val) <= val);
+      });
+      const lbl = document.getElementById("fbStarLabel");
+      if (lbl) lbl.textContent = FB_RATING_LABELS[val] || `${val}/5`;
+    }
+
+    function selectFbTag(btn) {
+      document.querySelectorAll("#fbChipsRow .fb-chip").forEach(c => c.classList.remove("selected"));
+      btn.classList.add("selected");
+      fbTag = btn.dataset.tag || "सुझाव";
+    }
+
+    function openFbToast(manual = false) {
+      const toast = document.getElementById("fbToast");
+      if (!toast) return;
+      if (manual) {
+        toast.classList.toggle("show");
+      } else {
+        // Auto-popup only on Home view and when Login/Admin modals are closed
+        const homeVisible = !document.getElementById("homeView").classList.contains("hidden");
+        const loginClosed = document.getElementById("loginModal").classList.contains("hidden");
+        const adminClosed = document.getElementById("adminModal").classList.contains("hidden");
+        if (homeVisible && loginClosed && adminClosed) {
+          toast.classList.add("show");
+        }
+      }
+    }
+
+    function dismissFbToast(cooldownDays = 3) {
+      const toast = document.getElementById("fbToast");
+      if (toast) toast.classList.remove("show");
+      const ms = cooldownDays * 24 * 60 * 60 * 1000;
+      localStorage.setItem(STORAGE_FB_COOLDOWN, String(Date.now() + ms));
+    }
+
+    function scheduleFeedbackPopup(delayMs = 4000) {
+      if (fbAutoTimer) clearTimeout(fbAutoTimer);
+      const cooldownUntil = Number(localStorage.getItem(STORAGE_FB_COOLDOWN) || 0);
+      if (Date.now() < cooldownUntil) return;
+      fbAutoTimer = setTimeout(() => openFbToast(false), delayMs);
+    }
+
+    function getLocalFeedbackArr() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_FEEDBACK) || "[]") || []; } catch { return []; }
+    }
+
+    async function submitUserFeedback() {
+      const inputEl = document.getElementById("fbInputText");
+      const statusEl = document.getElementById("fbStatusMsg");
+      const btnEl = document.getElementById("fbSubmitBtn");
+      const rawText = (inputEl.value || "").trim();
+
+      const now = Date.now();
+      const entry = {
+        id: `fb_${now}_${Math.random().toString(36).slice(2, 6)}`,
+        userId: currentUser ? (currentUser.id || sanitizeKey(currentUser.name)) : "guest",
+        userName: currentUser ? currentUser.name : "Guest Student",
+        exam: currentUser ? (currentUser.exam || "SSC") : "SSC",
+        device: getDeviceLabel(),
+        rating: fbRating,
+        category: fbTag,
+        suggestion: rawText || "(केवल स्टार रेटिंग दी)",
+        tab: activeTab,
+        subject: activeSubject,
+        ts: now
+      };
+
+      btnEl.disabled = true;
+      btnEl.textContent = "⏳ भेजा जा रहा है...";
+
+      // 1. Save locally
+      const list = getLocalFeedbackArr();
+      list.unshift(entry);
+      if (list.length > 200) list.length = 200;
+      try { localStorage.setItem(STORAGE_FEEDBACK, JSON.stringify(list)); } catch {}
+
+      // 2. Push live to Firebase Realtime Database
+      const fbUrl = getFirebaseDbUrl();
+      if (fbUrl && navigator.onLine) {
+        try {
+          await fetch(`${fbUrl}/gs_master_tracker/feedback.json`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(entry)
+          });
+        } catch {}
+      }
+
+      // 3. Also record in Live Activity feed
+      trackActivity("feedback", `⭐ ${fbRating}/5 (${fbTag}): ${entry.suggestion}`);
+
+      inputEl.value = "";
+      btnEl.disabled = false;
+      btnEl.textContent = "🚀 सुझाव भेजें";
+      statusEl.textContent = "✅ धन्यवाद! आपकी रेटिंग और सुझाव सेव हो गया है।";
+      statusEl.classList.remove("hidden");
+
+      setTimeout(() => {
+        statusEl.classList.add("hidden");
+        dismissFbToast(7);
+      }, 1600);
+    }
+
     // ================= NAME LOGIN, ACTIVITY TRACKER & ADMIN PANEL =================
     function getFirebaseDbUrl() {
       const saved = (localStorage.getItem(STORAGE_FB_URL) || "").trim();
@@ -2168,11 +2436,12 @@
 
       if (currentUser && currentUser.name) {
         updateHeaderUserUI();
-        // Record return visit once per browser session
         if (!sessionStorage.getItem("gs_master_session_logged")) {
           sessionStorage.setItem("gs_master_session_logged", "1");
           trackActivity("login", `App खोला (${currentUser.exam || "SSC"} • ${getDeviceLabel()})`);
         }
+        // App khulte hi 4 sec baad notification-style suggestion popup
+        scheduleFeedbackPopup(4000);
       } else {
         document.getElementById("loginModal").classList.remove("hidden");
         setTimeout(() => {
@@ -2215,6 +2484,7 @@
       document.getElementById("loginModal").classList.add("hidden");
       updateHeaderUserUI();
       trackActivity("login", `नया Login किया (${currentUser.exam} • ${currentUser.device})`);
+      scheduleFeedbackPopup(4000);
     }
 
     function updateHeaderUserUI() {
@@ -2280,7 +2550,6 @@
       };
       if (meta) logEntry.meta = meta;
 
-      // 1. Save locally (works offline & immediately)
       const usersMap = getLocalUsersMap();
       const existing = usersMap[userId] || {
         id: userId,
@@ -2319,7 +2588,6 @@
         localStorage.setItem(STORAGE_TRACK_LOGS, JSON.stringify(logs));
       } catch {}
 
-      // 2. Push to Firebase Realtime Database in background (if URL configured)
       const fbUrl = getFirebaseDbUrl();
       if (fbUrl && navigator.onLine) {
         fetch(`${fbUrl}/gs_master_tracker/logs.json`, {
@@ -2396,7 +2664,7 @@
     }
 
     function switchAdminTab(tab) {
-      ["users", "logs", "cloud"].forEach(t => {
+      ["users", "logs", "feedback", "cloud"].forEach(t => {
         document.getElementById("apanel-" + t).classList.toggle("hidden", t !== tab);
         document.getElementById("atab-" + t).className = t === tab
           ? "py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white"
@@ -2412,23 +2680,26 @@
       const fbUrl = getFirebaseDbUrl();
       let logs = getLocalLogsArr();
       let usersMap = getLocalUsersMap();
+      let feedbackArr = getLocalFeedbackArr();
       let cloudConnected = false;
 
       if (fbUrl && navigator.onLine) {
         try {
-          const [uRes, lRes] = await Promise.all([
+          const [uRes, lRes, fRes] = await Promise.all([
             fetch(`${fbUrl}/gs_master_tracker/users.json`, { cache: "no-store" }),
-            fetch(`${fbUrl}/gs_master_tracker/logs.json`, { cache: "no-store" })
+            fetch(`${fbUrl}/gs_master_tracker/logs.json`, { cache: "no-store" }),
+            fetch(`${fbUrl}/gs_master_tracker/feedback.json`, { cache: "no-store" })
           ]);
           if (uRes.ok && lRes.ok) {
             const uJson = await uRes.json();
             const lJson = await lRes.json();
+            const fJson = fRes.ok ? await fRes.json() : null;
             cloudConnected = true;
 
             const cloudLogs = lJson && typeof lJson === "object" ? Object.values(lJson).filter(Boolean) : [];
             const cloudUsers = uJson && typeof uJson === "object" ? uJson : {};
+            const cloudFb = fJson && typeof fJson === "object" ? Object.values(fJson).filter(Boolean) : [];
 
-            // Merge cloud + local without duplicates
             const seenIds = new Set();
             const mergedLogs = [];
             [...cloudLogs, ...logs].forEach(item => {
@@ -2440,7 +2711,17 @@
             });
             logs = mergedLogs;
 
-            // Rebuild accurate user metrics from merged logs + cloud user objects
+            const seenFb = new Set();
+            const mergedFb = [];
+            [...cloudFb, ...feedbackArr].forEach(item => {
+              const k = item.id || `${item.userId}_${item.ts}`;
+              if (!seenFb.has(k)) {
+                seenFb.add(k);
+                mergedFb.push(item);
+              }
+            });
+            feedbackArr = mergedFb;
+
             const rebuilt = Object.assign({}, usersMap, cloudUsers);
             logs.forEach(l => {
               const uid = l.userId || sanitizeKey(l.userName);
@@ -2462,8 +2743,9 @@
         } catch {}
       }
 
-      // Compute exact counts per user from logs
       logs.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      feedbackArr.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
       Object.values(usersMap).forEach(u => {
         const uLogs = logs.filter(l => (l.userId || sanitizeKey(l.userName)) === u.id);
         u.actionsCount = Math.max(u.actionsCount || 0, uLogs.length);
@@ -2477,9 +2759,9 @@
       });
 
       adminCacheLogs = logs;
+      adminCacheFeedback = feedbackArr;
       adminCacheUsers = Object.values(usersMap).sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0));
 
-      // Update badges & summary stats
       if (cloudConnected) {
         badge.textContent = "🟢 Cloud Live";
         badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400";
@@ -2492,12 +2774,17 @@
       }
 
       const now = Date.now();
+      const testCount = adminCacheLogs.filter(l => l.type === "test_complete").length;
+      const avgStar = adminCacheFeedback.length
+        ? (adminCacheFeedback.reduce((s, x) => s + (Number(x.rating) || 0), 0) / adminCacheFeedback.length).toFixed(1)
+        : "—";
+
       document.getElementById("admTotalUsers").textContent = adminCacheUsers.length;
       document.getElementById("admActiveToday").textContent = adminCacheUsers.filter(u => u.lastActive && isSameDay(u.lastActive, now)).length;
       document.getElementById("admTotalLogs").textContent = adminCacheLogs.length;
-      document.getElementById("admTestsDone").textContent = adminCacheLogs.filter(l => l.type === "test_complete").length;
+      document.getElementById("admTestsDone").textContent = `${testCount} / ${avgStar}★`;
+      document.getElementById("atab-feedback").textContent = `⭐ Feedback (${adminCacheFeedback.length})`;
 
-      // Populate user filter dropdown
       const sel = document.getElementById("admLogUserFilter");
       const prevVal = sel.value;
       sel.innerHTML = `<option value="all">सभी Users (${adminCacheUsers.length})</option>` +
@@ -2506,7 +2793,41 @@
 
       renderAdminUsers();
       renderAdminLogs();
+      renderAdminFeedback();
       btn.textContent = "🔄 Refresh";
+    }
+
+    function renderAdminFeedback() {
+      const starFilter = document.getElementById("admFbStarFilter").value;
+      const filtered = adminCacheFeedback.filter(f => starFilter === "all" || String(f.rating) === starFilter);
+      const sumEl = document.getElementById("admFeedbackSummary");
+      const listEl = document.getElementById("admFeedbackList");
+
+      const avg = adminCacheFeedback.length
+        ? (adminCacheFeedback.reduce((s, x) => s + (Number(x.rating) || 0), 0) / adminCacheFeedback.length).toFixed(1)
+        : "—";
+      sumEl.textContent = `⭐ औसत रेटिंग: ${avg} / 5 (कुल ${adminCacheFeedback.length} सुझाव)`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="text-center py-8 text-xs font-bold" style="color:var(--muted)">अभी कोई सुझाव या रेटिंग नहीं मिली है।</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(f => {
+        const stars = "★".repeat(Number(f.rating) || 0) + "☆".repeat(Math.max(0, 5 - (Number(f.rating) || 0)));
+        return `
+          <div class="p-3.5 rounded-2xl border space-y-1.5 text-xs" style="border-color:var(--border); background:var(--surface-2)">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-extrabold text-blue-600 dark:text-blue-400 truncate">${escapeHtml(f.userName || "Guest")}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300">${escapeHtml(f.category || "सुझाव")}</span>
+              </div>
+              <span class="font-mono-num text-[10px] font-bold" style="color:var(--muted)">${f.ts ? formatTimeIST(f.ts) : ""}</span>
+            </div>
+            <div class="text-sm font-extrabold text-amber-500 tracking-wider">${stars} <span class="text-[11px] font-bold ml-1" style="color:var(--muted)">(${f.rating}/5 • ${escapeHtml(f.exam || "SSC")} • ${escapeHtml(f.device || "")})</span></div>
+            <p class="font-semibold leading-relaxed break-words">${escapeHtml(f.suggestion || "")}</p>
+          </div>`;
+      }).join("");
     }
 
     function renderAdminUsers() {
@@ -2572,6 +2893,7 @@
       const typeMeta = {
         login:         { icon: "🔑", cls: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" },
         logout:        { icon: "🚪", cls: "bg-slate-500/15 text-slate-600 dark:text-slate-300" },
+        feedback:      { icon: "⭐", cls: "bg-amber-500/20 text-amber-700 dark:text-amber-300" },
         test_start:    { icon: "▶",  cls: "bg-blue-500/15 text-blue-600 dark:text-blue-400" },
         test_complete: { icon: "🏆", cls: "bg-amber-500/15 text-amber-700 dark:text-amber-300" },
         flashcards:    { icon: "🃏", cls: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400" },
@@ -2650,7 +2972,12 @@
     }
 
     function exportTrackerLogs() {
-      const payload = { exportedAt: new Date().toISOString(), users: adminCacheUsers, logs: adminCacheLogs };
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        users: adminCacheUsers,
+        logs: adminCacheLogs,
+        feedback: adminCacheFeedback
+      };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -2663,9 +2990,10 @@
     }
 
     async function clearTrackerLogs() {
-      if (!confirm("क्या आप Local (और यदि कनेक्टेड है तो Cloud) Activity Logs साफ़ करना चाहते हैं?")) return;
+      if (!confirm("क्या आप Local (और यदि कनेक्टेड है तो Cloud) Activity Logs व Feedback साफ़ करना चाहते हैं?")) return;
       localStorage.removeItem(STORAGE_TRACK_USERS);
       localStorage.removeItem(STORAGE_TRACK_LOGS);
+      localStorage.removeItem(STORAGE_FEEDBACK);
       const fbUrl = getFirebaseDbUrl();
       if (fbUrl && navigator.onLine) {
         try { await fetch(`${fbUrl}/gs_master_tracker.json`, { method: "DELETE" }); } catch {}
