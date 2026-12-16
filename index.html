@@ -1060,7 +1060,6 @@
       window.addEventListener("online", updateOfflineBadge);
       window.addEventListener("offline", updateOfflineBadge);
 
-      // PWA Install handling
       if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
         document.getElementById("installAppBtn").classList.add("hidden");
       }
@@ -1074,7 +1073,6 @@
         document.getElementById("installAppBtn").classList.add("hidden");
       });
 
-      // Keyboard shortcuts for Flashcards
       document.addEventListener("keydown", (e) => {
         if (!document.getElementById("flashcardView").classList.contains("hidden")) {
           if (e.code === "Space") { e.preventDefault(); document.getElementById("fcCard").classList.toggle("flipped"); }
@@ -1445,7 +1443,6 @@
         });
       });
 
-      // Deduplicate by question text
       const seenQ = new Set();
       const uniqFacts = [];
       facts.forEach(f => {
@@ -1676,7 +1673,6 @@
       if (!rawJson) return null;
 
       let normQs = [];
-      // Detect Book Chapter JSON (has pages array) and auto-convert to Line-by-Line MCQs!
       if (rawJson && !Array.isArray(rawJson) && Array.isArray(rawJson.pages)) {
         normQs = convertBookChapterToQuestions(rawJson);
       } else {
@@ -1706,6 +1702,7 @@
     async function renderActiveTabContent() {
       const area = document.getElementById("contentArea");
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      // Line-by-Line (Notes) tab par Flashcards nahi dikhenge
       const showCardsBtn = activeTab !== "notes";
 
       if (activeTab === "vault") {
@@ -1800,4 +1797,1558 @@
                           <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
                             🃏 Cards
                           </button>
-                          <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.
+                          <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                            📖 Key
+                          </button>
+                        </div>` : `
+                        <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="w-full py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                          📖 Revision Key
+                        </button>`}
+                    </div>
+                  </div>`;
+              }).join("") + `</div>`;
+            return;
+          }
+        }
+        activeDrillTopicId = null;
+      }
+
+      const filtered = topics.filter(t => {
+        if (!query) return true;
+        const subHay = (t.previewSections || []).join(" ").toLowerCase();
+        return `${t.lec} ${t.title} ${t.subtitle} ${subHay}`.toLowerCase().includes(query);
+      });
+
+      if (!filtered.length) {
+        if (activeTab === "ai") {
+          area.innerHTML = `
+            <div class="app-card rounded-3xl p-10 text-center max-w-md mx-auto">
+              <div class="text-4xl mb-2">⚡</div>
+              <h3 class="font-extrabold text-base mb-1">कोई AI Set नहीं मिला</h3>
+              <p class="text-xs font-medium mb-4" style="color:var(--muted)">ऊपर <strong>Copy JSON Prompt</strong> करके ChatGPT या Gemini से इस विषय के प्रश्न बनवाएं और <strong>📥 Import JSON</strong> से यहाँ जोड़ें।</p>
+              <button onclick="openAiImportModal()" class="duo-btn px-5 py-2.5 rounded-xl bg-indigo-600 border-indigo-800 text-white text-xs font-extrabold">📥 पहला JSON Import करें</button>
+            </div>`;
+        } else {
+          area.innerHTML = `
+            <div class="app-card rounded-3xl p-10 text-center max-w-md mx-auto">
+              <div class="text-4xl mb-2">📚</div>
+              <h3 class="font-extrabold text-base mb-1">Content Jald Hi Aayega</h3>
+              <p class="text-xs font-medium" style="color:var(--muted)">इस विषय के प्रश्न अभी तैयार किए जा रहे हैं। तब तक आप अन्य विषय या संविधान Revision का अभ्यास करें।</p>
+            </div>`;
+        }
+        return;
+      }
+
+      area.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">` +
+        filtered.map(t => {
+          const totalQs = t.questionCount || t.questions.length;
+          const totalBoxes = t.boxCount || t.subTopics.length || t.previewSections.length;
+          const badgeMeta = totalQs > 0
+            ? `${totalBoxes} Boxes • ${totalQs} Qs`
+            : `${totalBoxes} Sections • Book Mock`;
+
+          if (t.hasSubTopics) {
+            const previewPills = (t.previewSections || []).slice(0, 3).map(s =>
+              `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md truncate max-w-full" style="background:var(--surface-2); color:var(--muted)">${escapeHtml(s)}</span>`
+            ).join("");
+            const extraCount = (t.previewSections || []).length > 3
+              ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400">+${t.previewSections.length - 3} और</span>`
+              : "";
+
+            return `
+              <div class="app-card rounded-2xl p-5 flex flex-col justify-between hover:border-blue-400 hover:shadow-md transition">
+                <div class="cursor-pointer" onclick="openLectureDrill('${escapeHtml(t.id)}')">
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400">${escapeHtml(t.lec)}</span>
+                      ${t.isBookSource ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">📚 Book</span>` : ''}
+                      ${t.isCustomAi ? `<button onclick="event.stopPropagation(); deleteAiCustomTopic('${activeSubject}','${escapeHtml(t.id)}')" class="text-[10px] font-extrabold px-2 py-1 rounded-lg bg-rose-500/15 text-rose-600 hover:bg-rose-500/25 transition" title="इस AI Set को हटाएं">🗑️ हटाएं</button>` : ''}
+                    </div>
+                    <span class="font-mono-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 shrink-0">${badgeMeta}</span>
+                  </div>
+                  <h3 class="font-extrabold text-base leading-snug mb-1.5">${escapeHtml(t.title)}</h3>
+                  ${t.subtitle ? `<p class="text-xs font-medium leading-relaxed mb-3" style="color:var(--muted)">${escapeHtml(t.subtitle)}</p>` : ''}
+                  ${previewPills ? `<div class="flex flex-wrap gap-1.5 mb-4">${previewPills}${extraCount}</div>` : '<div class="mb-2"></div>'}
+                </div>
+
+                <div class="space-y-2 pt-3 border-t" style="border-color:var(--border)">
+                  <button onclick="openLectureDrill('${escapeHtml(t.id)}')" class="duo-btn w-full py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
+                    <span>📂</span><span>Sub-Topics खोलें (${totalBoxes} Boxes)</span>
+                  </button>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                      ⚡ Full Test${totalQs ? ` (${totalQs})` : ''}
+                    </button>
+                    ${showCardsBtn ? `
+                      <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                        🃏 All Cards
+                      </button>` : `
+                      <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                        📖 Full Key
+                      </button>`}
+                  </div>
+                </div>
+              </div>`;
+          }
+
+          return `
+            <div class="app-card rounded-2xl p-5 flex flex-col justify-between hover:border-blue-400 hover:shadow-md transition">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400">${escapeHtml(t.lec)}</span>
+                    ${t.isBookSource ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">📚 Book</span>` : ''}
+                    ${t.isCustomAi ? `<button onclick="deleteAiCustomTopic('${activeSubject}','${escapeHtml(t.id)}')" class="text-[10px] font-extrabold px-2 py-1 rounded-lg bg-rose-500/15 text-rose-600 hover:bg-rose-500/25 transition" title="इस AI Set को हटाएं">🗑️ हटाएं</button>` : ''}
+                  </div>
+                  <span class="font-mono-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg shrink-0" style="background:var(--surface-2); color:var(--muted)">${totalQs ? `${totalQs} Qs` : 'Book Mock'}</span>
+                </div>
+                <h3 class="font-extrabold text-base leading-snug mb-1.5">${escapeHtml(t.title)}</h3>
+                ${t.subtitle ? `<p class="text-xs font-medium leading-relaxed mb-4" style="color:var(--muted)">${escapeHtml(t.subtitle)}</p>` : '<div class="mb-4"></div>'}
+              </div>
+
+              <div class="space-y-2 pt-3 border-t" style="border-color:var(--border)">
+                <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="duo-btn w-full py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
+                  <span>▶</span><span>Start Test</span>
+                </button>
+                ${showCardsBtn ? `
+                  <div class="grid grid-cols-2 gap-2">
+                    <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                      🃏 Cards
+                    </button>
+                    <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                      📖 Key
+                    </button>
+                  </div>` : `
+                  <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="w-full py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                    📖 Revision Key
+                  </button>`}
+              </div>
+            </div>`;
+        }).join("") + `</div>`;
+    }
+
+    function renderVaultTab(area, query) {
+      const list = mistakeVault.filter(m => {
+        if (!query) return true;
+        return `${m.q} ${m.exp || ''} ${m.note || ''}`.toLowerCase().includes(query);
+      });
+      updateStatsUI(mistakeVault.length);
+
+      if (!mistakeVault.length) {
+        area.innerHTML = `
+          <div class="app-card rounded-3xl p-10 text-center max-w-md mx-auto">
+            <div class="text-4xl mb-2">🎉</div>
+            <h3 class="font-extrabold text-base mb-1">Mistake Vault बिल्कुल खाली है!</h3>
+            <p class="text-xs font-medium" style="color:var(--muted)">किसी भी टेस्ट में गलत होने वाले प्रश्न यहाँ ऑटोमैटिक सेव हो जाएंगे ताकि आप उन्हें दोबारा रिवाइज कर सकें।</p>
+          </div>`;
+        return;
+      }
+
+      area.innerHTML = `
+        <div class="app-card rounded-2xl p-4 mb-4 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="text-xs font-extrabold">कुल सेव गलतियाँ: <span class="text-rose-600 dark:text-rose-400">${mistakeVault.length} प्रश्न</span></div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="startVaultQuiz()" class="duo-btn px-4 py-2 rounded-xl bg-rose-600 border-rose-800 text-white text-xs font-extrabold">▶ Practice All (${mistakeVault.length})</button>
+            <button onclick="openVaultFlashcards()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface-2)">🃏 Cards</button>
+            <button onclick="clearVault()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 text-rose-600 text-xs font-extrabold">🗑️ Clear</button>
+          </div>
+        </div>
+        <div class="space-y-3">
+          ${list.map((m, idx) => `
+            <div class="app-card rounded-2xl p-4 border-l-4 border-l-rose-500">
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <div class="font-extrabold text-xs sm:text-sm leading-snug">${idx + 1}. ${escapeHtml(m.q)}</div>
+                <button onclick="removeFromVault(${mistakeVault.indexOf(m)})" class="text-[11px] font-bold text-rose-500 hover:underline shrink-0">हटाएं</button>
+              </div>
+              <div class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 mb-1">✓ सही उत्तर: ${escapeHtml(m.options[m.ans])}</div>
+              ${m.exp ? `<p class="text-xs leading-relaxed" style="color:var(--muted)">${escapeHtml(m.exp)}</p>` : ''}
+              ${m.note ? `<div class="mt-2 text-[11px] font-extrabold text-amber-700 dark:text-amber-300">📌 ${escapeHtml(m.note)}</div>` : ''}
+            </div>
+          `).join("")}
+        </div>`;
+    }
+
+    function addMistakeToVault(qObj) {
+      if (!mistakeVault.some(x => x.q === qObj.q)) {
+        mistakeVault.unshift(qObj);
+      }
+    }
+    function removeFromVault(idx) {
+      mistakeVault.splice(idx, 1);
+      saveStatsAndVault();
+      renderActiveTabContent();
+    }
+    function clearVault() {
+      if (confirm("क्या आप Mistake Vault के सभी प्रश्न हटाना चाहते हैं?")) {
+        mistakeVault = [];
+        saveStatsAndVault();
+        renderActiveTabContent();
+      }
+    }
+
+    // ================= QUIZ MODAL & ENGINE =================
+    async function findTopic(tab, subject, id, subId = null) {
+      const topics = await fetchSubjectTopics(tab, subject);
+      const topic = topics.find(t => t.id === id);
+      if (!topic) return null;
+      const loaded = await ensureTopicLoaded(topic);
+      if (!loaded || !loaded.questions.length) {
+        alert("इस लेक्चर की JSON फाइल लोड नहीं हो सकी। कृपया फाइल पाथ चेक करें।");
+        return null;
+      }
+      if (subId && loaded.subTopics && loaded.subTopics.length) {
+        const sub = topic.subTopics.find(s => s.id === subId);
+        if (sub) {
+          return {
+            id: sub.id,
+            lec: `${topic.lec} • Box ${sub.num}`,
+            title: sub.title,
+            questions: sub.questions
+          };
+        }
+      }
+      return topic;
+    }
+
+    let selectedMockCount = 0;
+
+    function setMockQuestionCount(cnt) {
+      if (!pendingTopic) return;
+      const maxQ = pendingTopic.questions.length;
+      const valid = Math.max(1, Math.min(maxQ, Number(cnt) || maxQ));
+      selectedMockCount = valid;
+
+      document.getElementById("mmCustomCountInput").value = valid;
+      document.getElementById("mmCountActiveTag").textContent = valid === maxQ
+        ? `सभी ${maxQ} Qs`
+        : `${valid} / ${maxQ} Random Qs`;
+
+      document.querySelectorAll(".mm-preset-btn").forEach(btn => {
+        const btnVal = Number(btn.dataset.cnt);
+        const on = btnVal === valid;
+        btn.className = `mm-preset-btn px-2.5 py-1 rounded-xl font-mono-num text-xs font-extrabold border transition ${
+          on ? 'bg-blue-600 text-white border-blue-700 shadow-sm' : 'app-card hover:border-blue-400'
+        }`;
+      });
+    }
+
+    function onCustomCountTyped(raw) {
+      if (!pendingTopic) return;
+      const maxQ = pendingTopic.questions.length;
+      const n = parseInt(raw, 10);
+      if (!isNaN(n) && n >= 1) {
+        selectedMockCount = Math.min(maxQ, n);
+        document.getElementById("mmCountActiveTag").textContent = selectedMockCount === maxQ
+          ? `सभी ${maxQ} Qs`
+          : `${selectedMockCount} / ${maxQ} Random Qs`;
+        document.querySelectorAll(".mm-preset-btn").forEach(btn => {
+          const on = Number(btn.dataset.cnt) === selectedMockCount;
+          btn.className = `mm-preset-btn px-2.5 py-1 rounded-xl font-mono-num text-xs font-extrabold border transition ${
+            on ? 'bg-blue-600 text-white border-blue-700 shadow-sm' : 'app-card hover:border-blue-400'
+          }`;
+        });
+      }
+    }
+
+    async function openTopicModal(tab, subject, id, subId = null) {
+      const topic = await findTopic(tab, subject, id, subId);
+      if (!topic) return;
+      pendingTopic = topic;
+      const maxQ = topic.questions.length;
+
+      document.getElementById("mmBadge").textContent = `${topic.lec} • Total ${maxQ} Questions`;
+      document.getElementById("mmTitle").textContent = topic.title;
+
+      const inp = document.getElementById("mmCustomCountInput");
+      inp.max = maxQ;
+
+      const presets = [10, 15, 25, 50].filter(n => n < maxQ);
+      presets.push(maxQ);
+
+      document.getElementById("mmPresetBtns").innerHTML = presets.map(n => `
+        <button type="button" data-cnt="${n}" onclick="setMockQuestionCount(${n})" class="mm-preset-btn px-2.5 py-1 rounded-xl font-mono-num text-xs font-extrabold border transition">
+          ${n === maxQ ? `All (${maxQ})` : `${n} Qs`}
+        </button>
+      `).join("");
+
+      setMockQuestionCount(maxQ);
+      document.getElementById("modeModal").classList.remove("hidden");
+    }
+    function closeModeModal() {
+      document.getElementById("modeModal").classList.add("hidden");
+    }
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startTestWithMode(mode) {
+      closeModeModal();
+      if (!pendingTopic) return;
+      const maxQ = pendingTopic.questions.length;
+      const count = Math.max(1, Math.min(maxQ, selectedMockCount || maxQ));
+      const doShuffle = document.getElementById("shuffleCheck").checked;
+
+      let qs;
+      let quizTitle = pendingTopic.title;
+      if (count < maxQ) {
+        qs = shuffleArr(pendingTopic.questions).slice(0, count);
+        quizTitle = `${pendingTopic.title} (${count}/${maxQ} Qs Mock)`;
+      } else {
+        qs = doShuffle ? shuffleArr(pendingTopic.questions) : [...pendingTopic.questions];
+      }
+      launchQuiz(quizTitle, qs, mode, false);
+    }
+
+    function startVaultQuiz() {
+      if (!mistakeVault.length) return;
+      launchQuiz("🛡️ Mistake Vault Revision", shuffleArr(mistakeVault), "practice", true);
+    }
+
+    function launchQuiz(title, questions, mode, isVault) {
+      stopQuizTimer();
+      activeQuiz = {
+        title,
+        mode,
+        isVault,
+        questions,
+        answers: new Array(questions.length).fill(null),
+        review: new Array(questions.length).fill(false),
+        idx: 0,
+        timer: mode === "practice" ? 0 : Math.max(60, questions.length * 45),
+        timerId: null
+      };
+
+      const tags = { practice: "🎯 Practice", ssc: "⏱ SSC (+2/-0.5)", cds: "🎖️ CDS (+0.83/-0.27)" };
+      document.getElementById("qzModeTag").textContent = tags[mode];
+      document.getElementById("qzTopicTitle").textContent = title;
+      document.getElementById("qzPalette").classList.add("hidden");
+
+      setVisibleView("quizView");
+      startQuizTimer();
+      renderQuizQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      trackActivity("test_start", `टेस्ट शुरू: ${title} (${questions.length} Qs • ${mode.toUpperCase()})`);
+    }
+
+    function startQuizTimer() {
+      stopQuizTimer();
+      updateQuizTimerText();
+      activeQuiz.timerId = setInterval(() => {
+        if (activeQuiz.mode === "practice") {
+          activeQuiz.timer++;
+        } else {
+          activeQuiz.timer--;
+          if (activeQuiz.timer <= 0) {
+            activeQuiz.timer = 0;
+            updateQuizTimerText();
+            submitQuiz();
+            return;
+          }
+        }
+        updateQuizTimerText();
+      }, 1000);
+    }
+    function stopQuizTimer() {
+      if (activeQuiz.timerId) clearInterval(activeQuiz.timerId);
+      activeQuiz.timerId = null;
+    }
+    function updateQuizTimerText() {
+      const m = String(Math.floor(activeQuiz.timer / 60)).padStart(2, "0");
+      const s = String(activeQuiz.timer % 60).padStart(2, "0");
+      document.getElementById("qzTimer").textContent = `⏱ ${m}:${s}`;
+    }
+
+    function togglePalette() {
+      const p = document.getElementById("qzPalette");
+      p.classList.toggle("hidden");
+      if (!p.classList.contains("hidden")) renderPalette();
+    }
+    function renderPalette() {
+      document.getElementById("qzPaletteGrid").innerHTML = activeQuiz.questions.map((_, i) => {
+        let cls = "app-card";
+        if (activeQuiz.review[i]) cls = "bg-violet-600 text-white border-violet-700";
+        else if (activeQuiz.answers[i] !== null) cls = "bg-emerald-600 text-white border-emerald-700";
+        const ring = i === activeQuiz.idx ? "ring-2 ring-blue-500" : "";
+        return `<button onclick="jumpQ(${i})" class="h-8 rounded-lg font-mono-num text-xs font-extrabold border ${cls} ${ring}">${i + 1}</button>`;
+      }).join("");
+    }
+    function jumpQ(i) { activeQuiz.idx = i; renderQuizQuestion(); }
+
+    function renderQuizQuestion() {
+      const q = activeQuiz.questions[activeQuiz.idx];
+      const chosen = activeQuiz.answers[activeQuiz.idx];
+      const total = activeQuiz.questions.length;
+
+      document.getElementById("qzCounter").textContent = `Q ${activeQuiz.idx + 1} / ${total}`;
+      document.getElementById("qzProgress").style.width = `${((activeQuiz.idx + 1) / total) * 100}%`;
+      document.getElementById("qzQuestion").textContent = `${activeQuiz.idx + 1}. ${q.q}`;
+
+      document.getElementById("qzPrev").disabled = activeQuiz.idx === 0;
+      document.getElementById("qzPrev").style.opacity = activeQuiz.idx === 0 ? "0.45" : "1";
+      document.getElementById("qzNext").classList.toggle("hidden", activeQuiz.idx === total - 1);
+
+      const rb = document.getElementById("qzReviewBtn");
+      rb.style.borderColor = activeQuiz.review[activeQuiz.idx] ? "#7c3aed" : "var(--border)";
+      rb.style.color = activeQuiz.review[activeQuiz.idx] ? "#7c3aed" : "var(--text)";
+
+      const locked = activeQuiz.mode === "practice" && chosen !== null;
+      const letters = ["A", "B", "C", "D"];
+
+      document.getElementById("qzOptions").innerHTML = q.options.map((opt, idx) => {
+        let st = "border-color:var(--border); background:var(--surface);";
+        if (locked) {
+          if (idx === q.ans) st = "border-color:#10b981; background:rgba(16,185,129,0.14);";
+          else if (idx === chosen) st = "border-color:#f43f5e; background:rgba(244,63,94,0.14);";
+          else st += " opacity:0.55;";
+        } else if (chosen === idx) {
+          st = "border-color:#2563eb; background:rgba(37,99,235,0.12);";
+        }
+        return `
+          <button onclick="pickOption(${idx})" ${locked ? 'disabled' : ''} class="opt-btn w-full text-left p-3.5 rounded-2xl border-2 font-bold text-xs sm:text-sm flex items-start gap-3" style="${st}">
+            <span class="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold" style="background:var(--surface-2)">${letters[idx]}</span>
+            <span class="leading-snug">${escapeHtml(opt)}</span>
+          </button>`;
+      }).join("");
+
+      const fb = document.getElementById("qzFeedback");
+      if (locked) {
+        const isRight = chosen === q.ans;
+        fb.classList.remove("hidden", "bg-emerald-500/10", "border-emerald-500/30", "bg-rose-500/10", "border-rose-500/30");
+        fb.classList.add(isRight ? "bg-emerald-500/10" : "bg-rose-500/10", isRight ? "border-emerald-500/30" : "border-rose-500/30");
+        document.getElementById("qzFbStatus").innerHTML = isRight
+          ? `<span class="text-emerald-600 dark:text-emerald-400">✅ बिल्कुल सही उत्तर!</span>`
+          : `<span class="text-rose-600 dark:text-rose-400">❌ गलत — सही उत्तर: ${escapeHtml(q.options[q.ans])}</span>`;
+        document.getElementById("qzFbExp").textContent = q.exp || "";
+        const noteEl = document.getElementById("qzFbNote");
+        if (q.note) {
+          noteEl.textContent = "📌 " + q.note;
+          noteEl.classList.remove("hidden");
+        } else {
+          noteEl.classList.add("hidden");
+        }
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      if (!document.getElementById("qzPalette").classList.contains("hidden")) renderPalette();
+    }
+
+    function pickOption(idx) {
+      if (activeQuiz.mode === "practice" && activeQuiz.answers[activeQuiz.idx] !== null) return;
+      activeQuiz.answers[activeQuiz.idx] = idx;
+      renderQuizQuestion();
+    }
+    function toggleMarkReview() {
+      activeQuiz.review[activeQuiz.idx] = !activeQuiz.review[activeQuiz.idx];
+      renderQuizQuestion();
+    }
+    function prevQ() { if (activeQuiz.idx > 0) { activeQuiz.idx--; renderQuizQuestion(); } }
+    function nextQ() { if (activeQuiz.idx < activeQuiz.questions.length - 1) { activeQuiz.idx++; renderQuizQuestion(); } }
+    function exitQuiz() {
+      if (confirm("क्या आप इस टेस्ट से बाहर निकलना चाहते हैं?")) goHome();
+    }
+
+    function submitQuiz() {
+      stopQuizTimer();
+      let correct = 0, wrong = 0, skipped = 0;
+
+      activeQuiz.questions.forEach((q, i) => {
+        const a = activeQuiz.answers[i];
+        if (a === null) {
+          skipped++;
+        } else if (a === q.ans) {
+          correct++;
+          if (activeQuiz.isVault) {
+            mistakeVault = mistakeVault.filter(v => v.q !== q.q);
+          }
+        } else {
+          wrong++;
+          addMistakeToVault(q);
+        }
+      });
+
+      const attempted = correct + wrong;
+      stats.solved += attempted;
+      stats.correct += correct;
+      saveStatsAndVault();
+
+      const total = activeQuiz.questions.length;
+      const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
+      let scoreStr = `${correct}/${total}`;
+      if (activeQuiz.mode === "ssc") scoreStr = `${(correct * 2 - wrong * 0.5).toFixed(2)} / ${total * 2}`;
+      else if (activeQuiz.mode === "cds") scoreStr = `${(correct * 0.83 - wrong * 0.27).toFixed(2)}`;
+
+      document.getElementById("resEmoji").textContent = acc >= 80 ? "🏆" : acc >= 50 ? "💪" : "📚";
+      document.getElementById("resTitle").textContent = activeQuiz.title;
+      document.getElementById("resSub").textContent = `कुल ${total} प्रश्न • Attempted ${attempted} • Skipped ${skipped}`;
+      document.getElementById("resScore").textContent = scoreStr;
+      document.getElementById("resCorrect").textContent = correct;
+      document.getElementById("resWrong").textContent = wrong;
+      document.getElementById("resAcc").textContent = `${acc}%`;
+
+      const wrongSkip = wrong + skipped;
+      const retryBtn = document.getElementById("resWrongRetryBtn");
+      if (wrongSkip > 0) {
+        retryBtn.classList.remove("hidden");
+        retryBtn.textContent = `🛡️ Practice Wrong/Skip (${wrongSkip})`;
+      } else {
+        retryBtn.classList.add("hidden");
+      }
+
+      setVisibleView("resultView");
+      setReviewFilter("all");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      trackActivity("test_complete", `टेस्ट पूरा: ${activeQuiz.title} — Score: ${scoreStr} (${correct} सही, ${wrong} गलत, ${acc}%)`, { correct, wrong, total, acc });
+    }
+
+    function setReviewFilter(f) {
+      reviewFilter = f;
+      document.querySelectorAll(".rf-btn").forEach(btn => {
+        const on = btn.dataset.rf === f;
+        btn.className = `rf-btn px-3 py-1 rounded-xl text-xs font-extrabold ${on ? 'bg-blue-600 text-white' : 'app-card'}`;
+      });
+      renderResultReview();
+    }
+
+    function renderResultReview() {
+      const items = activeQuiz.questions.map((q, i) => ({ q, i, ans: activeQuiz.answers[i] })).filter(x => {
+        if (reviewFilter === "correct") return x.ans === x.q.ans;
+        if (reviewFilter === "wrong") return x.ans !== x.q.ans;
+        return true;
+      });
+
+      document.getElementById("resReviewList").innerHTML = items.length ? items.map(({ q, i, ans }) => {
+        const isRight = ans === q.ans;
+        const isSkip = ans === null;
+        const st = isRight ? "border-emerald-500/30 bg-emerald-500/5" : isSkip ? "border-amber-500/30 bg-amber-500/5" : "border-rose-500/30 bg-rose-500/5";
+        return `
+          <div class="p-4 rounded-2xl border text-xs sm:text-sm ${st}">
+            <div class="font-extrabold mb-1.5">${i + 1}. ${escapeHtml(q.q)}</div>
+            <div class="font-bold ${isRight ? 'text-emerald-600 dark:text-emerald-400' : isSkip ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400'}">
+              ${isRight ? '✅ आपका उत्तर सही:' : isSkip ? '⏭️ Skipped' : '❌ आपका उत्तर:'} ${isSkip ? '' : escapeHtml(q.options[ans])}
+            </div>
+            ${!isRight ? `<div class="font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">✓ सही उत्तर: ${escapeHtml(q.options[q.ans])}</div>` : ''}
+            ${q.exp ? `<p class="text-xs mt-1.5 leading-relaxed" style="color:var(--muted)">${escapeHtml(q.exp)}</p>` : ''}
+            ${q.note ? `<div class="mt-2 text-[11px] font-extrabold text-amber-700 dark:text-amber-300">📌 ${escapeHtml(q.note)}</div>` : ''}
+          </div>`;
+      }).join("") : `<p class="text-xs font-bold text-center py-4" style="color:var(--muted)">इस फ़िल्टर में कोई प्रश्न नहीं है।</p>`;
+    }
+
+    function retryWrongFromResult() {
+      const wrongQs = activeQuiz.questions.filter((q, i) => activeQuiz.answers[i] !== q.ans);
+      if (wrongQs.length) launchQuiz(activeQuiz.title + " (Wrong Only)", wrongQs, "practice", activeQuiz.isVault);
+    }
+
+    // ================= 3D FLIP FLASHCARDS (PYQ / AI / Vault) =================
+    async function openFlashcards(tab, subject, id, subId = null) {
+      const topic = await findTopic(tab, subject, id, subId);
+      if (!topic) return;
+      fcState = { title: topic.title, list: [...topic.questions], idx: 0 };
+      setVisibleView("flashcardView");
+      renderFlashcard();
+      trackActivity("flashcards", `3D Flashcards खोले: ${topic.title} (${topic.questions.length} Cards)`);
+    }
+    function openVaultFlashcards() {
+      if (!mistakeVault.length) return;
+      fcState = { title: "🛡️ Mistake Vault Cards", list: [...mistakeVault], idx: 0 };
+      setVisibleView("flashcardView");
+      renderFlashcard();
+    }
+    function shuffleFlashcards() {
+      fcState.list = shuffleArr(fcState.list);
+      fcState.idx = 0;
+      renderFlashcard();
+    }
+    function fcNav(dir) {
+      fcState.idx = (fcState.idx + dir + fcState.list.length) % fcState.list.length;
+      renderFlashcard();
+    }
+    function renderFlashcard() {
+      const item = fcState.list[fcState.idx];
+      document.getElementById("fcCard").classList.remove("flipped");
+      document.getElementById("fcTitle").textContent = fcState.title;
+      document.getElementById("fcCounter").textContent = `${fcState.idx + 1} / ${fcState.list.length}`;
+      document.getElementById("fcFrontQ").textContent = item.q;
+      document.getElementById("fcBackAns").textContent = "✓ " + item.options[item.ans];
+      document.getElementById("fcBackExp").textContent = item.exp || "";
+      const noteEl = document.getElementById("fcBackNote");
+      if (item.note) {
+        noteEl.textContent = "📌 " + item.note;
+        noteEl.classList.remove("hidden");
+      } else {
+        noteEl.classList.add("hidden");
+      }
+    }
+
+    // ================= LINE-BY-LINE REVISION KEY =================
+    async function openRevisionKey(tab, subject, id, subId = null) {
+      const topic = await findTopic(tab, subject, id, subId);
+      if (!topic) return;
+      document.getElementById("keyTitle").textContent = `${topic.lec} — ${topic.title}`;
+      document.getElementById("keyCount").textContent = `कुल ${topic.questions.length} लाइन-बाई-लाइन रिवीज़न पॉइंट्स`;
+      document.getElementById("keyList").innerHTML = topic.questions.map((q, i) => `
+        <div class="app-card rounded-2xl p-4 sm:p-5">
+          <div class="font-extrabold text-sm leading-snug mb-1.5">${i + 1}. ${escapeHtml(q.q)}</div>
+          <div class="text-xs sm:text-sm font-extrabold text-emerald-600 dark:text-emerald-400 mb-1.5">✓ ${escapeHtml(q.options[q.ans])}</div>
+          ${q.exp ? `<p class="text-xs leading-relaxed" style="color:var(--muted)">${escapeHtml(q.exp)}</p>` : ''}
+          ${q.note ? `<div class="mt-2 inline-block text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300">📌 ${escapeHtml(q.note)}</div>` : ''}
+        </div>
+      `).join("");
+      setVisibleView("keyView");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      trackActivity("key", `Revision Key खोली: ${topic.lec} — ${topic.title}`);
+    }
+
+    // ================= AI STUDIO: DIRECT CHATGPT/GEMINI + JSON IMPORT/REMOVE =================
+    function getSubjectName(key) {
+      const s = SUBJECTS.find(x => x.key === key);
+      return s ? s.name : key;
+    }
+
+    function updateAiStudioUI() {
+      const cgEl = document.getElementById("chatgptLinkStatus");
+      const gmEl = document.getElementById("geminiLinkStatus");
+      if (cgEl) cgEl.textContent = aiLinks.chatgpt ? "✓ Saved Chat Linked" : "Default (chatgpt.com)";
+      if (gmEl) gmEl.textContent = aiLinks.gemini ? "✓ Saved Chat Linked" : "Default (gemini.google.com)";
+
+      const customCount = Array.isArray(aiCustomSets[activeSubject]) ? aiCustomSets[activeSubject].length : 0;
+      const clrBtn = document.getElementById("btnClearAiCustom");
+      const clrLbl = document.getElementById("clearAiCustomLabel");
+      if (clrBtn && clrLbl) {
+        clrBtn.classList.toggle("hidden", customCount === 0);
+        clrLbl.textContent = `हटाएं (${customCount})`;
+      }
+    }
+
+    function openAiChat(provider) {
+      const defaultUrl = provider === "chatgpt" ? "https://chatgpt.com/" : "https://gemini.google.com/app";
+      const rawUrl = (aiLinks[provider] || "").trim();
+      const target = rawUrl && /^https?:\/\//i.test(rawUrl) ? rawUrl : defaultUrl;
+      window.open(target, "_blank", "noopener,noreferrer");
+    }
+
+    function openAiLinksModal() {
+      document.getElementById("inputChatgptUrl").value = aiLinks.chatgpt || "";
+      document.getElementById("inputGeminiUrl").value = aiLinks.gemini || "";
+      document.getElementById("aiLinksModal").classList.remove("hidden");
+    }
+
+    function closeAiLinksModal() {
+      document.getElementById("aiLinksModal").classList.add("hidden");
+    }
+
+    function saveAiLinks() {
+      const cg = document.getElementById("inputChatgptUrl").value.trim();
+      const gm = document.getElementById("inputGeminiUrl").value.trim();
+      if (cg && !/^https?:\/\//i.test(cg)) {
+        alert("ChatGPT लिंक https:// से शुरू होना चाहिए।");
+        return;
+      }
+      if (gm && !/^https?:\/\//i.test(gm)) {
+        alert("Gemini लिंक https:// से शुरू होना चाहिए।");
+        return;
+      }
+      aiLinks = { chatgpt: cg, gemini: gm };
+      localStorage.setItem(STORAGE_AI_LINKS, JSON.stringify(aiLinks));
+      updateAiStudioUI();
+      closeAiLinksModal();
+    }
+
+    function resetAiLinks() {
+      if (!confirm("क्या आप सेव किए गए ChatGPT और Gemini चैट लिंक हटाना चाहते हैं?")) return;
+      aiLinks = { chatgpt: "", gemini: "" };
+      localStorage.removeItem(STORAGE_AI_LINKS);
+      updateAiStudioUI();
+      closeAiLinksModal();
+    }
+
+    async function copyAiJsonPrompt() {
+      const subName = getSubjectName(activeSubject);
+      const promptText = `SSC और CDS परीक्षा (नए पैटर्न — कथन-आधारित, मिलान और कॉन्सेप्ट) के लिए "${subName}" के 15 महत्वपूर्ण हिंदी MCQs बनाओ। उत्तर केवल वैध JSON फॉर्मेट में देना, कोई अतिरिक्त टेक्स्ट नहीं:
+
+{
+  "lec": "AI Set",
+  "title": "${subName} — AI New Pattern Practice",
+  "subtitle": "SSC & CDS New Pattern MCQs",
+  "questions": [
+    {
+      "q": "प्रश्न यहाँ लिखें...",
+      "options": ["विकल्प A", "विकल्प B", "विकल्प C", "विकल्प D"],
+      "ans": 0,
+      "exp": "सटीक व्याख्या यहाँ लिखें...",
+      "note": "याद रखने की शॉर्ट ट्रिक / नोट"
+    }
+  ]
+}
+नियम: "ans" हमेशा 0 (A), 1 (B), 2 (C) या 3 (D) संख्या में हो।`;
+
+      try {
+        await navigator.clipboard.writeText(promptText);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = promptText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      const btn = document.getElementById("btnCopyAiPrompt");
+      const oldHtml = btn.innerHTML;
+      btn.innerHTML = `<span>✅</span><span>Prompt Copied!</span>`;
+      setTimeout(() => { btn.innerHTML = oldHtml; }, 1800);
+    }
+
+    function openAiImportModal() {
+      document.getElementById("aiImportSubLabel").textContent = `विषय: ${getSubjectName(activeSubject)} (AI Tab में जुड़ेगा)`;
+      document.getElementById("aiImportTitleInput").value = "";
+      document.getElementById("aiJsonTextarea").value = "";
+      document.getElementById("aiJsonFileInput").value = "";
+      document.getElementById("aiImportError").classList.add("hidden");
+      document.getElementById("aiImportModal").classList.remove("hidden");
+    }
+
+    function closeAiImportModal() {
+      document.getElementById("aiImportModal").classList.add("hidden");
+    }
+
+    function handleAiFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("aiJsonTextarea").value = String(reader.result || "");
+        if (!document.getElementById("aiImportTitleInput").value.trim()) {
+          document.getElementById("aiImportTitleInput").value = file.name.replace(/\.json$/i, "");
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    function extractCleanJson(rawText) {
+      let s = String(rawText || "").trim();
+      s = s.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+      const firstObj = s.indexOf("{");
+      const firstArr = s.indexOf("[");
+      let start = -1;
+      if (firstObj !== -1 && (firstArr === -1 || firstObj < firstArr)) start = firstObj;
+      else if (firstArr !== -1) start = firstArr;
+
+      if (start !== -1) {
+        const endChar = s[start] === "{" ? "}" : "]";
+        const end = s.lastIndexOf(endChar);
+        if (end > start) s = s.slice(start, end + 1);
+      }
+      return JSON.parse(s);
+    }
+
+    function importAiJsonData() {
+      const errEl = document.getElementById("aiImportError");
+      errEl.classList.add("hidden");
+      const raw = document.getElementById("aiJsonTextarea").value.trim();
+      const customTitle = document.getElementById("aiImportTitleInput").value.trim();
+
+      if (!raw) {
+        errEl.textContent = "कृपया JSON पेस्ट करें या .json फाइल अपलोड करें।";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      let parsed;
+      try {
+        parsed = extractCleanJson(raw);
+      } catch (e) {
+        errEl.textContent = "JSON फॉर्मेट सही नहीं है — कृपया पूरा JSON कॉपी करके पेस्ट करें। (" + e.message + ")";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const normalized = normalizeTopics(parsed, true);
+      if (!normalized.length) {
+        errEl.textContent = "इस JSON में कोई वैध प्रश्न (q और options) नहीं मिले।";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      if (!Array.isArray(aiCustomSets[activeSubject])) {
+        aiCustomSets[activeSubject] = [];
+      }
+
+      const now = Date.now();
+      const existingCount = aiCustomSets[activeSubject].length;
+      const toStore = normalized.map((t, i) => ({
+        id: `ai-custom-${now}-${i}`,
+        lec: t.lec && !t.lec.startsWith("Set ") ? t.lec : `AI Set ${String(existingCount + i + 1).padStart(2, "0")}`,
+        title: (normalized.length === 1 && customTitle) ? customTitle : (t.title || `${getSubjectName(activeSubject)} AI Set`),
+        subtitle: t.subtitle || "Custom Imported AI Mock",
+        questions: t.questions,
+        isCustomAi: true
+      }));
+
+      aiCustomSets[activeSubject] = [...toStore, ...aiCustomSets[activeSubject]];
+      localStorage.setItem(STORAGE_AI_CUSTOM, JSON.stringify(aiCustomSets));
+      delete dataCache[`ai_${activeSubject}`];
+
+      closeAiImportModal();
+      updateAiStudioUI();
+      renderActiveTabContent();
+      trackActivity("ai_import", `AI JSON Import किया (${getSubjectName(activeSubject)}): ${toStore.map(x => x.title).join(", ")}`);
+    }
+
+    function deleteAiCustomTopic(subject, topicId) {
+      if (!confirm("क्या आप इस इम्पोर्ट किए गए AI Set को हटाना चाहते हैं?")) return;
+      if (Array.isArray(aiCustomSets[subject])) {
+        aiCustomSets[subject] = aiCustomSets[subject].filter(t => t.id !== topicId);
+        localStorage.setItem(STORAGE_AI_CUSTOM, JSON.stringify(aiCustomSets));
+      }
+      if (activeDrillTopicId === topicId) activeDrillTopicId = null;
+      delete dataCache[`ai_${subject}`];
+      updateAiStudioUI();
+      renderActiveTabContent();
+    }
+
+    function clearAiCustomForSubject() {
+      const cnt = Array.isArray(aiCustomSets[activeSubject]) ? aiCustomSets[activeSubject].length : 0;
+      if (!cnt) return;
+      if (!confirm(`${getSubjectName(activeSubject)} के सभी ${cnt} इम्पोर्ट किए गए AI Sets हटाना चाहते हैं?`)) return;
+      aiCustomSets[activeSubject] = [];
+      localStorage.setItem(STORAGE_AI_CUSTOM, JSON.stringify(aiCustomSets));
+      activeDrillTopicId = null;
+      delete dataCache[`ai_${activeSubject}`];
+      updateAiStudioUI();
+      renderActiveTabContent();
+    }
+
+    // ================= NOTIFICATION-STYLE SUGGESTION & RATING SYSTEM =================
+    const FB_RATING_LABELS = {
+      1: "1/5 — बहुत सुधार की ज़रूरत है 😕",
+      2: "2/5 — ठीक है, बेहतर हो सकता है 🙂",
+      3: "3/5 — अच्छा है 👍",
+      4: "4/5 — काफ़ी बढ़िया! 😊",
+      5: "5/5 — बहुत बढ़िया! 🤩"
+    };
+
+    function setFbRating(val) {
+      fbRating = val;
+      document.querySelectorAll("#fbStarsRow .fb-star").forEach(el => {
+        el.classList.toggle("active", Number(el.dataset.val) <= val);
+      });
+      const lbl = document.getElementById("fbStarLabel");
+      if (lbl) lbl.textContent = FB_RATING_LABELS[val] || `${val}/5`;
+    }
+
+    function selectFbTag(btn) {
+      document.querySelectorAll("#fbChipsRow .fb-chip").forEach(c => c.classList.remove("selected"));
+      btn.classList.add("selected");
+      fbTag = btn.dataset.tag || "सुझाव";
+    }
+
+    function openFbToast(manual = false) {
+      const toast = document.getElementById("fbToast");
+      if (!toast) return;
+      if (manual) {
+        toast.classList.toggle("show");
+      } else {
+        const homeVisible = !document.getElementById("homeView").classList.contains("hidden");
+        const loginClosed = document.getElementById("loginModal").classList.contains("hidden");
+        const adminClosed = document.getElementById("adminModal").classList.contains("hidden");
+        if (homeVisible && loginClosed && adminClosed) {
+          toast.classList.add("show");
+        }
+      }
+    }
+
+    function dismissFbToast(cooldownDays = 3) {
+      const toast = document.getElementById("fbToast");
+      if (toast) toast.classList.remove("show");
+      const ms = cooldownDays * 24 * 60 * 60 * 1000;
+      localStorage.setItem(STORAGE_FB_COOLDOWN, String(Date.now() + ms));
+    }
+
+    function scheduleFeedbackPopup(delayMs = 4000) {
+      if (fbAutoTimer) clearTimeout(fbAutoTimer);
+      const cooldownUntil = Number(localStorage.getItem(STORAGE_FB_COOLDOWN) || 0);
+      if (Date.now() < cooldownUntil) return;
+      fbAutoTimer = setTimeout(() => openFbToast(false), delayMs);
+    }
+
+    function getLocalFeedbackArr() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_FEEDBACK) || "[]") || []; } catch { return []; }
+    }
+
+    async function submitUserFeedback() {
+      const inputEl = document.getElementById("fbInputText");
+      const statusEl = document.getElementById("fbStatusMsg");
+      const btnEl = document.getElementById("fbSubmitBtn");
+      const rawText = (inputEl.value || "").trim();
+
+      const now = Date.now();
+      const entry = {
+        id: `fb_${now}_${Math.random().toString(36).slice(2, 6)}`,
+        userId: currentUser ? (currentUser.id || sanitizeKey(currentUser.name)) : "guest",
+        userName: currentUser ? currentUser.name : "Guest Student",
+        exam: currentUser ? (currentUser.exam || "SSC") : "SSC",
+        device: getDeviceLabel(),
+        rating: fbRating,
+        category: fbTag,
+        suggestion: rawText || "(केवल स्टार रेटिंग दी)",
+        tab: activeTab,
+        subject: activeSubject,
+        ts: now
+      };
+
+      btnEl.disabled = true;
+      btnEl.textContent = "⏳ भेजा जा रहा है...";
+
+      const list = getLocalFeedbackArr();
+      list.unshift(entry);
+      if (list.length > 200) list.length = 200;
+      try { localStorage.setItem(STORAGE_FEEDBACK, JSON.stringify(list)); } catch {}
+
+      const fbUrl = getFirebaseDbUrl();
+      if (fbUrl && navigator.onLine) {
+        try {
+          await fetch(`${fbUrl}/gs_master_tracker/feedback.json`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(entry)
+          });
+        } catch {}
+      }
+
+      trackActivity("feedback", `⭐ ${fbRating}/5 (${fbTag}): ${entry.suggestion}`);
+
+      inputEl.value = "";
+      btnEl.disabled = false;
+      btnEl.textContent = "🚀 सुझाव भेजें";
+      statusEl.textContent = "✅ धन्यवाद! आपकी रेटिंग और सुझाव सेव हो गया है।";
+      statusEl.classList.remove("hidden");
+
+      setTimeout(() => {
+        statusEl.classList.add("hidden");
+        dismissFbToast(7);
+      }, 1600);
+    }
+
+    // ================= NAME LOGIN, ACTIVITY TRACKER & ADMIN PANEL =================
+    function getFirebaseDbUrl() {
+      const saved = (localStorage.getItem(STORAGE_FB_URL) || "").trim();
+      const base = saved || (DEFAULT_FIREBASE_DB_URL || "").trim();
+      return base.replace(/\/+$/, "");
+    }
+
+    function getDeviceLabel() {
+      const ua = navigator.userAgent || "";
+      if (/tablet|ipad/i.test(ua)) return "📱 Tablet";
+      if (/mobile|android|iphone/i.test(ua)) return "📱 Mobile";
+      return "💻 PC";
+    }
+
+    function sanitizeKey(name) {
+      const clean = String(name || "guest").trim().toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/gi, "_").replace(/^_+|_+$/g, "");
+      return clean || "user_" + Date.now();
+    }
+
+    function formatTimeIST(ts) {
+      try {
+        return new Date(ts).toLocaleString("en-IN", {
+          day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: true
+        });
+      } catch {
+        return new Date(ts).toLocaleString();
+      }
+    }
+
+    function isSameDay(ts1, ts2) {
+      const a = new Date(ts1), b = new Date(ts2);
+      return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    }
+
+    function initUserSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_USER);
+        if (raw) currentUser = JSON.parse(raw);
+      } catch { currentUser = null; }
+
+      if (currentUser && currentUser.name) {
+        updateHeaderUserUI();
+        if (!sessionStorage.getItem("gs_master_session_logged")) {
+          sessionStorage.setItem("gs_master_session_logged", "1");
+          trackActivity("login", `App खोला (${currentUser.exam || "SSC"} • ${getDeviceLabel()})`);
+        }
+        scheduleFeedbackPopup(4000);
+      } else {
+        document.getElementById("loginModal").classList.remove("hidden");
+        setTimeout(() => {
+          const inp = document.getElementById("loginNameInput");
+          if (inp) inp.focus();
+        }, 120);
+      }
+    }
+
+    function selectLoginExam(exam) {
+      selectedLoginExam = exam;
+      document.querySelectorAll(".lexam-btn").forEach(btn => {
+        const on = btn.dataset.exam === exam;
+        btn.className = `lexam-btn py-2 rounded-xl text-xs font-extrabold border transition ${
+          on ? 'bg-blue-600 text-white border-blue-700 shadow-sm' : 'app-card hover:border-blue-400'
+        }`;
+      });
+    }
+
+    function submitNameLogin(event) {
+      event.preventDefault();
+      const inp = document.getElementById("loginNameInput");
+      const name = (inp.value || "").trim();
+      if (name.length < 2) {
+        alert("कृपया कम से कम 2 अक्षरों का नाम लिखें।");
+        return;
+      }
+
+      const now = Date.now();
+      currentUser = {
+        id: sanitizeKey(name),
+        name,
+        exam: selectedLoginExam || "SSC",
+        device: getDeviceLabel(),
+        firstLogin: now,
+        lastActive: now
+      };
+      localStorage.setItem(STORAGE_USER, JSON.stringify(currentUser));
+      sessionStorage.setItem("gs_master_session_logged", "1");
+      document.getElementById("loginModal").classList.add("hidden");
+      updateHeaderUserUI();
+      trackActivity("login", `नया Login किया (${currentUser.exam} • ${currentUser.device})`);
+      scheduleFeedbackPopup(4000);
+    }
+
+    function updateHeaderUserUI() {
+      const pill = document.getElementById("headerUserPill");
+      const nameEl = document.getElementById("headerUserName");
+      if (currentUser && currentUser.name) {
+        nameEl.textContent = currentUser.name;
+        pill.classList.remove("hidden");
+      } else {
+        pill.classList.add("hidden");
+      }
+    }
+
+    function openProfileModal() {
+      if (!currentUser) {
+        document.getElementById("loginModal").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("profAvatar").textContent = currentUser.name.charAt(0).toUpperCase();
+      document.getElementById("profName").textContent = currentUser.name;
+      document.getElementById("profMeta").textContent = `Target: ${currentUser.exam || "SSC"} • ${currentUser.device || getDeviceLabel()}`;
+      document.getElementById("profileModal").classList.remove("hidden");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.add("hidden");
+    }
+
+    function switchUserLogout() {
+      if (currentUser) {
+        trackActivity("logout", "Logout / नाम बदलने के लिए बाहर निकले");
+      }
+      localStorage.removeItem(STORAGE_USER);
+      sessionStorage.removeItem("gs_master_session_logged");
+      currentUser = null;
+      closeProfileModal();
+      updateHeaderUserUI();
+      document.getElementById("loginNameInput").value = "";
+      document.getElementById("loginModal").classList.remove("hidden");
+    }
+
+    function getLocalUsersMap() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_TRACK_USERS) || "{}") || {}; } catch { return {}; }
+    }
+    function getLocalLogsArr() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_TRACK_LOGS) || "[]") || []; } catch { return []; }
+    }
+
+    function trackActivity(type, detail, meta = null) {
+      if (!currentUser || !currentUser.name) return;
+      const now = Date.now();
+      const userId = currentUser.id || sanitizeKey(currentUser.name);
+
+      const logEntry = {
+        id: `${now}_${Math.random().toString(36).slice(2, 6)}`,
+        userId,
+        userName: currentUser.name,
+        exam: currentUser.exam || "SSC",
+        device: getDeviceLabel(),
+        type,
+        detail,
+        ts: now
+      };
+      if (meta) logEntry.meta = meta;
+
+      const usersMap = getLocalUsersMap();
+      const existing = usersMap[userId] || {
+        id: userId,
+        name: currentUser.name,
+        exam: currentUser.exam || "SSC",
+        device: getDeviceLabel(),
+        firstLogin: now,
+        lastActive: now,
+        loginCount: 0,
+        actionsCount: 0,
+        testsDone: 0,
+        totalAccSum: 0
+      };
+
+      existing.name = currentUser.name;
+      existing.exam = currentUser.exam || existing.exam || "SSC";
+      existing.device = getDeviceLabel();
+      existing.lastActive = now;
+      existing.lastAction = detail;
+      existing.actionsCount = (existing.actionsCount || 0) + 1;
+      if (type === "login") existing.loginCount = (existing.loginCount || 0) + 1;
+      if (type === "test_complete") {
+        existing.testsDone = (existing.testsDone || 0) + 1;
+        if (meta && typeof meta.acc === "number") {
+          existing.totalAccSum = (existing.totalAccSum || 0) + meta.acc;
+        }
+      }
+      usersMap[userId] = existing;
+
+      const logs = getLocalLogsArr();
+      logs.unshift(logEntry);
+      if (logs.length > 400) logs.length = 400;
+
+      try {
+        localStorage.setItem(STORAGE_TRACK_USERS, JSON.stringify(usersMap));
+        localStorage.setItem(STORAGE_TRACK_LOGS, JSON.stringify(logs));
+      } catch {}
+
+      const fbUrl = getFirebaseDbUrl();
+      if (fbUrl && navigator.onLine) {
+        fetch(`${fbUrl}/gs_master_tracker/logs.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(logEntry),
+          keepalive: true
+        }).catch(() => {});
+
+        fetch(`${fbUrl}/gs_master_tracker/users/${encodeURIComponent(userId)}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id: userId,
+            name: existing.name,
+            exam: existing.exam,
+            device: existing.device,
+            firstLogin: existing.firstLogin,
+            lastActive: now,
+            lastAction: detail
+          }),
+          keepalive: true
+        }).catch(() => {});
+      }
+    }
+
+    // ================= SECRET 5-TAP ADMIN ACCESS =================
+    function handleLogoTap(e) {
+      e.stopPropagation();
+      logoTapCount++;
+      if (logoTapTimer) clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2200);
+
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        openAdminPinModal();
+      } else if (logoTapCount === 1) {
+        goHome();
+      }
+    }
+
+    function openAdminPinModal() {
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminPinErr").classList.add("hidden");
+      document.getElementById("adminPinModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
+    }
+
+    function closeAdminPinModal() {
+      document.getElementById("adminPinModal").classList.add("hidden");
+    }
+
+    function verifyAdminPin(event) {
+      event.preventDefault();
+      const val = document.getElementById("adminPinInput").value.trim();
+      if (val === ADMIN_PIN) {
+        closeAdminPinModal();
+        openAdminModal();
+      } else {
+        document.getElementById("adminPinErr").classList.remove("hidden");
+      }
+    }
+
+    function openAdminModal() {
+      document.getElementById("admFirebaseUrlInput").value = getFirebaseDbUrl();
+      document.getElementById("admFirebaseMsg").classList.add("hidden");
+      document.getElementById("adminModal").classList.remove("hidden");
+      switchAdminTab("users");
+      refreshAdminTracker();
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.add("hidden");
+    }
+
+    function switchAdminTab(tab) {
+      ["users", "logs", "feedback", "cloud"].forEach(t => {
+        document.getElementById("apanel-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("atab-" + t).className = t === tab
+          ? "py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white"
+          : "py-2 rounded-xl text-xs font-extrabold app-card";
+      });
+    }
+
+    async function refreshAdminTracker() {
+      const btn = document.getElementById("btnAdminRefresh");
+      const badge = document.getElementById("adminSyncBadge");
+      btn.textContent = "⏳ Loading...";
+
+      const fbUrl = getFirebaseDbUrl();
+      let logs = getLocalLogsArr();
+      let usersMap = getLocalUsersMap();
+      let feedbackArr = getLocalFeedbackArr();
+      let cloudConnected = false;
+
+      if (fbUrl && navigator.onLine) {
+        try {
+          const [uRes, lRes, fRes] = await Promise.all([
+            fetch(`${fbUrl}/gs_master_tracker/users.json`, { cache: "no-store" }),
+            fetch(`${fbUrl}/gs_master_tracker/logs.json`, { cache: "no-store" }),
+            fetch(`${fbUrl}/gs_master_tracker/feedback.json`, { cache: "no-store" })
+          ]);
+          if (uRes.ok && lRes.ok) {
+            const uJson = await uRes.json();
+            const lJson = await lRes.json();
+            const fJson = fRes.ok ? await fRes.json() : null;
+            cloudConnected = true;
+
+            const cloudLogs = lJson && typeof lJson === "object" ? Object.values(lJson).filter(Boolean) : [];
+            const cloudUsers = uJson && typeof uJson === "object" ? uJson : {};
+            const cloudFb = fJson && typeof fJson === "object" ? Object.values(fJson).filter(Boolean) : [];
+
+            const seenIds = new Set();
+            const mergedLogs = [];
+            [...cloudLogs, ...logs].forEach(item => {
+              const k = item.id || `${item.userId}_${item.ts}_${item.type}`;
+              if (!seenIds.has(k)) {
+                seenIds.add(k);
+                mergedLogs.push(item);
+              }
+            });
+            logs = mergedLogs;
+
+            const seenFb = new Set();
+            const mergedFb = [];
+            [...cloudFb, ...feedbackArr].forEach(item => {
+              const k = item.id || `${item.userId}_${item.ts}`;
+              if (!seenFb.has(k)) {
+                seenFb.add(k);
+                mergedFb.push(item);
+              }
+            });
+            feedbackArr = mergedFb;
+
+            const rebuilt = Object.assign({}, usersMap, cloudUsers);
+            logs.forEach(l => {
+              const uid = l.userId || sanitizeKey(l.userName);
+              if (!rebuilt[uid]) {
+                rebuilt[uid] = {
+                  id: uid, name: l.userName || uid, exam: l.exam || "SSC",
+                  device: l.device || "📱", firstLogin: l.ts, lastActive: l.ts, lastAction: l.detail
+                };
+              }
+              if (!rebuilt[uid].firstLogin || l.ts < rebuilt[uid].firstLogin) rebuilt[uid].firstLogin = l.ts;
+              if (!rebuilt[uid].lastActive || l.ts > rebuilt[uid].lastActive) {
+                rebuilt[uid].lastActive = l.ts;
+                rebuilt[uid].lastAction = l.detail;
+                rebuilt[uid].device = l.device || rebuilt[uid].device;
+              }
+            });
+            usersMap = rebuilt;
+          }
+        } catch {}
+      }
+
+      logs.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      feedbackArr.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+      Object.values(usersMap).forEach(u => {
+        const uLogs = logs.filter(l => (l.userId || sanitizeKey(l.userName)) === u.id);
+        u.actionsCount = Math.max(u.actionsCount || 0, uLogs.length);
+        u.loginCount = Math.max(u.loginCount || 0, uLogs.filter(l => l.type === "login").length);
+        const testLogs = uLogs.filter(l => l.type === "test_complete");
+        u.testsDone = Math.max(u.testsDone || 0, testLogs.length);
+        if (testLogs.length) {
+          const sumAcc = testLogs.reduce((s, x) => s + ((x.meta && typeof x.meta.acc === "number") ? x.meta.acc : 0), 0);
+          u.avgAcc = Math.round(sumAcc / testLogs.length);
+        }
+      });
+
+      adminCacheLogs = logs;
+      adminCacheFeedback = feedbackArr;
+      adminCacheUsers = Object.values(usersMap).sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0));
+
+      if (cloudConnected) {
+        badge.textContent = "🟢 Cloud Live";
+        badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400";
+      } else if (fbUrl) {
+        badge.textContent = "🟠 Cloud Offline";
+        badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400";
+      } else {
+        badge.textContent = "🟡 Local Only";
+        badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300";
+      }
+
+      const now = Date.now();
+      const testCount = adminCacheLogs.filter(l => l.type === "test_complete").length;
+      const avgStar = adminCacheFeedback.length
+        ? (adminCacheFeedback.reduce((s, x) => s + (Number(x.rating) || 0), 0) / adminCacheFeedback.length).toFixed(1)
+        : "—";
+
+      document.getElementById("admTotalUsers").textContent = adminCacheUsers.length;
+      document.getElementById("admActiveToday").textContent = adminCacheUsers.filter(u => u.lastActive && isSameDay(u.lastActive, now)).length;
+      document.getElementById("admTotalLogs").textContent = adminCacheLogs.length;
+      document.getElementById("admTestsDone").textContent = `${testCount} / ${avgStar}★`;
+      document.getElementById("atab-feedback").textContent = `⭐ Feedback (${adminCacheFeedback.length})`;
+
+      const sel = document.getElementById("admLogUserFilter");
+      const prevVal = sel.value;
+      sel.innerHTML = `<option value="all">सभी Users (${adminCacheUsers.length})</option>` +
+        adminCacheUsers.map(u => `<option value="${escapeHtml(u.id)}">${escapeHtml(u.name)}</option>`).join("");
+      if ([...sel.options].some(o => o.value === prevVal)) sel.value = prevVal;
+
+      renderAdminUsers();
+      renderAdminLogs();
+      renderAdminFeedback();
+      btn.textContent = "🔄 Refresh";
+    }
+
+    function renderAdminFeedback() {
+      const starFilter = document.getElementById("admFbStarFilter").value;
+      const filtered = adminCacheFeedback.filter(f => starFilter === "all" || String(f.rating) === starFilter);
+      const sumEl = document.getElementById("admFeedbackSummary");
+      const listEl = document.getElementById("admFeedbackList");
+
+      const avg = adminCacheFeedback.length
+        ? (adminCacheFeedback.reduce((s, x) => s + (Number(x.rating) || 0), 0) / adminCacheFeedback.length).toFixed(1)
+        : "—";
+      sumEl.textContent = `⭐ औसत रेटिंग: ${avg} / 5 (कुल ${adminCacheFeedback.length} सुझाव)`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="text-center py-8 text-xs font-bold" style="color:var(--muted)">अभी कोई सुझाव या रेटिंग नहीं मिली है।</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(f => {
+        const stars = "★".repeat(Number(f.rating) || 0) + "☆".repeat(Math.max(0, 5 - (Number(f.rating) || 0)));
+        return `
+          <div class="p-3.5 rounded-2xl border space-y-1.5 text-xs" style="border-color:var(--border); background:var(--surface-2)">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-extrabold text-blue-600 dark:text-blue-400 truncate">${escapeHtml(f.userName || "Guest")}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300">${escapeHtml(f.category || "सुझाव")}</span>
+              </div>
+              <span class="font-mono-num text-[10px] font-bold" style="color:var(--muted)">${f.ts ? formatTimeIST(f.ts) : ""}</span>
+            </div>
+            <div class="text-sm font-extrabold text-amber-500 tracking-wider">${stars} <span class="text-[11px] font-bold ml-1" style="color:var(--muted)">(${f.rating}/5 • ${escapeHtml(f.exam || "SSC")} • ${escapeHtml(f.device || "")})</span></div>
+            <p class="font-semibold leading-relaxed break-words">${escapeHtml(f.suggestion || "")}</p>
+          </div>`;
+      }).join("");
+    }
+
+    function renderAdminUsers() {
+      const q = (document.getElementById("admUserSearch").value || "").trim().toLowerCase();
+      const list = adminCacheUsers.filter(u => !q || `${u.name} ${u.exam || ""} ${u.lastAction || ""}`.toLowerCase().includes(q));
+      const wrap = document.getElementById("admUsersList");
+
+      if (!list.length) {
+        wrap.innerHTML = `<div class="col-span-full text-center py-8 text-xs font-bold" style="color:var(--muted)">अभी कोई यूज़र लॉगिन रिकॉर्ड नहीं मिला।</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(u => `
+        <div class="p-3.5 rounded-2xl border flex flex-col justify-between gap-2" style="border-color:var(--border); background:var(--surface-2)">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                ${escapeHtml((u.name || "U").charAt(0).toUpperCase())}
+              </div>
+              <div class="min-w-0">
+                <div class="font-extrabold text-sm truncate">${escapeHtml(u.name)}</div>
+                <div class="text-[10px] font-bold" style="color:var(--muted)">${escapeHtml(u.exam || "SSC")} • ${escapeHtml(u.device || "📱")}</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-mono-num font-extrabold px-2 py-0.5 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 shrink-0">
+              ${u.actionsCount || 0} Actions
+            </span>
+          </div>
+
+          <div class="text-[11px] font-medium space-y-0.5" style="color:var(--muted)">
+            <div>🕒 <strong>Last Active:</strong> ${u.lastActive ? formatTimeIST(u.lastActive) : "—"}</div>
+            <div>📅 <strong>First Login:</strong> ${u.firstLogin ? formatTimeIST(u.firstLogin) : "—"}</div>
+            ${u.lastAction ? `<div class="truncate">📌 <strong>Last:</strong> ${escapeHtml(u.lastAction)}</div>` : ''}
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t text-[11px] font-extrabold" style="border-color:var(--border)">
+            <span>🔑 ${u.loginCount || 1} Visits • 🏆 ${u.testsDone || 0} Tests${typeof u.avgAcc === "number" ? ` (${u.avgAcc}%)` : ''}</span>
+            <button onclick="viewSingleUserLogs('${escapeHtml(u.id)}')" class="text-blue-600 dark:text-blue-400 hover:underline">History →</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function viewSingleUserLogs(userId) {
+      document.getElementById("admLogUserFilter").value = userId;
+      document.getElementById("admLogTypeFilter").value = "all";
+      switchAdminTab("logs");
+      renderAdminLogs();
+    }
+
+    function renderAdminLogs() {
+      const uid = document.getElementById("admLogUserFilter").value;
+      const typ = document.getElementById("admLogTypeFilter").value;
+      const q = (document.getElementById("admLogSearch").value || "").trim().toLowerCase();
+
+      const filtered = adminCacheLogs.filter(l => {
+        if (uid !== "all" && (l.userId || sanitizeKey(l.userName)) !== uid) return false;
+        if (typ !== "all" && l.type !== typ) return false;
+        if (q && !`${l.userName} ${l.detail} ${l.type}`.toLowerCase().includes(q)) return false;
+        return true;
+      }).slice(0, 200);
+
+      const typeMeta = {
+        login:         { icon: "🔑", cls: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" },
+        logout:        { icon: "🚪", cls: "bg-slate-500/15 text-slate-600 dark:text-slate-300" },
+        feedback:      { icon: "⭐", cls: "bg-amber-500/20 text-amber-700 dark:text-amber-300" },
+        test_start:    { icon: "▶",  cls: "bg-blue-500/15 text-blue-600 dark:text-blue-400" },
+        test_complete: { icon: "🏆", cls: "bg-amber-500/15 text-amber-700 dark:text-amber-300" },
+        flashcards:    { icon: "🃏", cls: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400" },
+        key:           { icon: "📖", cls: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300" },
+        book:          { icon: "📚", cls: "bg-amber-500/15 text-amber-700 dark:text-amber-300" },
+        pdf:           { icon: "📥", cls: "bg-rose-500/15 text-rose-600 dark:text-rose-400" },
+        module:        { icon: "🧠", cls: "bg-teal-500/15 text-teal-700 dark:text-teal-300" },
+        ai_import:     { icon: "⚡", cls: "bg-violet-500/15 text-violet-700 dark:text-violet-300" },
+        drill:         { icon: "📂", cls: "bg-blue-500/10 text-blue-600 dark:text-blue-400" },
+        tab:           { icon: "📑", cls: "bg-slate-500/10 text-slate-600 dark:text-slate-300" }
+      };
+
+      const wrap = document.getElementById("admLogsList");
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="text-center py-8 text-xs font-bold" style="color:var(--muted)">इस फ़िल्टर में कोई एक्टिविटी नहीं मिली।</div>`;
+        return;
+      }
+
+      wrap.innerHTML = filtered.map(l => {
+        const tm = typeMeta[l.type] || { icon: "📌", cls: "bg-blue-500/10 text-blue-600" };
+        return `
+          <div class="p-3 rounded-2xl border flex items-start justify-between gap-2.5 text-xs" style="border-color:var(--border); background:var(--surface-2)">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 ${tm.cls}">${tm.icon}</span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                  <span class="font-extrabold text-blue-600 dark:text-blue-400">${escapeHtml(l.userName || "Unknown")}</span>
+                  <span class="text-[10px] font-bold" style="color:var(--muted)">• ${escapeHtml(l.device || "")}</span>
+                </div>
+                <div class="font-semibold leading-snug break-words">${escapeHtml(l.detail)}</div>
+              </div>
+            </div>
+            <span class="font-mono-num text-[10px] font-bold shrink-0 whitespace-nowrap" style="color:var(--muted)">${formatTimeIST(l.ts)}</span>
+          </div>`;
+      }).join("");
+    }
+
+    async function saveAdminFirebaseUrl() {
+      const url = document.getElementById("admFirebaseUrlInput").value.trim().replace(/\/+$/, "");
+      const msg = document.getElementById("admFirebaseMsg");
+      msg.classList.remove("hidden", "text-emerald-600", "text-rose-600");
+
+      if (!url) {
+        localStorage.removeItem(STORAGE_FB_URL);
+        msg.textContent = "ℹ️ Firebase URL हटा दिया गया — अब केवल Local Tracking चलेगी।";
+        msg.classList.add("text-emerald-600");
+        refreshAdminTracker();
+        return;
+      }
+      if (!/^https:\/\/.+\.firebaseio\.com$/i.test(url) && !/^https:\/\/.+\.firebasedatabase\.app$/i.test(url)) {
+        msg.textContent = "❌ कृपया सही Firebase Realtime Database URL डालें (https://...firebaseio.com या ...firebasedatabase.app)";
+        msg.classList.add("text-rose-600");
+        return;
+      }
+
+      localStorage.setItem(STORAGE_FB_URL, url);
+      msg.textContent = "⏳ कनेक्शन चेक हो रहा है...";
+      try {
+        const res = await fetch(`${url}/gs_master_tracker/ping.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ok: true, ts: Date.now() })
+        });
+        if (res.ok) {
+          msg.textContent = "✅ Firebase Cloud Live Sync कनेक्ट हो गया! अब यही URL index.html के DEFAULT_FIREBASE_DB_URL में डालकर GitHub पर अपलोड करें।";
+          msg.classList.add("text-emerald-600");
+          refreshAdminTracker();
+        } else {
+          msg.textContent = "⚠️ Firebase रूल्स ब्लॉक कर रहे हैं (Status " + res.status + ") — Realtime Database Rules में read/write true करें।";
+          msg.classList.add("text-rose-600");
+        }
+      } catch (e) {
+        msg.textContent = "❌ कनेक्ट नहीं हो पाया: " + e.message;
+        msg.classList.add("text-rose-600");
+      }
+    }
+
+    function exportTrackerLogs() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        users: adminCacheUsers,
+        logs: adminCacheLogs,
+        feedback: adminCacheFeedback
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "gs-master-activity-logs.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    async function clearTrackerLogs() {
+      if (!confirm("क्या आप Local (और यदि कनेक्टेड है तो Cloud) Activity Logs व Feedback साफ़ करना चाहते हैं?")) return;
+      localStorage.removeItem(STORAGE_TRACK_USERS);
+      localStorage.removeItem(STORAGE_TRACK_LOGS);
+      localStorage.removeItem(STORAGE_FEEDBACK);
+      const fbUrl = getFirebaseDbUrl();
+      if (fbUrl && navigator.onLine) {
+        try { await fetch(`${fbUrl}/gs_master_tracker.json`, { method: "DELETE" }); } catch {}
+      }
+      refreshAdminTracker();
+    }
+
+    // ================= SERVICE WORKER REGISTRATION =================
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
