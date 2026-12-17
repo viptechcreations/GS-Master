@@ -1,0 +1,15 @@
+{
+  "id": "static_gk",
+  "title": "स्टैटिक जीके (Static GK)",
+  "en": "STATIC GK",
+  "chapters": [
+    {
+      "id": "sgk-ch1-first-in-india-world",
+      "num": "अध्याय 01",
+      "title": "भारत एवं विश्व में प्रथम (First in India & World)",
+      "subtitle": "Arrow-Flowchart स्टाइल में प्रथम महिला, प्रथम पुरुष, भारत में प्रथम अन्य एवं विश्व में प्रथम + क्विज़",
+      "pageCount": 7,
+      "file": "data/books/static_gk/ch1.json"
+    }
+  ]
+}
