@@ -284,6 +284,28 @@
     .paper-surface-dark .vivid-key {
       color: #fb7185;
     }
+
+    /* ================= ILLUSTRATED IMAGE CARDS (Cartoon Study Book Style) ================= */
+    .book-illus-frame {
+      background: #ffffff;
+      border: 2px solid #eab308;
+      border-radius: 1rem;
+      box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.14);
+      overflow: hidden;
+    }
+    .book-illus-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 290px;
+      object-fit: contain;
+      background: #fffdf8;
+      cursor: zoom-in;
+      transition: transform 0.22s ease;
+    }
+    .book-illus-img:hover {
+      transform: scale(1.02);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -299,7 +321,7 @@
           <h1 class="font-extrabold text-base sm:text-lg leading-tight tracking-tight text-blue-600 truncate">
             📚 3D AI Books Library
           </h1>
-          <p class="text-[11px] font-semibold truncate" style="color:var(--muted)">9 Hardcover Subject Books • Real Page Flip</p>
+          <p class="text-[11px] font-semibold truncate" style="color:var(--muted)">10 Hardcover Subject Books • Illustrated &amp; Real Page Flip</p>
         </div>
       </div>
 
@@ -313,7 +335,7 @@
 
   <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1">
 
-    <!-- ================= VIEW 1: 9-BOOK COLLECTOR HARDCOVER SHELF ================= -->
+    <!-- ================= VIEW 1: 10-BOOK COLLECTOR HARDCOVER SHELF ================= -->
     <section id="shelfView">
       <!-- Category Filter + Search -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
@@ -426,6 +448,15 @@
     </section>
 
   </main>
+
+  <!-- ================= IMAGE ZOOM LIGHTBOX MODAL ================= -->
+  <div id="imgLightbox" onclick="closeImgLightbox()" class="hidden fixed inset-0 z-[60] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-2xl w-full bg-white rounded-3xl p-3 sm:p-4 shadow-2xl border-2 border-amber-400">
+      <button onclick="closeImgLightbox()" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-rose-600 text-white font-extrabold shadow-lg hover:bg-rose-700">✕</button>
+      <img id="imgLightboxEl" src="" alt="" class="w-full max-h-[76vh] object-contain rounded-2xl bg-[#fffdf8]" />
+      <div id="imgLightboxCap" class="hidden mt-2.5 text-center text-xs sm:text-sm font-extrabold text-slate-800 px-2"></div>
+    </div>
+  </div>
 
   <!-- ================= PAGE INDEX MODAL ================= -->
   <div id="pageIndexModal" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4">
@@ -596,8 +627,20 @@
       }
     }
 
-    // ================= 9 COLLECTOR-EDITION SUBJECT BOOKS CATALOG =================
+    // ================= 10 COLLECTOR-EDITION SUBJECT BOOKS CATALOG =================
     const BOOKS_CATALOG = [
+      // STATIC GK (Illustrated Collector Edition)
+      {
+        id: "static_gk",
+        category: "स्टैटिक जीके",
+        title: "स्टैटिक जीके",
+        en: "STATIC GK",
+        edition: "ILLUSTRATED EDITION",
+        crest: "🎯",
+        bg: "linear-gradient(145deg, #9a3412 0%, #c2410c 44%, #431407 100%)",
+        ribbon: "#eab308",
+        jsonFile: "data/books/static_gk.json"
+      },
       // SCIENCE (3 Separate Books)
       {
         id: "chemistry",
@@ -764,7 +807,6 @@
       const buffer = ctx.createBuffer(1, len, sampleRate);
       const data = buffer.getChannelData(0);
 
-      // Generate warm pink/brown organic paper noise
       let b0 = 0, b1 = 0, b2 = 0, last = 0;
       for (let i = 0; i < len; i++) {
         const w = Math.random() * 2 - 1;
@@ -773,14 +815,12 @@
         b2 = 0.950 * b2 + w * 0.048;
         const pink = (b0 + b1 + b2 + w * 0.015) * 0.65;
         last = (last + 0.04 * pink) / 1.04;
-        // Blend crisp fiber texture + warm body
         data[i] = pink * 0.55 + last * 1.4;
       }
 
       const src = ctx.createBufferSource();
       src.buffer = buffer;
 
-      // Sweeping bandpass filter simulating paper lifting -> arcing -> landing
       const filter = ctx.createBiquadFilter();
       filter.type = "bandpass";
       filter.Q.setValueAtTime(1.15, now);
@@ -790,14 +830,11 @@
       filter.frequency.exponentialRampToValueAtTime(340, now + dur);
 
       const gain = ctx.createGain();
-      // Phase 1: Soft finger lift (0 -> 0.16s)
       gain.gain.setValueAtTime(0.001, now);
       gain.gain.linearRampToValueAtTime(0.18, now + 0.09);
       gain.gain.linearRampToValueAtTime(0.11, now + 0.19);
-      // Phase 2: Slow paper arc swoosh (0.19 -> 0.54s)
       gain.gain.linearRampToValueAtTime(0.28, now + 0.36);
       gain.gain.linearRampToValueAtTime(0.16, now + 0.54);
-      // Phase 3: Gentle settle thump on opposite stack (0.54 -> 0.76s)
       gain.gain.linearRampToValueAtTime(0.21, now + 0.60);
       gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
 
@@ -884,7 +921,7 @@
 
     // ================= VIEW 1: HARDCOVER SHELF =================
     function renderCatPills() {
-      const cats = ["सभी", "विज्ञान", "इतिहास", "राजव्यवस्था", "भूगोल", "अर्थशास्त्र"];
+      const cats = ["सभी", "स्टैटिक जीके", "विज्ञान", "इतिहास", "राजव्यवस्था", "भूगोल", "अर्थशास्त्र"];
       document.getElementById("catPills").innerHTML = cats.map(c => {
         const on = c === activeCat;
         const cnt = c === "सभी" ? BOOKS_CATALOG.length : BOOKS_CATALOG.filter(b => b.category === c).length;
@@ -923,13 +960,11 @@
 
           <!-- Inner Double Gold Foil Frame -->
           <div class="gold-frame relative flex-1 rounded-lg p-2.5 sm:p-3.5 flex flex-col items-center justify-between text-center">
-            <!-- Top Edition Header -->
             <div class="w-full">
               <div class="font-foil ${compact ? 'text-[6.5px] tracking-[0.09em]' : 'text-[8px] sm:text-[9px] tracking-[0.15em]'} font-bold text-amber-200/90 uppercase truncate">${escapeHtml(b.edition)}</div>
               <div class="w-10 h-[1.5px] mx-auto mt-1.5 bg-gradient-to-r from-transparent via-amber-300 to-transparent"></div>
             </div>
 
-            <!-- Center Embossed Crest + Title -->
             <div class="my-auto py-1">
               <div class="w-11 h-11 sm:w-14 sm:h-14 mx-auto mb-2 rounded-full flex items-center justify-center text-2xl sm:text-3xl border-2 border-amber-300/70 bg-black/25 shadow-inner">
                 ${b.crest}
@@ -942,14 +977,12 @@
               </div>
             </div>
 
-            <!-- Bottom Brand & Status -->
             <div class="w-full space-y-1">
               ${compact ? '' : `<div>${statusBadge}</div>`}
               <div class="font-foil text-[8px] tracking-[0.2em] text-amber-200/75 font-bold">GS MASTER</div>
             </div>
           </div>
 
-          <!-- Silk Ribbon Bookmark -->
           <div class="silk-ribbon" style="background:${b.ribbon};"></div>
         </div>`;
     }
@@ -1054,6 +1087,27 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    // ================= IMAGE ZOOM LIGHTBOX =================
+    function openImgLightbox(event, src, caption) {
+      if (event) event.stopPropagation();
+      const modal = document.getElementById("imgLightbox");
+      const imgEl = document.getElementById("imgLightboxEl");
+      const capEl = document.getElementById("imgLightboxCap");
+      imgEl.src = src;
+      imgEl.alt = caption || "Illustration";
+      if (caption) {
+        capEl.textContent = caption;
+        capEl.classList.remove("hidden");
+      } else {
+        capEl.classList.add("hidden");
+      }
+      modal.classList.remove("hidden");
+    }
+
+    function closeImgLightbox() {
+      document.getElementById("imgLightbox").classList.add("hidden");
+    }
+
     // ================= VIEW 3: 3D BOOK READER & PAGE RENDERING =================
     async function openChapterReader(chapterId) {
       if (!currentBook) return;
@@ -1112,6 +1166,53 @@
       blush:   { bg: "#ebd9d0", border: "#9f1239", headBg: "#881337", headText: "#ffffff" }
     };
 
+    function buildImageBlockHtml(blk) {
+      const src = escapeHtml(blk.src || "");
+      const title = blk.title ? escapeHtml(blk.title) : "";
+      const cap = blk.caption ? escapeHtml(blk.caption) : "";
+      const alt = escapeHtml(blk.alt || blk.title || blk.caption || "Study Illustration");
+      const safeSrcJs = String(blk.src || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      const safeCapJs = String(blk.caption || blk.title || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      const hasSideNotes = (blk.layout === "side") && (blk.text || (Array.isArray(blk.points) && blk.points.length));
+
+      const imgTag = `
+        <img
+          src="${src}"
+          alt="${alt}"
+          loading="lazy"
+          onclick="openImgLightbox(event, '${safeSrcJs}', '${safeCapJs}')"
+          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          class="book-illus-img"
+        />
+        <div class="hidden p-5 text-center bg-amber-50/80 text-amber-900 text-xs font-bold">
+          🖼️ इमेज यहाँ दिखेगी: <code class="px-1.5 py-0.5 rounded bg-amber-200/70">${src}</code>
+        </div>`;
+
+      if (hasSideNotes) {
+        return `
+          <div class="book-illus-frame my-3.5 text-slate-900">
+            ${title ? `<div class="px-3.5 py-1.5 text-xs font-extrabold flex items-center justify-between" style="background:#00255b; color:#fedb00;"><span>🎨 ${title}</span><span class="text-[10px] opacity-85">Tap to Zoom</span></div>` : ''}
+            <div class="grid grid-cols-1 sm:grid-cols-12 items-center bg-[#fffdf8]">
+              <div class="sm:col-span-5 p-2.5 flex items-center justify-center border-b sm:border-b-0 sm:border-r border-amber-200">
+                ${imgTag}
+              </div>
+              <div class="sm:col-span-7 p-3.5 space-y-1.5 text-xs sm:text-sm font-semibold leading-relaxed">
+                ${blk.text ? `<p class="pg-body">${formatRichText(blk.text)}</p>` : ''}
+                ${Array.isArray(blk.points) ? blk.points.map(pt => `<div class="flex items-start gap-2"><span class="font-extrabold shrink-0" style="color:#cc0000;">▸</span><span>${formatRichText(pt)}</span></div>`).join("") : ''}
+              </div>
+            </div>
+            ${cap ? `<div class="px-3.5 py-1.5 text-[11px] font-extrabold text-center border-t border-amber-200" style="background:#f5f5dd; color:#8f0f18;">${cap}</div>` : ''}
+          </div>`;
+      }
+
+      return `
+        <div class="book-illus-frame my-3.5 text-slate-900">
+          ${title ? `<div class="px-3.5 py-1.5 text-xs font-extrabold flex items-center justify-between" style="background:#00255b; color:#fedb00;"><span>🎨 ${title}</span><span class="text-[10px] opacity-85">Tap to Zoom</span></div>` : ''}
+          <div class="p-2 bg-[#fffdf8]">${imgTag}</div>
+          ${cap ? `<div class="px-3.5 py-1.5 text-[11px] font-extrabold text-center border-t border-amber-200" style="background:#f5f5dd; color:#8f0f18;">${cap}</div>` : ''}
+        </div>`;
+    }
+
     function buildPageHtml(pageIdx) {
       const p = currentPages[pageIdx];
       if (!p) return "";
@@ -1119,7 +1220,6 @@
       const hlSet = new Set(highlights[pKey] || []);
       const isMarked = Boolean(bookmarks[pKey]);
 
-      // Vivid Top Running Header (Authentic GK 5.0 Royal Navy + Gold Stripe)
       const runningHeader = `
         <div class="vivid-page-banner -mx-5 sm:-mx-8 -mt-5 sm:-mt-8 mb-4 px-5 sm:px-8 pl-7 sm:pl-10 py-2.5 rounded-t-[10px_18px] flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-extrabold tracking-wide">
           <span class="truncate text-amber-200">${escapeHtml(currentBook.title)} • ${escapeHtml(currentChapter.num)}</span>
@@ -1129,11 +1229,17 @@
       let bodyHtml = "";
 
       if (p.type === "cover") {
+        const coverImgHtml = p.image ? `
+          <div class="w-full max-w-sm mx-auto mb-4 book-illus-frame">
+            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title || currentChapter.title)}" loading="lazy" onclick="openImgLightbox(event, '${String(p.image).replace(/'/g, "\\'")}', '${String(p.title || currentChapter.title).replace(/'/g, "\\'")}')" onerror="this.parentElement.style.display='none'" class="book-illus-img" style="max-height:210px;" />
+          </div>` : `
+          <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mb-3 shadow-md border-2 border-amber-400" style="background:linear-gradient(135deg,#00255b,#8f0f18); color:#fedb00;">
+            ${escapeHtml(p.icon || currentBook.crest)}
+          </div>`;
+
         bodyHtml = `
-          <div class="flex-1 flex flex-col items-center justify-center text-center py-5 px-2">
-            <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mb-3 shadow-md border-2 border-amber-400" style="background:linear-gradient(135deg,#00255b,#8f0f18); color:#fedb00;">
-              ${escapeHtml(p.icon || currentBook.crest)}
-            </div>
+          <div class="flex-1 flex flex-col items-center justify-center text-center py-4 px-2">
+            ${coverImgHtml}
             <div class="text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full mb-2" style="background:#00255b; color:#fedb00;">
               ${escapeHtml(currentChapter.num)}
             </div>
@@ -1165,6 +1271,9 @@
           if (blk.type === "heading") {
             blocksHtml += `<h3 ${hlAttr} class="${hlCls} vivid-subhead font-book-serif font-extrabold text-sm sm:text-base mt-3.5 mb-2 pb-1 px-1">${escapeHtml(blk.text)}</h3>`;
 
+          } else if (blk.type === "image" && blk.src) {
+            blocksHtml += buildImageBlockHtml(blk);
+
           } else if (blk.type === "paragraph") {
             blocksHtml += `<p ${hlAttr} class="${hlCls} pg-body text-xs sm:text-sm leading-relaxed font-medium mb-2.5 px-2 py-1">${formatRichText(blk.text)}</p>`;
 
@@ -1189,6 +1298,7 @@
                       <span>${c.icon ? escapeHtml(c.icon) + ' ' : ''}${escapeHtml(c.title)}</span>
                       ${c.badge ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-white/20">${escapeHtml(c.badge)}</span>` : ''}
                     </div>
+                    ${c.image ? `<div class="p-2 bg-white border-b border-black/10"><img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.title)}" loading="lazy" onclick="openImgLightbox(event, '${String(c.image).replace(/'/g, "\\'")}', '${String(c.title || '').replace(/'/g, "\\'")}')" onerror="this.parentElement.style.display='none'" class="w-full max-h-36 object-contain rounded-lg cursor-zoom-in" /></div>` : ''}
                     <div class="p-2.5 text-xs leading-relaxed font-semibold space-y-1">
                       ${c.text ? `<div>${formatRichText(c.text)}</div>` : ''}
                       ${Array.isArray(c.points) ? c.points.map(pt => `<div class="flex items-start gap-1.5"><span style="color:${th.border};">•</span><span>${formatRichText(pt)}</span></div>`).join("") : ''}
@@ -1297,7 +1407,6 @@
       underEl.innerHTML = "";
       applyPaperClasses();
 
-      // Update counters & progress
       const total = currentPages.length;
       document.getElementById("rdPageBadge").textContent = `Page ${currentPageIdx + 1} / ${total}`;
       document.getElementById("rdProgressFill").style.width = `${((currentPageIdx + 1) / total) * 100}%`;
@@ -1342,7 +1451,6 @@
 
       leaf.classList.remove("animating", "hidden");
       if (dir > 0) {
-        // Turning forward: current page lifts from right (0deg -> -180deg), revealing target underneath
         front.innerHTML = buildPageHtml(currentPageIdx);
         under.innerHTML = buildPageHtml(targetIdx);
         active.style.visibility = "hidden";
@@ -1353,7 +1461,6 @@
         leaf.style.transform = "rotateY(-180deg)";
         shadow.style.opacity = "0.85";
       } else {
-        // Turning backward: target page comes back from left (-180deg -> 0deg)
         front.innerHTML = buildPageHtml(targetIdx);
         under.innerHTML = buildPageHtml(currentPageIdx);
         active.style.visibility = "hidden";
@@ -1404,7 +1511,6 @@
             dragging = false;
             return;
           }
-          // Swipe left -> next page (+1); swipe right -> prev page (-1)
           const wantedDir = dx < 0 ? 1 : -1;
           const targetIdx = currentPageIdx + wantedDir;
           if (targetIdx < 0 || targetIdx >= currentPages.length) {
@@ -1553,17 +1659,17 @@
     // ================= REALISTIC MALE VOICE ENGINE (Free Neural Male + MP3 + ElevenLabs) =================
     const STORAGE_VOICE_CFG = "gs_master_book_voice_v1";
     let voiceCfg = {
-      engine: "browser",       // "browser" or "elevenlabs"
-      voiceName: "",           // auto-pick best male Hindi voice if empty
-      pitch: 0.88,             // warm deep male tone
+      engine: "browser",
+      voiceName: "",
+      pitch: 0.88,
       rate: 0.96,
       elApiKey: "",
-      elVoiceId: "pNInz6obpgDQGcFmaJgB" // Adam (Deep Male Multilingual v2)
+      elVoiceId: "pNInz6obpgDQGcFmaJgB"
     };
     let availableVoices = [];
     let currentAudioEl = null;
     let speechSessionToken = 0;
-    const elevenAudioCache = {}; // session cache so replaying same page uses 0 credits
+    const elevenAudioCache = {};
 
     function loadVoiceConfig() {
       try {
@@ -1581,14 +1687,12 @@
       else if (lang.includes("-in")) score += 60;
       else return -100;
 
-      // Top-tier Neural / Online Male Hindi voices (sounds very close to ElevenLabs!)
-      if (/madhur/.test(name)) score += 200; // Microsoft Madhur Online (Natural) Hindi Male
+      if (/madhur/.test(name)) score += 200;
       if (/hemant|prabhat|rishi|arjun|kabir|dev|raj|male|पुरुष/.test(name)) score += 110;
-      if (/hi-in-x-hie|hi-in-x-hid/.test(name)) score += 95; // Android Google Hindi Male network voices
+      if (/hi-in-x-hie|hi-in-x-hid/.test(name)) score += 95;
       if (/natural|neural|online|wavenet|studio/.test(name)) score += 60;
       if (/google/.test(name)) score += 35;
 
-      // Penalize explicitly female voices when looking for male narrator
       if (/swara|kalpana|heera|neerja|lekha|priya|aditi|female|hi-in-x-hia|hi-in-x-hic/.test(name)) score -= 90;
       return score;
     }
@@ -1601,7 +1705,6 @@
       const indian = all.filter(v => /^(hi|en-in)/i.test(v.lang || "") || /hindi|india/i.test(v.name || ""));
       availableVoices = (indian.length ? indian : all).sort((a, b) => scoreMaleHindiVoice(b) - scoreMaleHindiVoice(a));
 
-      // Auto-select highest-ranked Male Hindi voice if not manually chosen
       if (!voiceCfg.voiceName || !availableVoices.some(v => v.name === voiceCfg.voiceName)) {
         if (availableVoices.length) voiceCfg.voiceName = availableVoices[0].name;
       }
@@ -1733,6 +1836,11 @@
         if (blk.type === "heading" || blk.type === "paragraph" || blk.type === "quote") {
           if (blk.text) parts.push(blk.text);
           if (blk.author) parts.push("कथन: " + blk.author);
+        } else if (blk.type === "image") {
+          if (blk.title) parts.push(blk.title);
+          if (blk.text) parts.push(blk.text);
+          if (Array.isArray(blk.points)) parts.push(...blk.points);
+          if (blk.caption) parts.push(blk.caption);
         } else if (blk.type === "bullets" && Array.isArray(blk.items)) {
           parts.push(...blk.items);
         } else if (blk.type === "callout" || blk.type === "trick") {
@@ -1755,9 +1863,8 @@
       });
 
       let raw = parts.join("। ");
-      // Remove markdown syntax (** / ==) and decorative symbols/emojis
       raw = raw.replace(/\*\*/g, "").replace(/==/g, "");
-      raw = raw.replace(/[📌💡🎯⚡🔥📜⚖️🏺🏰🇮🇳🌍📊⚗️⚛️🧬🚩👥👑⛓️📅🎖️✍️🏛️🖋️📚✦▸↳•→]/g, " ");
+      raw = raw.replace(/[📌💡🎯⚡🔥📜⚖️🏺🏰🇮🇳🌍📊⚗️⚛️🧬🚩👥👑⛓️📅🎖️✍️🏛️🖋️📚✦▸↳•→🎨🖼️]/g, " ");
       raw = raw.replace(/\s+/g, " ").trim();
       return raw;
     }
@@ -1806,7 +1913,6 @@
         playAudioUrl(blobUrl, token);
       } catch (err) {
         if (token !== speechSessionToken) return;
-        // Seamless fallback to Free Natural Male Voice
         speakWithBrowserMale(text, token);
       }
     }
@@ -1872,7 +1978,6 @@
         return;
       }
       const p = currentPages[currentPageIdx];
-      // Priority 1: If page JSON already has a pre-generated ElevenLabs MP3 audio file
       if (p && p.audio) {
         const token = ++speechSessionToken;
         playAudioUrl(p.audio, token);
@@ -1938,8 +2043,9 @@
       renderCurrentPage();
     }
 
-    // Keyboard arrow support
+    // Keyboard arrow + Escape support
     document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeImgLightbox();
       if (!document.getElementById("readerView").classList.contains("hidden")) {
         if (e.key === "ArrowRight") turnPage(1);
         else if (e.key === "ArrowLeft") turnPage(-1);
@@ -1957,7 +2063,6 @@
       renderCatPills();
       renderShelf();
 
-      // Quietly fetch chapter counts for all 9 subject JSONs in parallel
       await Promise.allSettled(BOOKS_CATALOG.map(b => fetchBookJson(b)));
       if (!document.getElementById("shelfView").classList.contains("hidden")) {
         renderShelf();
