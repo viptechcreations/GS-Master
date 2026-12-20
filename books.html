@@ -283,6 +283,97 @@
       color: #fb7185;
     }
 
+    /* ================= EXACT PDF-MATCH DIGITAL NOTES STYLE (ZERO WATERMARK) ================= */
+    .pdf-top-header {
+      background: #ffffff;
+      border-bottom: 1.5px solid #e2e8f0;
+      color: #0f172a;
+    }
+    .paper-surface-dark .pdf-top-header {
+      background: #161b26;
+      border-bottom-color: #334155;
+      color: #f1f5f9;
+    }
+    .pdf-article-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+      margin-bottom: 0.45rem;
+      padding: 0.35rem 0.5rem;
+      border-radius: 0.6rem;
+      background: #f8fafc;
+      border-left: 4px solid #901019;
+    }
+    .paper-surface-dark .pdf-article-row {
+      background: #1e293b;
+      border-left-color: #facc15;
+    }
+    .pdf-article-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.55rem;
+      border-radius: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: #901019;
+      white-space: nowrap;
+    }
+    .pdf-article-pill.navy { background: #00255b; }
+    .pdf-article-pill.blue { background: #1700ac; }
+    .pdf-article-pill.ochre { background: #b45309; }
+    .pdf-article-arrow {
+      color: #901019;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+    .paper-surface-dark .pdf-article-arrow { color: #facc15; }
+    .pdf-article-title {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #00255b;
+    }
+    .paper-surface-dark .pdf-article-title { color: #fde047; }
+    .pdf-bottom-footer {
+      border-top: 1.5px solid #e2e8f0;
+    }
+    .paper-surface-dark .pdf-bottom-footer {
+      border-top-color: #334155;
+    }
+    /* Exact Parmar PDF Bullet & Arrow Styling (Navy + Crimson + Gold on Pure White) */
+    .pdf-bullet-dot {
+      color: #901019;
+      font-weight: 900;
+      font-size: 1.15em;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .paper-surface-dark .pdf-bullet-dot { color: #fedb00; }
+    .pdf-arrow-sym {
+      color: #cc0000;
+      font-weight: 900;
+    }
+    .paper-surface-dark .pdf-arrow-sym { color: #fde047; }
+    /* Desktop 2-Page Spread Mode */
+    .spread-mode #readerView { max-width: 1120px; }
+    .spread-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      position: relative;
+    }
+    .spread-grid .spread-left {
+      border-right: 2px solid #cbd5e1;
+      box-shadow: inset -14px 0 22px -12px rgba(15, 23, 42, 0.16);
+      padding-right: 1.75rem;
+    }
+    .spread-grid .spread-right {
+      box-shadow: inset 14px 0 22px -12px rgba(15, 23, 42, 0.14);
+      padding-left: 1.75rem;
+    }
+
     /* ================= ILLUSTRATED IMAGE CARDS (Cartoon Study Book Style) ================= */
     .book-illus-frame {
       background: #ffffff;
@@ -324,6 +415,9 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openJsonPasteModal()" class="duo-btn px-3 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold transition flex items-center gap-1 shadow-sm" title="Paste JSON to Add Chapter">
+          <span>📥</span><span>JSON जोड़ें</span>
+        </button>
         <button id="btnSoundGlobal" onclick="toggleSound()" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)" title="Paper Turn Sound">
           🔊 Sound
         </button>
@@ -360,6 +454,9 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <button onclick="showShelf()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold bg-white hover:bg-blue-50 transition" style="border-color:var(--border)">
           ← सभी किताबें
+        </button>
+        <button onclick="openJsonPasteModal(currentBook ? currentBook.id : null)" class="duo-btn px-3.5 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm">
+          <span>📥</span><span>इस किताब में JSON जोड़ें</span>
         </button>
       </div>
 
@@ -403,6 +500,8 @@
           </div>
           <button id="btnFontSz" onclick="toggleFontSize()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700" style="border-color:var(--border)" title="Font Size">Aa</button>
           <button id="btnPaperTheme" onclick="togglePaperTheme()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700" style="border-color:var(--border)" title="Paper Mode">🌙</button>
+          <button id="btnSpread" onclick="toggleSpreadMode()" class="hidden md:inline-flex px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700" style="border-color:var(--border)" title="2-Page Spread Mode">📖 2-Page</button>
+          <button onclick="toggleFullscreenReader()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700" style="border-color:var(--border)" title="Fullscreen">⛶</button>
           <button onclick="openPageIndexModal()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-blue-50 text-blue-700 border-blue-200" title="Page Index">📑</button>
         </div>
       </div>
@@ -550,6 +649,54 @@
             ✓ सेव करें
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= JSON PASTE / ADD CHAPTER MODAL ================= -->
+  <div id="jsonPasteModal" class="hidden fixed inset-0 z-[65] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-blue-200 overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-blue-100 flex items-center justify-between bg-blue-50/70">
+        <div>
+          <h3 class="font-extrabold text-sm sm:text-base text-slate-900">📥 3D Book में नया Chapter JSON जोड़ें</h3>
+          <p class="text-[11px] font-semibold text-slate-500">JSON पेस्ट करें या .json फ़ाइल चुनें — बिना वॉटरमार्क के 100% सेम स्टाइल में जुड़ेगा</p>
+        </div>
+        <button onclick="closeJsonPasteModal()" class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 font-extrabold hover:bg-rose-100">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-extrabold text-slate-700 mb-1">📚 किस किताब में जोड़ना है?</label>
+            <select id="jpBookSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold text-slate-800 outline-none focus:border-blue-500"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold text-slate-700 mb-1">📁 या .json फ़ाइल अपलोड करें</label>
+            <label class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold text-slate-700 cursor-pointer flex items-center justify-center gap-1.5 hover:border-blue-400 transition">
+              <span>📂</span><span>.json फ़ाइल चुनें</span>
+              <input id="jpFileInput" type="file" accept=".json,application/json,text/plain" onchange="handleBookJsonFile(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[11px] font-extrabold text-slate-700">Chapter JSON यहाँ Paste करें</label>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="copyBookJsonSample()" id="btnCopyBookSample" class="text-[11px] font-extrabold text-blue-600 hover:underline">📋 Sample Format कॉपी</button>
+              <button type="button" onclick="document.getElementById('jpTextarea').value=''" class="text-[11px] font-bold text-rose-500 hover:underline">Clear</button>
+            </div>
+          </div>
+          <textarea id="jpTextarea" rows="10" placeholder='{"num": "अध्याय 22", "title": "आपातकाल और संघ राज्य क्षेत्र", "pages": [ ... ]}' class="w-full p-3 rounded-2xl border border-slate-200 bg-slate-50 font-mono text-[11px] leading-relaxed text-slate-800 outline-none focus:border-blue-500"></textarea>
+        </div>
+
+        <div id="jpErrorBox" class="hidden text-xs font-bold p-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200"></div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-slate-200 flex items-center justify-end gap-2 bg-slate-50/70">
+        <button type="button" onclick="closeJsonPasteModal()" class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-extrabold">Cancel</button>
+        <button type="button" onclick="savePastedChapterJson()" class="duo-btn px-5 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">✅ 3D Book में जोड़ें और खोलें</button>
       </div>
     </div>
   </div>
@@ -751,6 +898,7 @@
     const STORAGE_BOOKMARKS = "gs_master_book_marks_v1";
     const STORAGE_HIGHLIGHTS = "gs_master_book_hl_v1";
     const STORAGE_SOUND = "gs_master_book_sound_v1";
+    const STORAGE_CUSTOM_CHAPTERS = "gs_master_custom_book_chapters_v1";
 
     // ================= APP STATE =================
     let activeCat = "सभी";
@@ -861,21 +1009,30 @@
     }
 
     // ================= FETCH EXTERNAL SUBJECT BOOK JSONs =================
+    function getCustomChaptersMap() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_CUSTOM_CHAPTERS) || "{}") || {}; } catch { return {}; }
+    }
+
     async function fetchBookJson(book) {
       if (bookDataCache[book.id]) return bookDataCache[book.id];
+      let remoteChapters = [];
       const candidates = [book.jsonFile, `./${book.jsonFile}`, `${book.id}.json`];
       for (const path of candidates) {
         try {
           const res = await fetch(path, { cache: "no-store" });
           if (res.ok) {
             const json = await res.json();
-            const chapters = normalizeChapters(json);
-            bookDataCache[book.id] = { chapters };
-            return bookDataCache[book.id];
+            remoteChapters = normalizeChapters(json);
+            break;
           }
         } catch {}
       }
-      bookDataCache[book.id] = { chapters: [] };
+      const customMap = getCustomChaptersMap();
+      const customList = Array.isArray(customMap[book.id])
+        ? normalizeChapters(customMap[book.id]).map(c => Object.assign({}, c, { isCustom: true }))
+        : [];
+      const merged = [...customList, ...remoteChapters];
+      bookDataCache[book.id] = { chapters: merged };
       return bookDataCache[book.id];
     }
 
@@ -1081,6 +1238,7 @@
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
+            ${ch.isCustom ? `<button type="button" onclick="event.stopPropagation(); deleteCustomChapter('${escapeHtml(book.id)}', '${escapeHtml(ch.id)}')" class="text-[10px] font-extrabold px-2 py-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 transition" title="हटाएं">🗑️</button>` : ''}
             ${ch.pageCount ? `<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">${ch.pageCount} पेजेज़</span>` : ''}
             <span class="text-blue-600 font-extrabold text-base">→</span>
           </div>
@@ -1154,6 +1312,7 @@
       let s = escapeHtml(str);
       s = s.replace(/==(.+?)==/g, '<span class="vivid-key">$1</span>');
       s = s.replace(/\*\*(.+?)\*\*/g, '<span class="vivid-bold">$1</span>');
+      s = s.replace(/(→|↳)/g, '<span class="pdf-arrow-sym">$1</span>');
       return s;
     }
 
@@ -1224,9 +1383,18 @@
       const isMarked = Boolean(bookmarks[pKey]);
 
       const runningHeader = `
-        <div class="vivid-page-banner -mx-5 sm:-mx-8 -mt-5 sm:-mt-8 mb-4 px-5 sm:px-8 pl-7 sm:pl-10 py-2.5 rounded-t-[10px_18px] flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-extrabold tracking-wide">
-          <span class="truncate text-amber-200">${escapeHtml(currentBook.title)} • ${escapeHtml(currentChapter.num)}</span>
-          <span class="shrink-0 px-2 py-0.5 rounded-md bg-white/15 text-white flex items-center gap-1">${isMarked ? '🔖 ' : ''}${escapeHtml(p.tag || `पृष्ठ ${pageIdx + 1}`)}</span>
+        <div class="pdf-top-header -mx-5 sm:-mx-8 -mt-5 sm:-mt-8 mb-4 px-4 sm:px-7 pl-6 sm:pl-9 py-2.5 rounded-t-[10px_18px] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-6 h-6 rounded-md flex items-center justify-center text-[10px] font-extrabold shrink-0" style="background:#00255b; color:#fedb00;">GS</span>
+            <div class="leading-tight min-w-0">
+              <div class="text-xs font-extrabold tracking-tight truncate" style="color:#901019;">GS MASTER</div>
+              <div class="text-[8px] font-bold tracking-wider uppercase opacity-70 truncate">LEARN | PRACTICE | ACHIEVE</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="hidden sm:inline text-[10px] font-extrabold" style="color:#00255b;">${escapeHtml(currentBook.en)} • ${escapeHtml(currentChapter.num)}</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md" style="background:#eff6ff; color:#00255b; border:1px solid #bfdbfe;">${isMarked ? '🔖 ' : ''}${escapeHtml(p.tag || `पृष्ठ ${pageIdx + 1}`)}</span>
+          </div>
         </div>`;
 
       let bodyHtml = "";
@@ -1274,6 +1442,14 @@
           if (blk.type === "heading") {
             blocksHtml += `<h3 ${hlAttr} class="${hlCls} vivid-subhead font-book-serif font-extrabold text-sm sm:text-base mt-3.5 mb-2 pb-1 px-1">${escapeHtml(blk.text)}</h3>`;
 
+          } else if (blk.type === "article") {
+            const pCls = blk.color === "navy" ? "navy" : blk.color === "blue" ? "blue" : blk.color === "ochre" ? "ochre" : "";
+            blocksHtml += `
+              <div ${hlAttr} class="${hlCls} pdf-article-row">
+                <span class="pdf-article-pill ${pCls}">${escapeHtml(blk.label || blk.article || "")}</span>
+                ${blk.title ? `<span class="pdf-article-arrow">→</span><span class="pdf-article-title">${formatRichText(blk.title)}</span>` : ''}
+              </div>`;
+
           } else if (blk.type === "image" && blk.src) {
             blocksHtml += buildImageBlockHtml(blk);
 
@@ -1285,7 +1461,7 @@
               (blk.items || []).map((it, iIdx) => {
                 const subId = `b${bIdx}_${iIdx}`;
                 const subHl = hlSet.has(subId) ? "hl-active" : "";
-                return `<li onclick="onBlockTap(event, ${pageIdx}, '${subId}')" class="hl-block ${subHl} pg-body text-xs sm:text-sm leading-relaxed font-medium flex items-start gap-2 px-2 py-1"><span class="font-extrabold mt-0.5 shrink-0" style="color:#cc0000;">▸</span><span>${formatRichText(it)}</span></li>`;
+                return `<li onclick="onBlockTap(event, ${pageIdx}, '${subId}')" class="hl-block ${subHl} pg-body text-xs sm:text-sm leading-relaxed font-semibold flex items-start gap-2 px-2 py-1"><span class="pdf-bullet-dot">•</span><span>${formatRichText(it)}</span></li>`;
               }).join("") + `</ul>`;
 
           } else if (blk.type === "cards") {
@@ -1393,25 +1569,61 @@
       }
 
       const runningFooter = `
-        <div class="pt-2.5 mt-4 border-t border-amber-900/15 flex items-center justify-between text-[10px] sm:text-[11px] font-extrabold opacity-75">
-          <span style="color:#8f0f18;">GS Master • Vivid Collector Book</span>
-          <span class="px-2 py-0.5 rounded-md" style="background:#00255b; color:#fedb00;">${pageIdx + 1} / ${currentPages.length}</span>
+        <div class="pdf-bottom-footer pt-2.5 mt-4 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-extrabold">
+          <span class="px-2.5 py-0.5 rounded-md text-white" style="background:#901019;">BY GS MASTER</span>
+          <span class="hidden sm:inline text-[9.5px] tracking-wide opacity-75" style="color:#00255b;">GS MASTER | 3D DIGITAL BOOK | HINDI NOTES</span>
+          <span class="px-2 py-0.5 rounded-md" style="background:#00255b; color:#fedb00;">${String(pageIdx + 1).padStart(2, "0")} / ${String(currentPages.length).padStart(2, "0")}</span>
         </div>`;
 
       return runningHeader + bodyHtml + runningFooter;
+    }
+
+    let spreadMode = false;
+
+    function toggleSpreadMode() {
+      spreadMode = !spreadMode;
+      document.body.classList.toggle("spread-mode", spreadMode);
+      const btn = document.getElementById("btnSpread");
+      if (btn) {
+        btn.className = spreadMode
+          ? "hidden md:inline-flex px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-blue-600 text-white border-blue-700"
+          : "hidden md:inline-flex px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700";
+      }
+      renderCurrentPage();
+    }
+
+    function toggleFullscreenReader() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen && document.exitFullscreen();
+      }
     }
 
     function renderCurrentPage() {
       stopSpeech();
       const activeEl = document.getElementById("activePage");
       const underEl = document.getElementById("underPage");
+      const isSpread = spreadMode && window.innerWidth >= 768 && currentPages.length > 1;
+      const total = currentPages.length;
 
-      activeEl.innerHTML = buildPageHtml(currentPageIdx);
+      if (isSpread) {
+        const rightIdx = currentPageIdx + 1 < total ? currentPageIdx + 1 : -1;
+        activeEl.innerHTML = `
+          <div class="spread-grid flex-1">
+            <div class="spread-left flex flex-col justify-between">${buildPageHtml(currentPageIdx)}</div>
+            <div class="spread-right flex flex-col justify-between">${rightIdx >= 0 ? buildPageHtml(rightIdx) : '<div class="flex-1 flex items-center justify-center text-xs font-extrabold text-slate-400">अध्याय समाप्त • GS MASTER</div>'}</div>
+          </div>`;
+        document.getElementById("rdPageBadge").textContent = rightIdx >= 0
+          ? `Pages ${currentPageIdx + 1}–${rightIdx + 1} / ${total}`
+          : `Page ${currentPageIdx + 1} / ${total}`;
+      } else {
+        activeEl.innerHTML = buildPageHtml(currentPageIdx);
+        document.getElementById("rdPageBadge").textContent = `Page ${currentPageIdx + 1} / ${total}`;
+      }
       underEl.innerHTML = "";
       applyPaperClasses();
 
-      const total = currentPages.length;
-      document.getElementById("rdPageBadge").textContent = `Page ${currentPageIdx + 1} / ${total}`;
       document.getElementById("rdProgressFill").style.width = `${((currentPageIdx + 1) / total) * 100}%`;
 
       document.getElementById("btnPrevPage").disabled = currentPageIdx === 0;
@@ -2076,6 +2288,180 @@
         else if (e.key === "0") resetBookZoom();
       }
     });
+
+    // ================= JSON PASTE / ADD CHAPTER MANAGER =================
+    function openJsonPasteModal(preselectBookId = null) {
+      const sel = document.getElementById("jpBookSelect");
+      sel.innerHTML = BOOKS_CATALOG.map(b => `<option value="${b.id}">${escapeHtml(b.title)} (${escapeHtml(b.en)})</option>`).join("");
+      if (preselectBookId && BOOKS_CATALOG.some(b => b.id === preselectBookId)) {
+        sel.value = preselectBookId;
+      } else if (currentBook) {
+        sel.value = currentBook.id;
+      } else {
+        sel.value = "polity";
+      }
+      document.getElementById("jpTextarea").value = "";
+      document.getElementById("jpFileInput").value = "";
+      document.getElementById("jpErrorBox").classList.add("hidden");
+      document.getElementById("jsonPasteModal").classList.remove("hidden");
+    }
+
+    function closeJsonPasteModal() {
+      document.getElementById("jsonPasteModal").classList.add("hidden");
+    }
+
+    function handleBookJsonFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("jpTextarea").value = String(reader.result || "");
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    async function copyBookJsonSample() {
+      const sample = JSON.stringify({
+        num: "अध्याय 22",
+        title: "आपातकाल और संघ राज्य क्षेत्र",
+        subtitle: "अनुच्छेद 352–360, राजभाषा व संघ राज्य क्षेत्र",
+        pages: [
+          {
+            type: "cover",
+            tag: "कवर",
+            icon: "⚖️",
+            title: "आपातकाल और संघ राज्य क्षेत्र",
+            subtitle: "Indian Polity • Digital Notes",
+            highlights: ["**राष्ट्रीय आपातकाल:** अनुच्छेद 352", "**राष्ट्रपति शासन:** अनुच्छेद 356", "**वित्तीय आपातकाल:** अनुच्छेद 360"]
+          },
+          {
+            tag: "पृष्ठ 01",
+            title: "आपातकाल (Emergency Provisions)",
+            titleColor: "navy",
+            blocks: [
+              { type: "article", label: "अनुच्छेद-352:", title: "राष्ट्रीय आपातकाल", color: "maroon" },
+              { type: "bullets", items: ["**आधार:** युद्ध, बाहरी आक्रमण या ==सशस्त्र विद्रोह== (44वाँ संशोधन, 1978)।", "**अनुमोदन:** 1 माह के भीतर संसद के विशेष बहुमत से।"] },
+              { type: "callout", title: "महत्त्वपूर्ण नोट", text: "25 जून — **संविधान हत्या दिवस**" }
+            ]
+          }
+        ]
+      }, null, 2);
+      try { await navigator.clipboard.writeText(sample); } catch {}
+      const btn = document.getElementById("btnCopyBookSample");
+      if (btn) {
+        const old = btn.textContent;
+        btn.textContent = "✅ Copied!";
+        setTimeout(() => { btn.textContent = old; }, 1600);
+      }
+    }
+
+    function extractCleanBookJson(raw) {
+      let s = String(raw || "").trim();
+      s = s.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+      const firstObj = s.indexOf("{");
+      const firstArr = s.indexOf("[");
+      let start = -1;
+      if (firstObj !== -1 && (firstArr === -1 || firstObj < firstArr)) start = firstObj;
+      else if (firstArr !== -1) start = firstArr;
+      if (start !== -1) {
+        const endChar = s[start] === "{" ? "}" : "]";
+        const end = s.lastIndexOf(endChar);
+        if (end > start) s = s.slice(start, end + 1);
+      }
+      return JSON.parse(s);
+    }
+
+    async function savePastedChapterJson() {
+      const errBox = document.getElementById("jpErrorBox");
+      errBox.classList.add("hidden");
+      const bookId = document.getElementById("jpBookSelect").value;
+      const raw = document.getElementById("jpTextarea").value.trim();
+
+      if (!raw) {
+        errBox.textContent = "कृपया Chapter JSON पेस्ट करें या .json फ़ाइल चुनें।";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      let parsed;
+      try {
+        parsed = extractCleanBookJson(raw);
+      } catch (e) {
+        errBox.textContent = "JSON फॉर्मेट सही नहीं है: " + e.message;
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      // Support single chapter object, { chapters: [...] }, or raw pages array
+      let chaptersToAdd = [];
+      if (Array.isArray(parsed)) {
+        if (parsed.length && parsed[0] && (parsed[0].pages || parsed[0].chapters)) {
+          chaptersToAdd = parsed;
+        } else if (parsed.length && parsed[0] && (parsed[0].blocks || parsed[0].type === "cover")) {
+          chaptersToAdd = [{ num: "नया अध्याय", title: "Custom Digital Notes", pages: parsed }];
+        }
+      } else if (parsed && typeof parsed === "object") {
+        if (Array.isArray(parsed.chapters)) chaptersToAdd = parsed.chapters;
+        else if (Array.isArray(parsed.pages)) chaptersToAdd = [parsed];
+      }
+
+      chaptersToAdd = chaptersToAdd.filter(ch => Array.isArray(ch.pages) && ch.pages.length > 0);
+      if (!chaptersToAdd.length) {
+        errBox.textContent = "इस JSON में वैध 'pages' डेटा नहीं मिला। कृपया सही Chapter JSON पेस्ट करें।";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const customMap = getCustomChaptersMap();
+      if (!Array.isArray(customMap[bookId])) customMap[bookId] = [];
+      const now = Date.now();
+      let firstAddedId = null;
+
+      chaptersToAdd.forEach((ch, i) => {
+        const cid = ch.id || `custom-${now}-${i}`;
+        if (!firstAddedId) firstAddedId = cid;
+        const cleanCh = {
+          id: cid,
+          num: ch.num || ch.lec || `अध्याय ${String(customMap[bookId].length + 1).padStart(2, "0")}`,
+          title: ch.title || "नया अध्याय",
+          subtitle: ch.subtitle || ch.sub || "",
+          pages: ch.pages,
+          pageCount: ch.pages.length,
+          isCustom: true
+        };
+        customMap[bookId] = customMap[bookId].filter(x => x.id !== cid);
+        customMap[bookId].unshift(cleanCh);
+      });
+
+      try {
+        localStorage.setItem(STORAGE_CUSTOM_CHAPTERS, JSON.stringify(customMap));
+      } catch (e) {
+        errBox.textContent = "Storage भर गया है — कृपया कुछ पुराने Custom Chapters हटाएं।";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      delete bookDataCache[bookId];
+      Object.keys(chapterCache).forEach(k => { if (k.startsWith(bookId + "::")) delete chapterCache[k]; });
+
+      closeJsonPasteModal();
+      await openBookToc(bookId);
+      if (firstAddedId) {
+        openChapterReader(firstAddedId);
+      }
+    }
+
+    function deleteCustomChapter(bookId, chId) {
+      if (!confirm("क्या आप इस Custom Chapter को हटाना चाहते हैं?")) return;
+      const customMap = getCustomChaptersMap();
+      if (Array.isArray(customMap[bookId])) {
+        customMap[bookId] = customMap[bookId].filter(c => c.id !== chId);
+        localStorage.setItem(STORAGE_CUSTOM_CHAPTERS, JSON.stringify(customMap));
+      }
+      delete bookDataCache[bookId];
+      delete chapterCache[`${bookId}::${chId}`];
+      openBookToc(bookId);
+    }
 
     // ================= INIT =================
     async function initBooksApp() {
