@@ -10,6 +10,102 @@
       "subtitle": "Arrow-Flowchart स्टाइल में प्रथम महिला, प्रथम पुरुष, भारत में प्रथम अन्य एवं विश्व में प्रथम + क्विज़",
       "pageCount": 7,
       "file": "data/books/static_gk/ch1.json"
+    },
+    {
+      "id": "sgk-ch2-highest-longest-largest",
+      "num": "अध्याय 02",
+      "title": "भारत एवं विश्व में सबसे बड़ा, लंबा व ऊँचा",
+      "subtitle": "Arrow-Flowchart स्टाइल में भारत के 39 सुपरलेटिव्स, विश्व के 44 सुपरलेटिव्स (महाद्वीप, झीलें, नदियाँ, पर्वत, इमारतें) + प्रैक्टिस क्विज़",
+      "pageCount": 6,
+      "file": "data/books/static_gk/ch2.json"
+    },
+    {
+      "id": "sgk-ch3-international-orgs",
+      "num": "अध्याय 03",
+      "title": "अंतर्राष्ट्रीय संगठन (International Organisations)",
+      "subtitle": "संयुक्त राष्ट्र (UN, UNSC, ICJ), WTO, ADB, NDB, OPEC, SAARC, BIMSTEC, BRICS, ASEAN, G-7, G-20, EU, NATO, SCO + क्विज़",
+      "pageCount": 6,
+      "file": "data/books/static_gk/ch3.json"
+    },
+    {
+      "id": "sgk-ch4-national-symbols",
+      "num": "अध्याय 04",
+      "title": "राष्ट्रीय प्रतीक एवं राष्ट्रीय पर्व (National Symbols)",
+      "subtitle": "राष्ट्रीय चिह्न, राष्ट्रगान, राष्ट्रगीत (2026 गाइडलाइन सहित), पंचांग, ध्वज, वैज्ञानिक नाम एवं 14 प्रैक्टिस प्रश्न",
+      "pageCount": 5,
+      "file": "data/books/static_gk/ch4.json"
+    },
+    {
+      "id": "sgk-ch5-awards",
+      "num": "अध्याय 05",
+      "title": "प्रमुख पुरस्कार एवं सम्मान (Major Awards & Honours)",
+      "subtitle": "वीरता पुरस्कार, नोबेल पुरस्कार (+ 9 भारतीय), ऑस्कर, रेमन मैग्सेसे, भारत रत्न (53), पद्म पुरस्कार (2026 सहित), ज्ञानपीठ व 20 पुरस्कार क्षेत्र + क्विज़",
+      "pageCount": 5,
+      "file": "data/books/static_gk/ch5.json"
+    },
+    {
+      "id": "sgk-ch6-books-authors",
+      "num": "अध्याय 06",
+      "title": "प्रसिद्ध पुस्तकें एवं लेखक (Books & Authors)",
+      "subtitle": "प्राचीन भारत के 22 प्रमुख ग्रंथ, मध्यकालीन भारत की 15 पुस्तकें एवं स्वतंत्रता आंदोलन के पत्र-पत्रिकाएँ व किताबें",
+      "pageCount": 4,
+      "file": "data/books/static_gk/ch6.json"
+    },
+    {
+      "id": "sgk-ch7-slogans-titles-wars",
+      "num": "अध्याय 07",
+      "title": "प्रसिद्ध नारे, उपनाम, उपाधियाँ एवं ऐतिहासिक युद्ध",
+      "subtitle": "23 प्रसिद्ध नारे, 24 उपनाम, 15 उपाधियाँ, 1191 से 1999 तक के 21 ऐतिहासिक युद्ध + प्रैक्टिस क्विज़",
+      "pageCount": 5,
+      "file": "data/books/static_gk/ch7.json"
+    },
+    {
+      "id": "sgk-ch8-geo-nicknames-capitals",
+      "num": "अध्याय 08",
+      "title": "भौगोलिक उपनाम एवं देश–राजधानी–मुद्रा",
+      "subtitle": "विश्व के 33 भौगोलिक उपनाम, 72 देशों की राजधानी व मुद्रा (2026 अपडेट सहित), दक्षिण अफ्रीका की 3 राजधानियाँ + 10 प्रैक्टिस प्रश्न",
+      "pageCount": 5,
+      "file": "data/books/static_gk/ch8.json"
+    },
+    {
+      "id": "sgk-ch9-days-memorials",
+      "num": "अध्याय 09",
+      "title": "महत्वपूर्ण दिवस एवं प्रमुख समाधि स्थल",
+      "subtitle": "जनवरी से दिसंबर तक के 29 प्रमुख राष्ट्रीय व अंतर्राष्ट्रीय दिवस, 12 प्रमुख समाधि स्थल + प्रैक्टिस क्विज़",
+      "pageCount": 4,
+      "file": "data/books/static_gk/ch9.json"
+    },
+    {
+      "id": "sgk-ch10-tourism-unesco",
+      "num": "अध्याय 10",
+      "title": "पर्यटन स्थल, मंदिर, पर्वतीय नगर व UNESCO धरोहर स्थल",
+      "subtitle": "28 प्रमुख ऐतिहासिक इमारतें व निर्माणकर्ता, मंदिर, पर्वतीय नगर, सभी 45 UNESCO विश्व धरोहर स्थल (जुलाई 2026 अपडेट) + क्विज़",
+      "pageCount": 5,
+      "file": "data/books/static_gk/ch10.json"
+    },
+    {
+      "id": "sgk-ch11-dance-instruments",
+      "num": "अध्याय 11",
+      "title": "शास्त्रीय एवं लोक नृत्य तथा प्रमुख वाद्ययंत्र",
+      "subtitle": "सभी 8 शास्त्रीय नृत्य, प्रमुख कलाकार, 5 वाद्ययंत्र व वादक, 16 राज्यों के लोक नृत्य + 6 प्रैक्टिस प्रश्न",
+      "pageCount": 4,
+      "file": "data/books/static_gk/ch11.json"
+    },
+    {
+      "id": "sgk-ch12-arts-tribes-fairs",
+      "num": "अध्याय 12",
+      "title": "पारंपरिक कलाएँ, भारत की जनजातियाँ एवं प्रमुख मेले",
+      "subtitle": "15 पारंपरिक कलाएँ, 22+ प्रमुख जनजातियाँ (+ 3 खास प्रश्न), भारत के 9 प्रमुख मेले व महोत्सव + 6 प्रैक्टिस प्रश्न",
+      "pageCount": 5,
+      "file": "data/books/static_gk/ch12.json"
+    },
+    {
+      "id": "sgk-ch13-defense-sports",
+      "num": "अध्याय 13",
+      "title": "भारत की प्रतिरक्षा एवं खेल-कूद (Defense & Sports)",
+      "subtitle": "थल/नौ/वायु सेना कमांड्स, 9 अर्धसैनिक बल व नारे, राष्ट्रीय उद्यान झलक, प्रमुख खिलाड़ी, 22 खेलों में खिलाड़ियों की संख्या, ट्रॉफी/कप + 6 प्रैक्टिस प्रश्न",
+      "pageCount": 5,
+      "file": "data/books/static_gk/ch13.json"
     }
   ]
 }
