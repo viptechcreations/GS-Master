@@ -326,7 +326,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
           <h2 id="sectionHeading" class="font-extrabold text-base sm:text-lg leading-tight">📖 Class Notes (Line-by-Line)</h2>
-          <p id="sectionSubheading" class="text-xs font-semibold mt-0.5" style="color:var(--muted)">हर लेक्चर की सम्पूर्ण थ्योरी, क्लियर मॉक टेस्ट व रिवीज़न की</p>
+          <p id="sectionSubheading" class="text-xs font-semibold mt-0.5" style="color:var(--muted)">हर लेक्चर का क्लियर मॉक टेस्ट, डायरेक्ट PDF व रिवीज़न की</p>
         </div>
 
         <div id="searchBarWrap" class="relative sm:w-72 shrink-0">
@@ -504,30 +504,6 @@
           </div>
         </div>
         <div id="resReviewList" class="space-y-3"></div>
-      </div>
-    </section>
-
-    <!-- ================= CONSOLIDATED LECTURE THEORY VIEW ================= -->
-    <section id="theoryView" class="hidden view-panel max-w-4xl mx-auto">
-      <div class="app-card rounded-3xl p-4 sm:p-6 mb-4 shadow-sm border-2 border-indigo-500/25">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <button onclick="goHome()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold shrink-0 hover:border-indigo-400 transition" style="border-color:var(--border); background:var(--surface-2)">← वापस</button>
-            <div class="min-w-0">
-              <span id="thBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">Lecture Theory</span>
-              <h2 id="thTitle" class="font-extrabold text-base sm:text-lg leading-tight mt-0.5 truncate">सम्पूर्ण थ्योरी</h2>
-            </div>
-          </div>
-          <button id="thStartMockBtn" onclick="startMockFromTheory()" class="duo-btn btn-shimmer px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold flex items-center gap-1.5 shrink-0">
-            <span>▶</span><span>Start Mock Test</span>
-          </button>
-        </div>
-      </div>
-      <div id="thContent" class="space-y-4"></div>
-      <div class="mt-5 flex justify-center">
-        <button onclick="startMockFromTheory()" class="duo-btn btn-shimmer px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-md">
-          <span>▶</span><span>थ्योरी पढ़ ली? अब Mock Test दें</span>
-        </button>
       </div>
     </section>
 
@@ -848,7 +824,6 @@
               <option value="feedback">⭐ Feedback / Rating</option>
               <option value="test_complete">🏆 Test Completed</option>
               <option value="test_start">▶ Test Started</option>
-              <option value="theory">📘 Lecture Theory</option>
               <option value="key">📖 Revision Key</option>
               <option value="book">📚 3D Books</option>
               <option value="module">🧠 Modules</option>
@@ -898,6 +873,48 @@
           </div>
         </div>
 
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INLINE PDF.JS VIEWER MODAL ================= -->
+  <div id="pdfViewerModal" class="hidden fixed inset-0 z-[68] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="app-card modal-pop rounded-3xl max-w-4xl w-full h-[92vh] flex flex-col shadow-2xl border-2 border-indigo-500/35 overflow-hidden">
+      <!-- Top Bar -->
+      <div class="px-4 py-3 border-b flex flex-wrap items-center justify-between gap-2" style="border-color:var(--border); background:var(--surface-2)">
+        <div class="min-w-0 flex-1">
+          <div class="text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">📄 PYQ Class PDF</div>
+          <h3 id="pdfModalTitle" class="font-extrabold text-xs sm:text-sm truncate">PDF Viewer</h3>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="pdfChangeZoom(-0.15)" class="w-8 h-8 rounded-xl border text-xs font-extrabold hover:border-indigo-400" style="border-color:var(--border); background:var(--surface)" title="Zoom Out">➖</button>
+          <span id="pdfZoomLabel" class="font-mono-num text-[11px] font-extrabold px-1.5">100%</span>
+          <button type="button" onclick="pdfChangeZoom(0.15)" class="w-8 h-8 rounded-xl border text-xs font-extrabold hover:border-indigo-400" style="border-color:var(--border); background:var(--surface)" title="Zoom In">➕</button>
+          <a id="pdfExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-[11px] font-extrabold hover:bg-indigo-100">↗ Open</a>
+          <button type="button" onclick="closePdfViewer()" class="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 font-extrabold hover:bg-rose-100">✕</button>
+        </div>
+      </div>
+
+      <!-- Canvas Area -->
+      <div id="pdfCanvasWrap" class="flex-1 overflow-auto p-3 sm:p-5 flex flex-col items-center justify-start bg-slate-100 dark:bg-slate-900/80">
+        <div id="pdfLoadingMsg" class="my-auto text-center space-y-2 py-10">
+          <div class="text-3xl">📄</div>
+          <div class="text-xs font-extrabold" style="color:var(--muted)">PDF लोड हो रहा है...</div>
+        </div>
+        <div id="pdfErrorBox" class="hidden my-auto max-w-sm text-center p-5 rounded-2xl app-card space-y-2">
+          <div class="text-3xl">⚠️</div>
+          <div class="font-extrabold text-sm">PDF लोड नहीं हो सका</div>
+          <p id="pdfErrorText" class="text-xs font-medium" style="color:var(--muted)"></p>
+          <a id="pdfFallbackBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-extrabold">↗ Direct Open / Download</a>
+        </div>
+        <canvas id="pdfRenderCanvas" class="hidden rounded-xl shadow-lg bg-white max-w-full h-auto"></canvas>
+      </div>
+
+      <!-- Bottom Page Navigation -->
+      <div class="px-4 py-2.5 border-t flex items-center justify-between gap-2" style="border-color:var(--border); background:var(--surface)">
+        <button id="pdfPrevBtn" type="button" onclick="pdfNavPage(-1)" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold disabled:opacity-40" style="border-color:var(--border); background:var(--surface-2)">← पिछला पेज</button>
+        <span id="pdfPageInfo" class="font-mono-num text-xs font-extrabold text-indigo-600 dark:text-indigo-400">Page 1 / 1</span>
+        <button id="pdfNextBtn" type="button" onclick="pdfNavPage(1)" class="duo-btn px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold disabled:opacity-40">अगला पेज →</button>
       </div>
     </div>
   </div>
@@ -1034,7 +1051,7 @@
     ];
 
     const TAB_META = {
-      notes: { title: "📖 Class Notes (Line-by-Line)", sub: "हर लेक्चर की सम्पूर्ण थ्योरी, क्लियर मॉक टेस्ट व रिवीज़न की" },
+      notes: { title: "📖 Class Notes (Line-by-Line)", sub: "हर लेक्चर का क्लियर मॉक टेस्ट, डायरेक्ट PDF व रिवीज़न की" },
       pyq:   { title: "🏛️ Exam PYQs (SSC & CDS)",      sub: "पिछले वर्षों के महत्वपूर्ण प्रश्नों का विषयवार अभ्यास" },
       ai:    { title: "⚡ AI New Pattern Tests",       sub: "कथन-निष्कर्ष, मिलान और नए ट्रेंड आधारित प्रश्न" },
       vault: { title: "🛡️ Mistake Vault",              sub: "गलत हुए प्रश्नों का ऑटो-सेव संग्रह — कमजोर टॉपिक्स पक्के करें" }
@@ -1070,8 +1087,7 @@
     let activeQuiz = { title: "", mode: "practice", isVault: false, questions: [], answers: [], review: [], idx: 0, timer: 0, timerId: null };
     let reviewFilter = "all";
 
-    // Theory View State
-    let activeTheoryRef = null;
+    
 
     function escapeHtml(str) {
       return String(str || "")
@@ -1161,7 +1177,7 @@
 
     // ================= NAVIGATION & DATA LOADING =================
     function setVisibleView(viewId) {
-      ["homeView", "quizView", "resultView", "theoryView", "keyView"].forEach(id => {
+      ["homeView", "quizView", "resultView", "keyView"].forEach(id => {
         document.getElementById(id).classList.toggle("hidden", id !== viewId);
       });
       // Hide bottom nav & feedback widget during active study/test views
@@ -1347,6 +1363,7 @@
           title: t.title || t.name || `Topic ${idx + 1}`,
           subtitle: t.subtitle || t.sub || t.description || "",
           file: t.file || "",
+          pdf: t.pdf || "",
           questions: normQs,
           theory: Array.isArray(t.theory) ? t.theory : [],
           subTopics,
@@ -1394,8 +1411,9 @@
       if (!normQs.length) return null;
 
       topic.questions = normQs;
-      if (rawJson && !Array.isArray(rawJson) && Array.isArray(rawJson.theory)) {
-        topic.theory = rawJson.theory;
+      if (rawJson && !Array.isArray(rawJson)) {
+        if (Array.isArray(rawJson.theory)) topic.theory = rawJson.theory;
+        if (rawJson.pdf && !topic.pdf) topic.pdf = rawJson.pdf;
       }
       topic.subTopics = buildSubTopics(topic.id, normQs);
       topic.questionCount = normQs.length;
@@ -1463,12 +1481,10 @@
                     <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="duo-btn px-3.5 py-2 rounded-xl bg-purple-600 border-purple-800 text-white text-xs font-extrabold flex items-center gap-1">
                       <span>🔥</span><span>Full Lec Test (${parent.questions.length})</span>
                     </button>
-                    <button onclick="openLectureTheory('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
-                      📘 Full Theory
-                    </button>
                     <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
                       📖 Full Key
                     </button>
+                    ${parent.pdf ? `<button onclick="openPdfViewer('${escapeHtml(parent.pdf)}', '${escapeHtml(parent.lec + ' — ' + parent.title)}')" class="duo-btn px-3 py-2 rounded-xl bg-amber-500 border-amber-700 text-white text-xs font-extrabold flex items-center gap-1"><span>📄</span><span>View PDF</span></button>` : ''}
                   </div>
                 </div>
               </div>`;
@@ -1499,13 +1515,11 @@
                       <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="duo-btn btn-shimmer w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
                         <span>▶</span><span>Start Test</span>
                       </button>
-                      <div class="grid grid-cols-2 gap-2">
-                        <button onclick="openLectureTheory('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
-                          📘 Theory
-                        </button>
+                      <div class="grid ${parent.pdf ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
                         <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
-                          📖 Key
+                          📖 Revision Key
                         </button>
+                        ${parent.pdf ? `<button onclick="openPdfViewer('${escapeHtml(parent.pdf)}', '${escapeHtml(parent.lec + ' — ' + parent.title)}')" class="py-2 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/40 text-xs font-extrabold hover:bg-amber-100 transition">📄 View PDF</button>` : ''}
                       </div>
                     </div>
                   </div>`;
@@ -1576,11 +1590,12 @@
                   </button>
                   <div class="grid grid-cols-2 gap-2">
                     <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
-                      ⚡ Full Test (${totalQs})
+                      ⚡ Full Mock (${totalQs})
                     </button>
-                    <button onclick="openLectureTheory('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
-                      📘 Full Theory
-                    </button>
+                    ${t.pdf
+                      ? `<button onclick="openPdfViewer('${escapeHtml(t.pdf)}', '${escapeHtml(t.lec + ' — ' + t.title)}')" class="py-2 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/40 text-xs font-extrabold hover:bg-amber-100 transition">📄 View PDF</button>`
+                      : `<button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">📖 Full Key</button>`
+                    }
                   </div>
                 </div>
               </div>`;
@@ -1604,13 +1619,11 @@
                 <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="duo-btn btn-shimmer w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
                   <span>▶</span><span>Start Test</span>
                 </button>
-                <div class="grid grid-cols-2 gap-2">
-                  <button onclick="openLectureTheory('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
-                    📘 Theory
-                  </button>
+                <div class="grid ${t.pdf ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
                   <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
-                    📖 Key
+                    📖 Revision Key
                   </button>
+                  ${t.pdf ? `<button onclick="openPdfViewer('${escapeHtml(t.pdf)}', '${escapeHtml(t.lec + ' — ' + t.title)}')" class="py-2 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/40 text-xs font-extrabold hover:bg-amber-100 transition">📄 View PDF</button>` : ''}
                 </div>
               </div>
             </div>`;
@@ -2041,72 +2054,6 @@
     function retryWrongFromResult() {
       const wrongQs = activeQuiz.questions.filter((q, i) => activeQuiz.answers[i] !== q.ans);
       if (wrongQs.length) launchQuiz(activeQuiz.title + " (Wrong Only)", wrongQs, "practice", activeQuiz.isVault);
-    }
-
-    // ================= CONSOLIDATED LECTURE THEORY VIEW =================
-    async function openLectureTheory(tab, subject, id, subId = null) {
-      const topic = await findTopic(tab, subject, id, subId);
-      if (!topic) return;
-      activeTheoryRef = { tab, subject, id, subId };
-
-      document.getElementById("thBadge").textContent = `${topic.lec} • सम्पूर्ण थ्योरी (One-Place Notes)`;
-      document.getElementById("thTitle").textContent = topic.title;
-
-      const thWrap = document.getElementById("thContent");
-      const theorySections = Array.isArray(topic.theory) && topic.theory.length ? topic.theory : null;
-
-      if (theorySections) {
-        thWrap.innerHTML = theorySections.map((sec, idx) => `
-          <div class="app-card card-lift rounded-2xl p-5 shadow-sm">
-            <div class="flex items-center gap-2.5 mb-3 pb-2 border-b" style="border-color:var(--border)">
-              <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">${String(idx + 1).padStart(2, "0")}</span>
-              <h3 class="font-extrabold text-sm sm:text-base leading-snug">${escapeHtml(sec.heading || sec.title)}</h3>
-            </div>
-            <ul class="space-y-2 text-xs sm:text-sm leading-relaxed font-medium">
-              ${(sec.points || []).map(pt => `<li class="flex items-start gap-2"><span class="text-indigo-600 dark:text-indigo-400 font-extrabold mt-0.5">▸</span><span>${escapeHtml(pt)}</span></li>`).join("")}
-            </ul>
-            ${sec.trick ? `<div class="mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-500/15 border-l-4 border-amber-500 text-amber-950 dark:text-amber-200 text-xs font-extrabold">💡 ट्रिक / खास नोट: ${escapeHtml(sec.trick)}</div>` : ''}
-          </div>
-        `).join("");
-      } else {
-        // Auto-build clean consolidated theory from questions if JSON has no separate theory array
-        const grouped = {};
-        const order = [];
-        topic.questions.forEach(q => {
-          const secName = q.section || "प्रमुख परीक्षा बिंदु (Key Concepts)";
-          if (!grouped[secName]) { grouped[secName] = []; order.push(secName); }
-          grouped[secName].push(q);
-        });
-
-        thWrap.innerHTML = order.map((secName, idx) => `
-          <div class="app-card card-lift rounded-2xl p-5 shadow-sm">
-            <div class="flex items-center gap-2.5 mb-3 pb-2 border-b" style="border-color:var(--border)">
-              <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">${String(idx + 1).padStart(2, "0")}</span>
-              <h3 class="font-extrabold text-sm sm:text-base leading-snug">${escapeHtml(secName)}</h3>
-            </div>
-            <ul class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
-              ${grouped[secName].map(q => `
-                <li class="flex items-start gap-2">
-                  <span class="text-indigo-600 dark:text-indigo-400 font-extrabold mt-0.5">▸</span>
-                  <div>
-                    <span class="font-extrabold text-slate-900 dark:text-white">${escapeHtml(q.options[q.ans])}</span>
-                    ${q.exp ? ` — <span class="font-medium" style="color:var(--muted)">${escapeHtml(q.exp)}</span>` : ''}
-                    ${q.note ? `<div class="mt-1 text-[11px] font-extrabold text-amber-800 dark:text-amber-300">📌 ${escapeHtml(q.note)}</div>` : ''}
-                  </div>
-                </li>`).join("")}
-            </ul>
-          </div>
-        `).join("");
-      }
-
-      setVisibleView("theoryView");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      trackActivity("theory", `Theory पढ़ी: ${topic.lec} — ${topic.title}`);
-    }
-
-    function startMockFromTheory() {
-      if (!activeTheoryRef) return;
-      openTopicModal(activeTheoryRef.tab, activeTheoryRef.subject, activeTheoryRef.id, activeTheoryRef.subId);
     }
 
     // ================= LINE-BY-LINE REVISION KEY =================
@@ -3062,6 +3009,117 @@
         try { await fetch(`${fbUrl}/gs_master_tracker.json`, { method: "DELETE" }); } catch {}
       }
       refreshAdminTracker();
+    }
+
+    // ================= INLINE PDF.JS VIEWER (GitHub Hosted PDFs) =================
+    let pdfDoc = null;
+    let pdfPageNum = 1;
+    let pdfScale = 1.15;
+    let pdfRendering = false;
+    let pdfJsLoaded = false;
+
+    function ensurePdfJsLoaded() {
+      if (pdfJsLoaded && window.pdfjsLib) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const sc = document.createElement("script");
+        sc.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+        sc.onload = () => {
+          if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+            pdfJsLoaded = true;
+            resolve();
+          } else {
+            reject(new Error("PDF.js load failed"));
+          }
+        };
+        sc.onerror = () => reject(new Error("PDF.js network error"));
+        document.head.appendChild(sc);
+      });
+    }
+
+    async function openPdfViewer(pdfUrl, title = "PDF Notes") {
+      const modal = document.getElementById("pdfViewerModal");
+      const titleEl = document.getElementById("pdfModalTitle");
+      const extLink = document.getElementById("pdfExternalLink");
+      const fbBtn = document.getElementById("pdfFallbackBtn");
+      const loadingEl = document.getElementById("pdfLoadingMsg");
+      const errBox = document.getElementById("pdfErrorBox");
+      const errText = document.getElementById("pdfErrorText");
+      const canvas = document.getElementById("pdfRenderCanvas");
+
+      titleEl.textContent = title;
+      extLink.href = pdfUrl;
+      fbBtn.href = pdfUrl;
+      loadingEl.classList.remove("hidden");
+      errBox.classList.add("hidden");
+      canvas.classList.add("hidden");
+      modal.classList.remove("hidden");
+
+      pdfDoc = null;
+      pdfPageNum = 1;
+      pdfScale = window.innerWidth < 640 ? 1.0 : 1.25;
+      document.getElementById("pdfZoomLabel").textContent = Math.round(pdfScale * 100) + "%";
+      document.getElementById("pdfPageInfo").textContent = "Loading...";
+
+      trackActivity("pdf", `PDF खोला: ${title}`);
+
+      try {
+        await ensurePdfJsLoaded();
+        const loadingTask = window.pdfjsLib.getDocument(pdfUrl);
+        pdfDoc = await loadingTask.promise;
+        loadingEl.classList.add("hidden");
+        canvas.classList.remove("hidden");
+        renderPdfPage(1);
+      } catch (e) {
+        loadingEl.classList.add("hidden");
+        errText.textContent = `फ़ाइल "${pdfUrl}" सीधे लोड नहीं हो सकी। कृपया चेक करें कि यह PDF आपके GitHub रेपो में अपलोड है, या नीचे से Direct Open करें।`;
+        errBox.classList.remove("hidden");
+        document.getElementById("pdfPageInfo").textContent = "—";
+      }
+    }
+
+    async function renderPdfPage(num) {
+      if (!pdfDoc || pdfRendering) return;
+      pdfRendering = true;
+      pdfPageNum = Math.max(1, Math.min(pdfDoc.numPages, num));
+
+      try {
+        const page = await pdfDoc.getPage(pdfPageNum);
+        const viewport = page.getViewport({ scale: pdfScale });
+        const canvas = document.getElementById("pdfRenderCanvas");
+        const ctx = canvas.getContext("2d");
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(viewport.width * dpr);
+        canvas.height = Math.floor(viewport.height * dpr);
+        canvas.style.width = Math.floor(viewport.width) + "px";
+        canvas.style.height = Math.floor(viewport.height) + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        document.getElementById("pdfPageInfo").textContent = `Page ${pdfPageNum} / ${pdfDoc.numPages}`;
+        document.getElementById("pdfPrevBtn").disabled = pdfPageNum <= 1;
+        document.getElementById("pdfNextBtn").disabled = pdfPageNum >= pdfDoc.numPages;
+        document.getElementById("pdfCanvasWrap").scrollTop = 0;
+      } catch {}
+      pdfRendering = false;
+    }
+
+    function pdfNavPage(delta) {
+      if (!pdfDoc) return;
+      const target = pdfPageNum + delta;
+      if (target >= 1 && target <= pdfDoc.numPages) renderPdfPage(target);
+    }
+
+    function pdfChangeZoom(delta) {
+      if (!pdfDoc) return;
+      pdfScale = Math.max(0.65, Math.min(2.2, Number((pdfScale + delta).toFixed(2))));
+      document.getElementById("pdfZoomLabel").textContent = Math.round(pdfScale * 100) + "%";
+      renderPdfPage(pdfPageNum);
+    }
+
+    function closePdfViewer() {
+      document.getElementById("pdfViewerModal").classList.add("hidden");
+      pdfDoc = null;
     }
 
     // ================= SERVICE WORKER REGISTRATION =================
