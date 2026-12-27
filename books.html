@@ -39,9 +39,9 @@
       font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
       background-color: #f8fafc;
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(79, 70, 229, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 88% 18%, rgba(124, 58, 237, 0.08) 0%, transparent 42%),
-        radial-gradient(circle at 50% 92%, rgba(99, 102, 241, 0.07) 0%, transparent 45%);
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.09) 0px, transparent 45%),
+        radial-gradient(at 100% 10%, rgba(124, 58, 237, 0.08) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(79, 70, 229, 0.06) 0px, transparent 50%);
       background-attachment: fixed;
       color: var(--text);
       -webkit-tap-highlight-color: transparent;
@@ -402,12 +402,91 @@
     .book-illus-img:hover {
       transform: scale(1.02);
     }
+
+    /* ================= MATH MASTER EXACT ANIMATIONS & EFFECTS ================= */
+    :root {
+      --indigo-main: #4f46e5;
+      --purple-main: #7c3aed;
+    }
+    .view-panel { animation: viewEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .stagger-1 { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+    .stagger-2 { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+    .stagger-3 { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.19s both; }
+    .stagger-4 { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-pop { animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .mentor-ring {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed, #a855f7, #6366f1);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .float-slow { animation: floatSlow 4.2s ease-in-out infinite; }
+    .float-delay { animation: floatSlow 5.2s ease-in-out 1.2s infinite; }
+    @keyframes gradShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .animated-gradient {
+      background-size: 200% 200%;
+      animation: gradShift 6s ease infinite;
+    }
+    .btn-shimmer { position: relative; overflow: hidden; }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      animation: shimmerSweep 3.2s infinite;
+    }
+    @keyframes shimmerSweep {
+      0%, 60% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    html.dark .glass-header {
+      background: rgba(15, 23, 42, 0.85);
+    }
+    .card-lift {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -10px rgba(79, 70, 229, 0.16);
+    }
+    .card-lift:active { transform: translateY(0) scale(0.99); }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spin-icon { animation: spinSlow 0.65s linear infinite; }
+    @keyframes pulseUrgent {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(225, 29, 72, 0); }
+    }
+    .timer-urgent { animation: pulseUrgent 1s infinite; }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- ================= STICKY HEADER ================= -->
-  <header class="sticky top-0 z-30 surface-card border-x-0 border-t-0 shadow-sm backdrop-blur-md bg-white/95">
+  <header class="sticky top-0 z-30 surface-card glass-header border-x-0 border-t-0 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <a href="index.html" class="px-3 py-2 rounded-xl text-xs font-extrabold border transition hover:bg-indigo-50 flex items-center gap-1 shrink-0" style="border-color:var(--border); background:var(--surface-2)">
@@ -422,7 +501,7 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="openJsonPasteModal()" class="duo-btn px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold transition flex items-center gap-1 shadow-sm hover:opacity-95" title="Paste JSON to Add Chapter">
+        <button onclick="openJsonPasteModal()" class="duo-btn btn-shimmer px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold transition flex items-center gap-1 shadow-sm hover:opacity-95" title="Paste JSON to Add Chapter">
           <span>📥</span><span>JSON जोड़ें</span>
         </button>
         <button id="btnSoundGlobal" onclick="toggleSound()" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)" title="Paper Turn Sound">
@@ -435,7 +514,7 @@
   <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1">
 
     <!-- ================= VIEW 1: 10-BOOK COLLECTOR HARDCOVER SHELF ================= -->
-    <section id="shelfView">
+    <section id="shelfView" class="view-panel">
       <!-- Category Filter + Search -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
         <div id="catPills" class="flex gap-2 overflow-x-auto hide-scrollbar pb-0.5"></div>
@@ -457,7 +536,7 @@
     </section>
 
     <!-- ================= VIEW 2: BOOK TABLE OF CONTENTS (CHAPTER LIST) ================= -->
-    <section id="tocView" class="hidden max-w-4xl mx-auto">
+    <section id="tocView" class="hidden view-panel max-w-4xl mx-auto">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <button onclick="showShelf()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold bg-white hover:bg-indigo-50 transition" style="border-color:var(--border)">
           ← सभी किताबें
@@ -481,7 +560,7 @@
     </section>
 
     <!-- ================= VIEW 3: 3D HAND-DRAG REAL BOOK READER ================= -->
-    <section id="readerView" class="hidden max-w-3xl mx-auto">
+    <section id="readerView" class="hidden view-panel max-w-3xl mx-auto">
 
       <!-- Reader Top Controls Bar -->
       <div class="surface-card rounded-2xl p-2.5 sm:p-3 mb-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
@@ -569,7 +648,7 @@
 
   <!-- ================= PAGE INDEX MODAL ================= -->
   <div id="pageIndexModal" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full max-h-[82vh] flex flex-col shadow-2xl border-2 border-indigo-200 overflow-hidden">
+    <div class="bg-white modal-pop rounded-3xl max-w-md w-full max-h-[82vh] flex flex-col shadow-2xl border-2 border-indigo-200 overflow-hidden">
       <div class="px-5 py-3.5 border-b border-indigo-100 flex items-center justify-between bg-indigo-50/60">
         <h3 class="font-extrabold text-sm sm:text-base text-slate-900">📑 पेज इंडेक्स व बुकमार्क</h3>
         <button onclick="closePageIndexModal()" class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 font-extrabold hover:bg-rose-100">✕</button>
@@ -580,7 +659,7 @@
 
   <!-- ================= MALE VOICE & ELEVENLABS STUDIO MODAL ================= -->
   <div id="voiceModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full max-h-[88vh] flex flex-col shadow-2xl border-2 border-indigo-200 overflow-hidden">
+    <div class="bg-white modal-pop rounded-3xl max-w-md w-full max-h-[88vh] flex flex-col shadow-2xl border-2 border-indigo-200 overflow-hidden">
       <div class="px-5 py-3.5 border-b border-indigo-100 flex items-center justify-between bg-indigo-50/60">
         <div>
           <h3 class="font-extrabold text-sm sm:text-base text-slate-900">🎙️ Male Voice Settings</h3>
@@ -663,7 +742,7 @@
 
   <!-- ================= JSON PASTE / ADD CHAPTER MODAL ================= -->
   <div id="jsonPasteModal" class="hidden fixed inset-0 z-[65] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-indigo-200 overflow-hidden">
+    <div class="bg-white modal-pop rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-indigo-200 overflow-hidden">
       <div class="px-5 py-3.5 border-b border-indigo-100 flex items-center justify-between bg-indigo-50/70">
         <div>
           <h3 class="font-extrabold text-sm sm:text-base text-slate-900">📥 3D Book में नया Chapter JSON जोड़ें</h3>
@@ -1233,7 +1312,7 @@
       }
 
       document.getElementById("tocChapterList").innerHTML = chapters.map((ch, idx) => `
-        <div onclick="openChapterReader('${escapeHtml(ch.id)}')" class="surface-card rounded-2xl p-4 sm:p-5 shadow-sm hover:border-indigo-400 hover:shadow-md transition cursor-pointer flex items-center justify-between gap-3">
+        <div onclick="openChapterReader('${escapeHtml(ch.id)}')" class="surface-card card-lift rounded-2xl p-4 sm:p-5 shadow-sm hover:border-indigo-400 cursor-pointer flex items-center justify-between gap-3">
           <div class="flex items-center gap-3.5 min-w-0">
             <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
               ${String(idx + 1).padStart(2, "0")}
