@@ -7,7 +7,7 @@
 
   <!-- PWA Meta & Icons -->
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#2563eb" />
+  <meta name="theme-color" content="#4f46e5" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="GS Master" />
@@ -21,21 +21,28 @@
 
   <style>
     :root {
-      --bg: #ffffff;
+      --bg: #f8fafc;
       --surface: #ffffff;
       --surface-2: #f8fafc;
       --text: #0f172a;
       --muted: #475569;
-      --border: #e2e8f0;
-      --gold: #eab308;
-      --gold-light: #fef08a;
+      --border: rgba(226, 232, 240, 0.9);
+      --primary: #4f46e5;
+      --primary-end: #7c3aed;
+      --gold: #f59e0b;
+      --gold-light: #fef3c7;
       --paper: #ffffff;
       --paper-edge: #e2e8f0;
     }
 
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-      background: var(--bg);
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(79, 70, 229, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(124, 58, 237, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(99, 102, 241, 0.07) 0%, transparent 45%);
+      background-attachment: fixed;
       color: var(--text);
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
@@ -403,11 +410,11 @@
   <header class="sticky top-0 z-30 surface-card border-x-0 border-t-0 shadow-sm backdrop-blur-md bg-white/95">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        <a href="index.html" class="px-3 py-2 rounded-xl text-xs font-extrabold border transition hover:bg-blue-50 flex items-center gap-1 shrink-0" style="border-color:var(--border); background:var(--surface-2)">
+        <a href="index.html" class="px-3 py-2 rounded-xl text-xs font-extrabold border transition hover:bg-indigo-50 flex items-center gap-1 shrink-0" style="border-color:var(--border); background:var(--surface-2)">
           ← GS Master
         </a>
         <div class="min-w-0">
-          <h1 class="font-extrabold text-base sm:text-lg leading-tight tracking-tight text-blue-600 truncate">
+          <h1 class="font-extrabold text-base sm:text-lg leading-tight tracking-tight bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent truncate">
             📚 3D AI Books Library
           </h1>
           <p class="text-[11px] font-semibold truncate" style="color:var(--muted)">10 Hardcover Subject Books • Illustrated &amp; Real Page Flip</p>
@@ -415,10 +422,10 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="openJsonPasteModal()" class="duo-btn px-3 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold transition flex items-center gap-1 shadow-sm" title="Paste JSON to Add Chapter">
+        <button onclick="openJsonPasteModal()" class="duo-btn px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold transition flex items-center gap-1 shadow-sm hover:opacity-95" title="Paste JSON to Add Chapter">
           <span>📥</span><span>JSON जोड़ें</span>
         </button>
-        <button id="btnSoundGlobal" onclick="toggleSound()" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)" title="Paper Turn Sound">
+        <button id="btnSoundGlobal" onclick="toggleSound()" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)" title="Paper Turn Sound">
           🔊 Sound
         </button>
       </div>
@@ -439,7 +446,7 @@
             id="shelfSearch"
             oninput="renderShelf()"
             placeholder="किताब या विषय खोजें..."
-            class="w-full pl-9 pr-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold border outline-none focus:ring-2 focus:ring-blue-500/35 bg-white"
+            class="w-full pl-9 pr-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold border outline-none focus:ring-2 focus:ring-indigo-500/35 bg-white"
             style="border-color:var(--border)"
           />
         </div>
@@ -452,10 +459,10 @@
     <!-- ================= VIEW 2: BOOK TABLE OF CONTENTS (CHAPTER LIST) ================= -->
     <section id="tocView" class="hidden max-w-4xl mx-auto">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <button onclick="showShelf()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold bg-white hover:bg-blue-50 transition" style="border-color:var(--border)">
+        <button onclick="showShelf()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold bg-white hover:bg-indigo-50 transition" style="border-color:var(--border)">
           ← सभी किताबें
         </button>
-        <button onclick="openJsonPasteModal(currentBook ? currentBook.id : null)" class="duo-btn px-3.5 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm">
+        <button onclick="openJsonPasteModal(currentBook ? currentBook.id : null)" class="duo-btn px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm hover:opacity-95">
           <span>📥</span><span>इस किताब में JSON जोड़ें</span>
         </button>
       </div>
@@ -466,7 +473,7 @@
       <!-- Chapters Heading -->
       <div class="flex items-center justify-between mb-3 px-1">
         <h3 class="font-extrabold text-sm sm:text-base text-slate-900">📑 विषय-सूची (Chapters)</h3>
-        <span id="tocChapterCount" class="text-xs font-extrabold text-blue-600"></span>
+        <span id="tocChapterCount" class="text-xs font-extrabold text-indigo-600"></span>
       </div>
 
       <!-- Chapters List -->
@@ -479,12 +486,12 @@
       <!-- Reader Top Controls Bar -->
       <div class="surface-card rounded-2xl p-2.5 sm:p-3 mb-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-          <button onclick="closeReaderToToc()" class="px-3 py-1.5 rounded-xl border text-xs font-extrabold bg-blue-50/70 hover:bg-blue-100 text-slate-800 shrink-0" style="border-color:var(--border)">
+          <button onclick="closeReaderToToc()" class="px-3 py-1.5 rounded-xl border text-xs font-extrabold bg-indigo-50/70 hover:bg-indigo-100 text-slate-800 shrink-0" style="border-color:var(--border)">
             ← अध्याय
           </button>
           <div class="min-w-0">
             <div id="rdChapterTitle" class="font-extrabold text-xs sm:text-sm truncate text-slate-900"></div>
-            <div id="rdBookSub" class="text-[10px] font-bold text-blue-600 truncate"></div>
+            <div id="rdBookSub" class="text-[10px] font-bold text-indigo-600 truncate"></div>
           </div>
         </div>
 
@@ -494,22 +501,22 @@
           <button id="btnSpeak" onclick="toggleReadAloud()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700" style="border-color:var(--border)" title="Male Hindi Read Aloud">🗣️</button>
           <button id="btnVoiceCfg" onclick="openVoiceModal()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700" style="border-color:var(--border)" title="Male Voice & ElevenLabs Settings">🎙️</button>
           <div class="flex items-center rounded-xl border bg-white overflow-hidden" style="border-color:var(--border)" title="Page Zoom">
-            <button type="button" onclick="changeBookZoom(-10)" class="px-2 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-blue-50 transition" title="Zoom Out">➖</button>
-            <button type="button" id="btnZoomVal" onclick="resetBookZoom()" class="px-1.5 py-1.5 text-[11px] font-extrabold text-blue-600 border-x border-slate-200 hover:bg-blue-50 transition" title="Reset Zoom (100%)">100%</button>
-            <button type="button" onclick="changeBookZoom(10)" class="px-2 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-blue-50 transition" title="Zoom In">➕</button>
+            <button type="button" onclick="changeBookZoom(-10)" class="px-2 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-indigo-50 transition" title="Zoom Out">➖</button>
+            <button type="button" id="btnZoomVal" onclick="resetBookZoom()" class="px-1.5 py-1.5 text-[11px] font-extrabold text-indigo-600 border-x border-slate-200 hover:bg-indigo-50 transition" title="Reset Zoom (100%)">100%</button>
+            <button type="button" onclick="changeBookZoom(10)" class="px-2 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-indigo-50 transition" title="Zoom In">➕</button>
           </div>
           <button id="btnFontSz" onclick="toggleFontSize()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700" style="border-color:var(--border)" title="Font Size">Aa</button>
           <button id="btnPaperTheme" onclick="togglePaperTheme()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700" style="border-color:var(--border)" title="Paper Mode">🌙</button>
           <button id="btnSpread" onclick="toggleSpreadMode()" class="hidden md:inline-flex px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700" style="border-color:var(--border)" title="2-Page Spread Mode">📖 2-Page</button>
           <button onclick="toggleFullscreenReader()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700" style="border-color:var(--border)" title="Fullscreen">⛶</button>
-          <button onclick="openPageIndexModal()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-blue-50 text-blue-700 border-blue-200" title="Page Index">📑</button>
+          <button onclick="openPageIndexModal()" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-indigo-50 text-purple-700 border-indigo-200" title="Page Index">📑</button>
         </div>
       </div>
 
       <!-- Subtle Drag Hint -->
       <div class="flex items-center justify-between px-2 mb-2 text-[11px] font-bold" style="color:var(--muted)">
         <span>👆 पेज को उंगली / माउस से बाएँ-दाएँ खींचकर पलटें</span>
-        <span id="rdPageBadge" class="font-extrabold text-blue-600">Page 1 / 1</span>
+        <span id="rdPageBadge" class="font-extrabold text-indigo-600">Page 1 / 1</span>
       </div>
 
       <!-- 3D Book Stage -->
@@ -537,13 +544,13 @@
         </button>
 
         <div class="flex-1 max-w-[180px] mx-auto">
-          <div class="w-full h-2 rounded-full bg-blue-100 overflow-hidden">
-            <div id="rdProgressFill" class="h-full bg-blue-600 rounded-full transition-all duration-500" style="width:0%"></div>
+          <div class="w-full h-2 rounded-full bg-indigo-100 overflow-hidden">
+            <div id="rdProgressFill" class="h-full bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full transition-all duration-500" style="width:0%"></div>
           </div>
           <div id="rdHighlightHint" class="text-[10px] font-bold text-center mt-1 text-slate-500">Swipe or Tap Arrows</div>
         </div>
 
-        <button id="btnNextPage" onclick="turnPage(1)" class="duo-btn px-4 sm:px-5 py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs sm:text-sm font-extrabold">
+        <button id="btnNextPage" onclick="turnPage(1)" class="duo-btn px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs sm:text-sm font-extrabold hover:opacity-95">
           अगला पेज →
         </button>
       </div>
@@ -562,8 +569,8 @@
 
   <!-- ================= PAGE INDEX MODAL ================= -->
   <div id="pageIndexModal" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full max-h-[82vh] flex flex-col shadow-2xl border-2 border-blue-200 overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-blue-100 flex items-center justify-between bg-blue-50/60">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[82vh] flex flex-col shadow-2xl border-2 border-indigo-200 overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-indigo-100 flex items-center justify-between bg-indigo-50/60">
         <h3 class="font-extrabold text-sm sm:text-base text-slate-900">📑 पेज इंडेक्स व बुकमार्क</h3>
         <button onclick="closePageIndexModal()" class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 font-extrabold hover:bg-rose-100">✕</button>
       </div>
@@ -573,8 +580,8 @@
 
   <!-- ================= MALE VOICE & ELEVENLABS STUDIO MODAL ================= -->
   <div id="voiceModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full max-h-[88vh] flex flex-col shadow-2xl border-2 border-blue-200 overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-blue-100 flex items-center justify-between bg-blue-50/60">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[88vh] flex flex-col shadow-2xl border-2 border-indigo-200 overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-indigo-100 flex items-center justify-between bg-indigo-50/60">
         <div>
           <h3 class="font-extrabold text-sm sm:text-base text-slate-900">🎙️ Male Voice Settings</h3>
           <p class="text-[11px] font-semibold text-slate-500">Natural Male Hindi Voice + Optional ElevenLabs AI</p>
@@ -594,10 +601,10 @@
         </div>
 
         <!-- Free Browser / Neural Male Voice Controls -->
-        <div id="vPanelBrowser" class="space-y-3 p-3.5 rounded-2xl bg-blue-50/50 border border-blue-100">
+        <div id="vPanelBrowser" class="space-y-3 p-3.5 rounded-2xl bg-indigo-50/50 border border-indigo-100">
           <div>
             <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Hindi / Indian Male Voice चुनें</label>
-            <select id="voiceSelect" onchange="saveVoiceSettings()" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-white text-xs font-bold text-slate-800 outline-none"></select>
+            <select id="voiceSelect" onchange="saveVoiceSettings()" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold text-slate-800 outline-none"></select>
             <p class="text-[10px] font-semibold text-slate-500 mt-1">💡 सबसे असली Free Male Voice के लिए Microsoft Edge में <strong>Madhur (Natural)</strong> या Chrome Android में <strong>Hindi Male</strong> चुनें।</p>
           </div>
 
@@ -605,16 +612,16 @@
             <div>
               <div class="flex justify-between text-[11px] font-extrabold text-slate-700 mb-1">
                 <span>Male Pitch (गहराई)</span>
-                <span id="vPitchVal" class="text-blue-600">0.88</span>
+                <span id="vPitchVal" class="text-indigo-600">0.88</span>
               </div>
-              <input id="vPitchRange" type="range" min="0.70" max="1.10" step="0.02" value="0.88" oninput="onVoiceSliderChange()" class="w-full accent-blue-600" />
+              <input id="vPitchRange" type="range" min="0.70" max="1.10" step="0.02" value="0.88" oninput="onVoiceSliderChange()" class="w-full accent-indigo-600" />
             </div>
             <div>
               <div class="flex justify-between text-[11px] font-extrabold text-slate-700 mb-1">
                 <span>Speed (गति)</span>
-                <span id="vRateVal" class="text-blue-600">0.96x</span>
+                <span id="vRateVal" class="text-indigo-600">0.96x</span>
               </div>
-              <input id="vRateRange" type="range" min="0.75" max="1.30" step="0.03" value="0.96" oninput="onVoiceSliderChange()" class="w-full accent-blue-600" />
+              <input id="vRateRange" type="range" min="0.75" max="1.30" step="0.03" value="0.96" oninput="onVoiceSliderChange()" class="w-full accent-indigo-600" />
             </div>
           </div>
         </div>
@@ -642,10 +649,10 @@
         </div>
 
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="testCurrentVoice()" class="px-4 py-2.5 rounded-xl border border-blue-200 bg-blue-50 text-blue-700 text-xs font-extrabold hover:bg-blue-100">
+          <button type="button" onclick="testCurrentVoice()" class="px-4 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50 text-purple-700 text-xs font-extrabold hover:bg-indigo-100">
             🔊 आवाज़ टेस्ट करें
           </button>
-          <button type="button" onclick="saveVoiceSettings(); closeVoiceModal();" class="duo-btn flex-1 py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">
+          <button type="button" onclick="saveVoiceSettings(); closeVoiceModal();" class="duo-btn flex-1 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold">
             ✓ सेव करें
           </button>
         </div>
@@ -656,8 +663,8 @@
 
   <!-- ================= JSON PASTE / ADD CHAPTER MODAL ================= -->
   <div id="jsonPasteModal" class="hidden fixed inset-0 z-[65] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-blue-200 overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-blue-100 flex items-center justify-between bg-blue-50/70">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-indigo-200 overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-indigo-100 flex items-center justify-between bg-indigo-50/70">
         <div>
           <h3 class="font-extrabold text-sm sm:text-base text-slate-900">📥 3D Book में नया Chapter JSON जोड़ें</h3>
           <p class="text-[11px] font-semibold text-slate-500">JSON पेस्ट करें या .json फ़ाइल चुनें — बिना वॉटरमार्क के 100% सेम स्टाइल में जुड़ेगा</p>
@@ -669,11 +676,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] font-extrabold text-slate-700 mb-1">📚 किस किताब में जोड़ना है?</label>
-            <select id="jpBookSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold text-slate-800 outline-none focus:border-blue-500"></select>
+            <select id="jpBookSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold text-slate-800 outline-none focus:border-indigo-500"></select>
           </div>
           <div>
             <label class="block text-[11px] font-extrabold text-slate-700 mb-1">📁 या .json फ़ाइल अपलोड करें</label>
-            <label class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold text-slate-700 cursor-pointer flex items-center justify-center gap-1.5 hover:border-blue-400 transition">
+            <label class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold text-slate-700 cursor-pointer flex items-center justify-center gap-1.5 hover:border-indigo-400 transition">
               <span>📂</span><span>.json फ़ाइल चुनें</span>
               <input id="jpFileInput" type="file" accept=".json,application/json,text/plain" onchange="handleBookJsonFile(event)" class="hidden" />
             </label>
@@ -684,11 +691,11 @@
           <div class="flex items-center justify-between mb-1">
             <label class="text-[11px] font-extrabold text-slate-700">Chapter JSON यहाँ Paste करें</label>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="copyBookJsonSample()" id="btnCopyBookSample" class="text-[11px] font-extrabold text-blue-600 hover:underline">📋 Sample Format कॉपी</button>
+              <button type="button" onclick="copyBookJsonSample()" id="btnCopyBookSample" class="text-[11px] font-extrabold text-indigo-600 hover:underline">📋 Sample Format कॉपी</button>
               <button type="button" onclick="document.getElementById('jpTextarea').value=''" class="text-[11px] font-bold text-rose-500 hover:underline">Clear</button>
             </div>
           </div>
-          <textarea id="jpTextarea" rows="10" placeholder='{"num": "अध्याय 22", "title": "आपातकाल और संघ राज्य क्षेत्र", "pages": [ ... ]}' class="w-full p-3 rounded-2xl border border-slate-200 bg-slate-50 font-mono text-[11px] leading-relaxed text-slate-800 outline-none focus:border-blue-500"></textarea>
+          <textarea id="jpTextarea" rows="10" placeholder='{"num": "अध्याय 22", "title": "आपातकाल और संघ राज्य क्षेत्र", "pages": [ ... ]}' class="w-full p-3 rounded-2xl border border-slate-200 bg-slate-50 font-mono text-[11px] leading-relaxed text-slate-800 outline-none focus:border-indigo-500"></textarea>
         </div>
 
         <div id="jpErrorBox" class="hidden text-xs font-bold p-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200"></div>
@@ -696,7 +703,7 @@
 
       <div class="px-5 py-3.5 border-t border-slate-200 flex items-center justify-end gap-2 bg-slate-50/70">
         <button type="button" onclick="closeJsonPasteModal()" class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-extrabold">Cancel</button>
-        <button type="button" onclick="savePastedChapterJson()" class="duo-btn px-5 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">✅ 3D Book में जोड़ें और खोलें</button>
+        <button type="button" onclick="savePastedChapterJson()" class="duo-btn px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold">✅ 3D Book में जोड़ें और खोलें</button>
       </div>
     </div>
   </div>
@@ -1087,7 +1094,7 @@
         const cnt = c === "सभी" ? BOOKS_CATALOG.length : BOOKS_CATALOG.filter(b => b.category === c).length;
         return `
           <button onclick="selectCat('${c}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${
-            on ? 'bg-blue-600 text-white border-blue-700 shadow-sm' : 'bg-white border-blue-200 text-slate-700 hover:border-blue-400'
+            on ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-indigo-700 shadow-sm' : 'bg-white border-slate-200 text-slate-700 hover:border-indigo-400'
           }">${c} <span class="opacity-75">(${cnt})</span></button>`;
       }).join("");
     }
@@ -1197,15 +1204,15 @@
       document.getElementById("tocBookHero").innerHTML = `
         <div class="shrink-0 pr-2">${buildHardcoverMarkup(book, true)}</div>
         <div class="flex-1 text-center sm:text-left min-w-0">
-          <span class="inline-block text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 mb-2">${escapeHtml(book.category)} • ${escapeHtml(book.edition)}</span>
+          <span class="inline-block text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-indigo-50 text-purple-700 mb-2">${escapeHtml(book.category)} • ${escapeHtml(book.edition)}</span>
           <h2 class="font-book-serif font-extrabold text-xl sm:text-2xl text-slate-900 leading-tight">${escapeHtml(book.title)}</h2>
           <p class="text-xs font-semibold text-slate-500 mt-1">${escapeHtml(book.en)} — GS Master Collector Edition</p>
           <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-3.5">
-            <span class="text-xs font-extrabold px-3 py-1 rounded-xl bg-blue-50 text-blue-700 border border-blue-200">📑 ${chapters.length} Chapters</span>
+            <span class="text-xs font-extrabold px-3 py-1 rounded-xl bg-indigo-50 text-purple-700 border border-indigo-200">📑 ${chapters.length} Chapters</span>
             ${totalPages ? `<span class="text-xs font-extrabold px-3 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200">📄 ${totalPages} Pages</span>` : ''}
           </div>
           ${chapters.length ? `
-            <button onclick="openChapterReader('${escapeHtml(chapters[0].id)}')" class="duo-btn mt-4 px-5 py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs sm:text-sm font-extrabold">
+            <button onclick="openChapterReader('${escapeHtml(chapters[0].id)}')" class="duo-btn mt-4 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs sm:text-sm font-extrabold hover:opacity-95">
               📖 पहला अध्याय पढ़ना शुरू करें →
             </button>` : ''}
         </div>
@@ -1226,13 +1233,13 @@
       }
 
       document.getElementById("tocChapterList").innerHTML = chapters.map((ch, idx) => `
-        <div onclick="openChapterReader('${escapeHtml(ch.id)}')" class="surface-card rounded-2xl p-4 sm:p-5 shadow-sm hover:border-blue-400 hover:shadow-md transition cursor-pointer flex items-center justify-between gap-3">
+        <div onclick="openChapterReader('${escapeHtml(ch.id)}')" class="surface-card rounded-2xl p-4 sm:p-5 shadow-sm hover:border-indigo-400 hover:shadow-md transition cursor-pointer flex items-center justify-between gap-3">
           <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-11 h-11 rounded-2xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
               ${String(idx + 1).padStart(2, "0")}
             </div>
             <div class="min-w-0">
-              <div class="text-[11px] font-extrabold text-blue-600">${escapeHtml(ch.num)}</div>
+              <div class="text-[11px] font-extrabold text-indigo-600">${escapeHtml(ch.num)}</div>
               <h4 class="font-book-serif font-extrabold text-sm sm:text-base text-slate-900 truncate">${escapeHtml(ch.title)}</h4>
               ${ch.subtitle ? `<p class="text-xs font-medium text-slate-500 truncate mt-0.5">${escapeHtml(ch.subtitle)}</p>` : ''}
             </div>
@@ -1240,7 +1247,7 @@
           <div class="flex items-center gap-2 shrink-0">
             ${ch.isCustom ? `<button type="button" onclick="event.stopPropagation(); deleteCustomChapter('${escapeHtml(book.id)}', '${escapeHtml(ch.id)}')" class="text-[10px] font-extrabold px-2 py-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 transition" title="हटाएं">🗑️</button>` : ''}
             ${ch.pageCount ? `<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">${ch.pageCount} पेजेज़</span>` : ''}
-            <span class="text-blue-600 font-extrabold text-base">→</span>
+            <span class="text-indigo-600 font-extrabold text-base">→</span>
           </div>
         </div>
       `).join("");
@@ -1556,7 +1563,7 @@
                   <div class="font-extrabold text-xs sm:text-sm mb-2" style="color:#00255b;">${qIdx + 1}. ${escapeHtml(q.q)}</div>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                     ${(q.options || []).map((opt, oIdx) => `
-                      <button type="button" onclick="answerBookQuiz(event, this, ${oIdx}, ${q.ans}, '${escapeHtml(q.exp || '')}')" class="bq-opt text-left px-3 py-2 rounded-xl border border-blue-200 bg-blue-50/40 hover:border-[#00255b] text-xs font-bold transition">
+                      <button type="button" onclick="answerBookQuiz(event, this, ${oIdx}, ${q.ans}, '${escapeHtml(q.exp || '')}')" class="bq-opt text-left px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50/40 hover:border-[#00255b] text-xs font-bold transition">
                         ${String.fromCharCode(65 + oIdx)}. ${escapeHtml(opt)}
                       </button>`).join("")}
                   </div>
@@ -1586,7 +1593,7 @@
       const btn = document.getElementById("btnSpread");
       if (btn) {
         btn.className = spreadMode
-          ? "hidden md:inline-flex px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-blue-600 text-white border-blue-700"
+          ? "hidden md:inline-flex px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-indigo-600 text-white border-indigo-700"
           : "hidden md:inline-flex px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700";
       }
       renderCurrentPage();
@@ -1885,7 +1892,7 @@
       largeFont = !largeFont;
       const btn = document.getElementById("btnFontSz");
       btn.className = largeFont
-        ? "px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-blue-600 text-white border-blue-700"
+        ? "px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-indigo-600 text-white border-indigo-700"
         : "px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition bg-white text-slate-700";
       applyPaperClasses();
     }
@@ -1989,11 +1996,11 @@
       document.getElementById("vPanelEleven").classList.toggle("hidden", eng !== "elevenlabs");
 
       bBtn.className = eng === "browser"
-        ? "py-2.5 px-3 rounded-xl text-xs font-extrabold border-2 transition bg-blue-600 text-white border-blue-700"
-        : "py-2.5 px-3 rounded-xl text-xs font-extrabold border-2 transition bg-white text-slate-700 border-blue-200";
+        ? "py-2.5 px-3 rounded-xl text-xs font-extrabold border-2 transition bg-indigo-600 text-white border-indigo-700"
+        : "py-2.5 px-3 rounded-xl text-xs font-extrabold border-2 transition bg-white text-slate-700 border-indigo-200";
       eBtn.className = eng === "elevenlabs"
         ? "py-2.5 px-3 rounded-xl text-xs font-extrabold border-2 transition bg-indigo-600 text-white border-indigo-700"
-        : "py-2.5 px-3 rounded-xl text-xs font-extrabold border-2 transition bg-white text-slate-700 border-blue-200";
+        : "py-2.5 px-3 rounded-xl text-xs font-extrabold border-2 transition bg-white text-slate-700 border-indigo-200";
       saveVoiceSettings();
     }
 
@@ -2253,7 +2260,7 @@
         const marked = Boolean(bookmarks[getPageKey(idx)]);
         return `
           <button onclick="jumpToPage(${idx})" class="w-full text-left p-3 rounded-2xl border flex items-center justify-between gap-2 transition ${
-            on ? 'bg-blue-600 text-white border-blue-700' : 'bg-blue-50/40 border-blue-100 text-slate-800 hover:border-blue-400'
+            on ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-indigo-700' : 'bg-indigo-50/40 border-slate-200 text-slate-800 hover:border-indigo-400'
           }">
             <div class="min-w-0">
               <div class="text-[10px] font-extrabold opacity-80">Page ${idx + 1}</div>
