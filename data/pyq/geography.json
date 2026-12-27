@@ -16,6 +16,21 @@
       ],
       "file": "data/pyq/geography/lec1.json",
       "pdf": "data/pyq/geography/lec1.pdf"
+    },
+    {
+      "id": "geo-pyq-lec-2",
+      "lec": "Lec 02",
+      "title": "हिमालय, प्रायद्वीपीय पठार, घाट, उत्तरी मैदान व द्वीप समूह",
+      "subtitle": "RRB NTPC PYQ • 45 प्रश्न (हिमालय निर्माण व श्रेणियाँ, अरावली, पश्चिमी-पूर्वी घाट, दक्कन, भाबर-तराई व द्वीप)",
+      "questionCount": 45,
+      "boxCount": 3,
+      "sections": [
+        "1. हिमालय पर्वत श्रृंखला, दर्रे व ग्लेशियर",
+        "2. अरावली, पश्चिमी-पूर्वी घाट व प्रायद्वीपीय पठार",
+        "3. तटीय मैदान, उत्तरी मैदान व द्वीप समूह"
+      ],
+      "file": "data/pyq/geography/lec2.json",
+      "pdf": "data/pyq/geography/lec2.pdf"
     }
   ]
 }
