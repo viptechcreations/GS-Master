@@ -7,7 +7,7 @@
 
   <!-- PWA Manifest & App Meta Tags -->
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#2563eb" />
+  <meta name="theme-color" content="#4f46e5" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -27,12 +27,14 @@
 
   <style>
     :root {
-      --bg: #f0f5ff;
+      --bg: #f8fafc;
       --surface: #ffffff;
-      --surface-2: #eff6ff;
+      --surface-2: #f8fafc;
       --text: #0f172a;
       --muted: #475569;
-      --border: #dbeafe;
+      --border: rgba(226, 232, 240, 0.9);
+      --primary: #4f46e5;
+      --primary-end: #7c3aed;
     }
     html.dark {
       --bg: #070b14;
@@ -44,9 +46,17 @@
     }
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.09) 0px, transparent 45%),
+        radial-gradient(at 100% 10%, rgba(124, 58, 237, 0.08) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(79, 70, 229, 0.06) 0px, transparent 50%);
+      background-attachment: fixed;
       color: var(--text);
       transition: background 0.25s ease, color 0.25s ease;
+    }
+    html.dark body {
+      background-image: none;
     }
     .font-mono-num {
       font-family: 'JetBrains Mono', monospace;
@@ -67,8 +77,8 @@
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .opt-btn { transition: all 0.15s ease; }
     .opt-btn:hover:not(:disabled) {
-      border-color: #2563eb;
-      background: rgba(37, 99, 235, 0.06);
+      border-color: #4f46e5;
+      background: rgba(79, 70, 229, 0.06);
     }
 
     /* 3D Flip Flashcard */
@@ -94,7 +104,7 @@
       -webkit-backface-visibility: hidden;
       border-radius: 1.5rem;
       background: var(--surface);
-      border: 2.5px solid #2563eb;
+      border: 2.5px solid #4f46e5;
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
@@ -102,7 +112,7 @@
     }
     .fc-back {
       transform: rotateY(180deg);
-      border-color: #10b981;
+      border-color: #059669;
       overflow-y: auto;
     }
     .fc-card .fc-back { pointer-events: none; }
@@ -117,7 +127,7 @@
       z-index: 45;
       background: var(--surface);
       color: var(--text);
-      border: 2px solid #d4af37;
+      border: 2px solid #f59e0b;
       border-radius: 999px;
       padding: 8px 14px;
       font-size: 12px;
@@ -131,7 +141,7 @@
     }
     #fbFab:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.28);
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.28);
     }
     #fbToast {
       position: fixed;
@@ -141,7 +151,7 @@
       max-width: calc(100vw - 28px);
       background: var(--surface);
       color: var(--text);
-      border: 2px solid #d4af37;
+      border: 2px solid #f59e0b;
       border-radius: 1.25rem;
       padding: 15px 16px;
       box-shadow: 0 16px 38px rgba(15, 23, 42, 0.22);
@@ -165,7 +175,7 @@
       transition: color 0.15s ease, transform 0.12s ease;
     }
     html.dark .fb-star { color: #334155; }
-    .fb-star.active { color: #eab308; }
+    .fb-star.active { color: #f59e0b; }
     .fb-star:hover { transform: scale(1.15); }
     .fb-chip {
       font-size: 11px;
@@ -179,43 +189,122 @@
       transition: all 0.15s ease;
     }
     .fb-chip.selected {
-      background: rgba(234, 179, 8, 0.18);
-      border-color: #d4af37;
-      color: #a16207;
+      background: rgba(245, 158, 11, 0.16);
+      border-color: #f59e0b;
+      color: #b45309;
     }
     html.dark .fb-chip.selected {
-      color: #facc15;
+      color: #fbbf24;
     }
+
+    /* ================= MATH MASTER EXACT ANIMATIONS & EFFECTS ================= */
+    :root {
+      --indigo-main: #4f46e5;
+      --purple-main: #7c3aed;
+    }
+    .view-panel { animation: viewEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .stagger-1 { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+    .stagger-2 { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+    .stagger-3 { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.19s both; }
+    .stagger-4 { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-pop { animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .mentor-ring {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed, #a855f7, #6366f1);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .float-slow { animation: floatSlow 4.2s ease-in-out infinite; }
+    .float-delay { animation: floatSlow 5.2s ease-in-out 1.2s infinite; }
+    @keyframes gradShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .animated-gradient {
+      background-size: 200% 200%;
+      animation: gradShift 6s ease infinite;
+    }
+    .btn-shimmer { position: relative; overflow: hidden; }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      animation: shimmerSweep 3.2s infinite;
+    }
+    @keyframes shimmerSweep {
+      0%, 60% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    html.dark .glass-header {
+      background: rgba(15, 23, 42, 0.85);
+    }
+    .card-lift {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -10px rgba(79, 70, 229, 0.16);
+    }
+    .card-lift:active { transform: translateY(0) scale(0.99); }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spin-icon { animation: spinSlow 0.65s linear infinite; }
+    @keyframes pulseUrgent {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(225, 29, 72, 0); }
+    }
+    .timer-urgent { animation: pulseUrgent 1s infinite; }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col pb-24">
 
   <!-- ================= STICKY HEADER ================= -->
-  <header class="sticky top-0 z-30 app-card border-x-0 border-t-0 backdrop-blur-md bg-white/95 dark:bg-[#111a2e]/95 shadow-sm">
+  <header class="sticky top-0 z-30 app-card glass-header border-x-0 border-t-0 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <!-- Left: Brand Identity (5x Tap GS Logo = Secret Admin Tracker) -->
       <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer group min-w-0">
-        <div id="gsLogoBtn" onclick="handleLogoTap(event)" class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 text-white font-extrabold text-base flex items-center justify-center shadow-md border-b-4 border-blue-900 group-hover:scale-105 transition-transform select-none" title="GS Master">
+        <div id="gsLogoBtn" onclick="handleLogoTap(event)" class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-extrabold text-base flex items-center justify-center shadow-md border-b-4 border-indigo-900 group-hover:scale-105 transition-transform select-none" title="GS Master">
           GS
         </div>
         <div class="min-w-0" onclick="goHome()">
           <h1 class="font-extrabold text-base sm:text-lg leading-none tracking-tight text-slate-900 dark:text-white truncate">GS Master</h1>
-          <p class="text-[11px] font-semibold mt-0.5 text-blue-600 dark:text-blue-400 truncate">Notes • PYQ • AI • Books</p>
+          <p class="text-[11px] font-semibold mt-0.5 text-indigo-600 dark:text-indigo-400 truncate">Notes • PYQ • AI • Books</p>
         </div>
       </div>
 
       <!-- Right: User Pill, Offline Pill, Install App & Theme Toggle -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="headerUserPill" onclick="openProfileModal()" class="hidden px-2.5 py-1.5 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 max-w-[125px] sm:max-w-[160px] transition hover:border-blue-500" style="border-color:var(--border); background:var(--surface-2)" title="User Profile">
+        <button id="headerUserPill" onclick="openProfileModal()" class="hidden px-2.5 py-1.5 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 max-w-[125px] sm:max-w-[160px] transition hover:border-indigo-500" style="border-color:var(--border); background:var(--surface-2)" title="User Profile">
           <span>👤</span><span id="headerUserName" class="truncate">Student</span>
         </button>
-        <span id="offlineBadge" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+        <span id="offlineBadge" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400 border border-amber-500/40">
           📡 Offline
         </span>
-        <button id="installAppBtn" onclick="handleInstallClick()" class="duo-btn px-3 py-1.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold flex items-center gap-1 shadow-sm">
+        <button id="installAppBtn" onclick="handleInstallClick()" class="duo-btn btn-shimmer px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold flex items-center gap-1 shadow-sm hover:opacity-95">
           <span>📲</span><span class="hidden sm:inline">Install</span>
         </button>
-        <button onclick="toggleTheme()" id="themeBtn" class="w-9 h-9 rounded-xl border flex items-center justify-center text-base transition" style="border-color:var(--border); background:var(--surface-2)" title="Toggle Theme">
+        <button onclick="toggleTheme()" id="themeBtn" class="w-9 h-9 rounded-xl border flex items-center justify-center text-base transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)" title="Toggle Theme">
           🌙
         </button>
       </div>
@@ -226,23 +315,23 @@
   <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1">
 
     <!-- ================= HOME / DASHBOARD VIEW ================= -->
-    <section id="homeView">
+    <section id="homeView" class="view-panel">
 
       <!-- 4-Card Stats Strip -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-5">
-        <div class="app-card rounded-2xl p-3.5 shadow-sm">
+        <div class="app-card card-lift stagger-1 rounded-2xl p-3.5 shadow-sm">
           <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--muted)">Active Topics</div>
-          <div id="statTopics" class="font-mono-num font-extrabold text-xl sm:text-2xl text-blue-600 dark:text-blue-400 mt-0.5">0</div>
+          <div id="statTopics" class="font-mono-num font-extrabold text-xl sm:text-2xl text-indigo-600 dark:text-indigo-400 mt-0.5">0</div>
         </div>
-        <div class="app-card rounded-2xl p-3.5 shadow-sm">
+        <div class="app-card card-lift stagger-2 rounded-2xl p-3.5 shadow-sm">
           <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--muted)">Qs Solved</div>
           <div id="statSolved" class="font-mono-num font-extrabold text-xl sm:text-2xl text-emerald-600 dark:text-emerald-400 mt-0.5">0</div>
         </div>
-        <div class="app-card rounded-2xl p-3.5 shadow-sm">
+        <div class="app-card card-lift stagger-3 rounded-2xl p-3.5 shadow-sm">
           <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--muted)">Accuracy</div>
-          <div id="statAccuracy" class="font-mono-num font-extrabold text-xl sm:text-2xl text-indigo-600 dark:text-indigo-400 mt-0.5">0%</div>
+          <div id="statAccuracy" class="font-mono-num font-extrabold text-xl sm:text-2xl text-purple-600 dark:text-purple-400 mt-0.5">0%</div>
         </div>
-        <div class="app-card rounded-2xl p-3.5 shadow-sm cursor-pointer hover:border-rose-400 transition" onclick="switchTab('vault')">
+        <div class="app-card card-lift stagger-4 rounded-2xl p-3.5 shadow-sm cursor-pointer hover:border-rose-400 transition" onclick="switchTab('vault')">
           <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--muted)">Mistake Vault</div>
           <div id="statVault" class="font-mono-num font-extrabold text-xl sm:text-2xl text-rose-600 dark:text-rose-400 mt-0.5">0</div>
         </div>
@@ -250,19 +339,19 @@
 
       <!-- Compact 3-Box Quick Modules: संविधान, Marathon & Mind Map -->
       <div class="grid grid-cols-3 gap-2.5 sm:gap-3 mb-5">
-        <a href="articles.html" onclick="trackActivity('module', 'संविधान Revision खोला')" class="rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition flex flex-col items-center justify-center text-center group">
+        <a href="articles.html" onclick="trackActivity('module', 'संविधान Revision खोला')" class="card-lift animated-gradient rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-700 text-white shadow-sm flex flex-col items-center justify-center text-center group">
           <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl mb-1.5 group-hover:scale-105 transition">📜</div>
           <h2 class="font-extrabold text-xs sm:text-sm leading-tight">संविधान</h2>
-          <p class="text-[10px] text-blue-100 font-medium mt-0.5 truncate w-full">Articles • Test</p>
+          <p class="text-[10px] text-indigo-100 font-medium mt-0.5 truncate w-full">Articles • Test</p>
         </a>
 
-        <a href="marathons.html" onclick="trackActivity('module', 'Marathon Mocks खोला')" class="rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-rose-500 to-orange-500 text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition flex flex-col items-center justify-center text-center group">
+        <a href="marathons.html" onclick="trackActivity('module', 'Marathon Mocks खोला')" class="card-lift animated-gradient rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-amber-500 via-orange-500 to-amber-600 text-white shadow-sm flex flex-col items-center justify-center text-center group">
           <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl mb-1.5 group-hover:scale-105 transition">🔥</div>
           <h2 class="font-extrabold text-xs sm:text-sm leading-tight">Marathon</h2>
-          <p class="text-[10px] text-rose-100 font-medium mt-0.5 truncate w-full">SSC • CDS</p>
+          <p class="text-[10px] text-amber-100 font-medium mt-0.5 truncate w-full">SSC • CDS</p>
         </a>
 
-        <a href="mindmap.html" onclick="trackActivity('module', 'Mind Map Revision खोला')" class="rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition flex flex-col items-center justify-center text-center group">
+        <a href="mindmap.html" onclick="trackActivity('module', 'Mind Map Revision खोला')" class="card-lift animated-gradient rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600 text-white shadow-sm flex flex-col items-center justify-center text-center group">
           <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl mb-1.5 group-hover:scale-105 transition">🧠</div>
           <h2 class="font-extrabold text-xs sm:text-sm leading-tight">Mind Map</h2>
           <p class="text-[10px] text-emerald-100 font-medium mt-0.5 truncate w-full">Static GK</p>
@@ -283,7 +372,7 @@
             id="searchInput"
             oninput="renderActiveTabContent()"
             placeholder="Search Topic, Lecture..."
-            class="w-full pl-9 pr-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border outline-none focus:ring-2 focus:ring-blue-500/40"
+            class="w-full pl-9 pr-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border outline-none focus:ring-2 focus:ring-indigo-500/40"
             style="background:var(--surface); border-color:var(--border); color:var(--text)"
           />
         </div>
@@ -293,13 +382,13 @@
       <div id="subjectPillsWrap" class="flex gap-2 overflow-x-auto hide-scrollbar pb-2 mb-4"></div>
 
       <!-- ⚡ AI Mode Studio Bar (Visible ONLY on AI Tab) -->
-      <div id="aiStudioPanel" class="hidden app-card rounded-3xl p-4 sm:p-5 mb-5 shadow-sm border-2 border-blue-500/25">
+      <div id="aiStudioPanel" class="hidden app-card rounded-3xl p-4 sm:p-5 mb-5 shadow-sm border-2 border-indigo-500/25">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
           <div>
             <h3 class="font-extrabold text-sm sm:text-base leading-tight">⚡ AI Question Generator &amp; JSON Manager</h3>
             <p class="text-[11px] font-semibold mt-0.5" style="color:var(--muted)">अपनी सेव की हुई ChatGPT या Gemini चैट सीधे खोलें, सवालों का JSON बनवाएं और यहाँ Import करें</p>
           </div>
-          <button onclick="openAiLinksModal()" class="px-3 py-1.5 rounded-xl border text-[11px] font-extrabold transition hover:border-blue-500 flex items-center gap-1" style="border-color:var(--border); background:var(--surface-2)">
+          <button onclick="openAiLinksModal()" class="px-3 py-1.5 rounded-xl border text-[11px] font-extrabold transition hover:border-indigo-500 flex items-center gap-1" style="border-color:var(--border); background:var(--surface-2)">
             <span>🔗</span><span>Chat Link Set करें</span>
           </button>
         </div>
@@ -317,12 +406,12 @@
             <span class="text-sm font-extrabold shrink-0">↗</span>
           </button>
 
-          <button onclick="openAiChat('gemini')" class="duo-btn p-3 rounded-2xl bg-blue-600 border-blue-800 text-white text-left flex items-center justify-between gap-2 shadow-sm hover:brightness-105 transition">
+          <button onclick="openAiChat('gemini')" class="duo-btn p-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-left flex items-center justify-between gap-2 shadow-sm hover:brightness-105 transition">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg shrink-0">✨</span>
               <div class="min-w-0">
                 <div class="font-extrabold text-xs sm:text-sm leading-tight">Open Gemini Chat</div>
-                <div id="geminiLinkStatus" class="text-[10px] text-blue-100 font-semibold truncate mt-0.5">Default (gemini.google.com)</div>
+                <div id="geminiLinkStatus" class="text-[10px] text-indigo-100 font-semibold truncate mt-0.5">Default (gemini.google.com)</div>
               </div>
             </div>
             <span class="text-sm font-extrabold shrink-0">↗</span>
@@ -331,13 +420,13 @@
 
         <!-- Prompt Copy, JSON Import & Delete Controls -->
         <div class="flex flex-wrap items-center gap-2 pt-3 border-t" style="border-color:var(--border)">
-          <button onclick="copyAiJsonPrompt()" id="btnCopyAiPrompt" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-500 flex items-center gap-1.5" style="border-color:var(--border); background:var(--surface-2)">
+          <button onclick="copyAiJsonPrompt()" id="btnCopyAiPrompt" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-500 flex items-center gap-1.5" style="border-color:var(--border); background:var(--surface-2)">
             <span>📋</span><span>Copy JSON Prompt</span>
           </button>
-          <button onclick="openAiImportModal()" class="duo-btn px-4 py-2 rounded-xl bg-indigo-600 border-indigo-800 text-white text-xs font-extrabold flex items-center gap-1.5">
+          <button onclick="openAiImportModal()" class="duo-btn px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold flex items-center gap-1.5">
             <span>📥</span><span>Import JSON</span>
           </button>
-          <button onclick="clearAiCustomForSubject()" id="btnClearAiCustom" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/10 text-rose-600 border border-rose-500/25 text-xs font-extrabold hover:bg-rose-500/20 transition flex items-center gap-1">
+          <button onclick="clearAiCustomForSubject()" id="btnClearAiCustom" class="hidden px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/25 text-xs font-extrabold hover:bg-rose-100 dark:hover:bg-rose-500/20 transition flex items-center gap-1">
             <span>🗑️</span><span id="clearAiCustomLabel">Remove All</span>
           </button>
         </div>
@@ -349,24 +438,24 @@
     </section>
 
     <!-- ================= QUIZ / TEST ENGINE VIEW ================= -->
-    <section id="quizView" class="hidden max-w-3xl mx-auto">
+    <section id="quizView" class="hidden view-panel max-w-3xl mx-auto">
       <div class="app-card rounded-3xl p-5 sm:p-7 shadow-sm">
         <!-- Quiz Top Bar -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2">
-            <span id="qzCounter" class="font-mono-num text-xs font-extrabold px-3 py-1 rounded-xl bg-blue-500/15 text-blue-600 dark:text-blue-400">Q 1 / 18</span>
+            <span id="qzCounter" class="font-mono-num text-xs font-extrabold px-3 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">Q 1 / 18</span>
             <span id="qzModeTag" class="text-[11px] font-extrabold px-2.5 py-1 rounded-xl" style="background:var(--surface-2); color:var(--muted)">Practice</span>
           </div>
           <div class="flex items-center gap-2">
             <span id="qzTimer" class="font-mono-num text-xs font-extrabold px-3 py-1 rounded-xl" style="background:var(--surface-2)">⏱ 00:00</span>
-            <button onclick="togglePalette()" class="text-xs font-extrabold px-3 py-1 rounded-xl border transition hover:border-blue-500" style="border-color:var(--border); background:var(--surface-2)">☰ Palette</button>
-            <button onclick="exitQuiz()" class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-rose-500/10 text-rose-600 hover:bg-rose-500/20">✕</button>
+            <button onclick="togglePalette()" class="text-xs font-extrabold px-3 py-1 rounded-xl border transition hover:border-indigo-500" style="border-color:var(--border); background:var(--surface-2)">☰ Palette</button>
+            <button onclick="exitQuiz()" class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 hover:bg-rose-100">✕</button>
           </div>
         </div>
 
         <div id="qzTopicTitle" class="text-xs font-bold mb-2 truncate" style="color:var(--muted)"></div>
         <div class="w-full h-2 rounded-full overflow-hidden mb-5" style="background:var(--surface-2)">
-          <div id="qzProgress" class="h-full bg-blue-600 transition-all duration-300 rounded-full" style="width:0%"></div>
+          <div id="qzProgress" class="h-full bg-gradient-to-r from-indigo-600 to-purple-600 transition-all duration-300 rounded-full" style="width:0%"></div>
         </div>
 
         <!-- Question Palette -->
@@ -388,7 +477,7 @@
         <div id="qzFeedback" class="hidden rounded-2xl p-4 mb-5 border text-xs sm:text-sm leading-relaxed">
           <div id="qzFbStatus" class="font-extrabold mb-1"></div>
           <p id="qzFbExp" class="font-medium mb-2"></p>
-          <div id="qzFbNote" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300"></div>
+          <div id="qzFbNote" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300"></div>
         </div>
 
         <!-- Footer Controls -->
@@ -398,7 +487,7 @@
             <button onclick="toggleMarkReview()" id="qzReviewBtn" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold transition" style="border-color:var(--border); background:var(--surface-2)">🚩 Review</button>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="nextQ()" id="qzNext" class="duo-btn px-5 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">अगला →</button>
+            <button onclick="nextQ()" id="qzNext" class="duo-btn px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold">अगला →</button>
             <button onclick="submitQuiz()" class="duo-btn px-5 py-2 rounded-xl bg-emerald-600 border-emerald-800 text-white text-xs font-extrabold">✓ Submit</button>
           </div>
         </div>
@@ -406,26 +495,26 @@
     </section>
 
     <!-- ================= QUIZ RESULT VIEW ================= -->
-    <section id="resultView" class="hidden max-w-3xl mx-auto space-y-4">
+    <section id="resultView" class="hidden view-panel max-w-3xl mx-auto space-y-4">
       <div class="app-card rounded-3xl p-6 sm:p-8 text-center shadow-sm">
         <div id="resEmoji" class="text-5xl mb-2">🏆</div>
         <h2 id="resTitle" class="font-extrabold text-xl sm:text-2xl mb-1">Test पूरा हुआ!</h2>
         <p id="resSub" class="text-xs sm:text-sm font-semibold mb-5" style="color:var(--muted)"></p>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-          <div class="rounded-2xl p-3 bg-blue-500/10 border border-blue-500/25">
-            <div id="resScore" class="font-mono-num font-extrabold text-xl text-blue-600 dark:text-blue-400">0</div>
+          <div class="rounded-2xl p-3 bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/25">
+            <div id="resScore" class="font-mono-num font-extrabold text-xl text-indigo-600 dark:text-indigo-400">0</div>
             <div class="text-[11px] font-bold" style="color:var(--muted)">Score</div>
           </div>
-          <div class="rounded-2xl p-3 bg-emerald-500/10 border border-emerald-500/25">
-            <div id="resCorrect" class="font-mono-num font-extrabold text-xl text-emerald-600 dark:text-emerald-400">0</div>
+          <div class="rounded-2xl p-3 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/25">
+            <div id="resCorrect" class="font-mono-num font-extrabold text-xl text-emerald-700 dark:text-emerald-400">0</div>
             <div class="text-[11px] font-bold" style="color:var(--muted)">सही</div>
           </div>
-          <div class="rounded-2xl p-3 bg-rose-500/10 border border-rose-500/25">
-            <div id="resWrong" class="font-mono-num font-extrabold text-xl text-rose-600 dark:text-rose-400">0</div>
+          <div class="rounded-2xl p-3 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/25">
+            <div id="resWrong" class="font-mono-num font-extrabold text-xl text-rose-700 dark:text-rose-400">0</div>
             <div class="text-[11px] font-bold" style="color:var(--muted)">गलत</div>
           </div>
-          <div class="rounded-2xl p-3 bg-amber-500/10 border border-amber-500/25">
+          <div class="rounded-2xl p-3 bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/25">
             <div id="resAcc" class="font-mono-num font-extrabold text-xl text-amber-600 dark:text-amber-400">0%</div>
             <div class="text-[11px] font-bold" style="color:var(--muted)">Accuracy</div>
           </div>
@@ -435,7 +524,7 @@
           <button id="resWrongRetryBtn" onclick="retryWrongFromResult()" class="hidden duo-btn px-5 py-2.5 rounded-2xl bg-rose-600 border-rose-800 text-white text-xs sm:text-sm font-extrabold">
             🛡️ Practice Wrong Only
           </button>
-          <button onclick="goHome()" class="duo-btn px-5 py-2.5 rounded-2xl bg-blue-600 border-blue-800 text-white text-xs sm:text-sm font-extrabold">
+          <button onclick="goHome()" class="duo-btn px-5 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs sm:text-sm font-extrabold">
             ← Home पर वापस
           </button>
         </div>
@@ -445,7 +534,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h3 class="font-extrabold text-sm sm:text-base">📋 Answer Review</h3>
           <div class="flex gap-1.5">
-            <button onclick="setReviewFilter('all')" data-rf="all" class="rf-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-blue-600 text-white">All</button>
+            <button onclick="setReviewFilter('all')" data-rf="all" class="rf-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 text-white">All</button>
             <button onclick="setReviewFilter('wrong')" data-rf="wrong" class="rf-btn px-3 py-1 rounded-xl text-xs font-extrabold app-card">Wrong/Skip</button>
             <button onclick="setReviewFilter('correct')" data-rf="correct" class="rf-btn px-3 py-1 rounded-xl text-xs font-extrabold app-card">Correct</button>
           </div>
@@ -455,12 +544,12 @@
     </section>
 
     <!-- ================= 3D FLIP FLASHCARDS VIEW ================= -->
-    <section id="flashcardView" class="hidden max-w-2xl mx-auto">
+    <section id="flashcardView" class="hidden view-panel max-w-2xl mx-auto">
       <div class="flex items-center justify-between gap-3 mb-4">
         <button onclick="goHome()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface)">← वापस</button>
         <div class="text-center min-w-0">
           <div id="fcTitle" class="font-extrabold text-sm truncate">Flashcards</div>
-          <div id="fcCounter" class="font-mono-num text-xs font-bold text-blue-600 dark:text-blue-400">1 / 18</div>
+          <div id="fcCounter" class="font-mono-num text-xs font-bold text-indigo-600 dark:text-indigo-400">1 / 18</div>
         </div>
         <button onclick="shuffleFlashcards()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface)">🔀 Shuffle</button>
       </div>
@@ -469,10 +558,10 @@
         <div id="fcCard" class="fc-card">
           <div class="fc-face shadow-md">
             <div>
-              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400">प्रश्न</span>
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">प्रश्न</span>
               <h3 id="fcFrontQ" class="font-extrabold text-base sm:text-lg leading-relaxed mt-4"></h3>
             </div>
-            <div class="pt-3 border-t flex items-center justify-between text-xs font-bold text-blue-600 dark:text-blue-400" style="border-color:var(--border)">
+            <div class="pt-3 border-t flex items-center justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400" style="border-color:var(--border)">
               <span>🔄 Tap / Space to Flip</span>
               <span>उत्तर देखें →</span>
             </div>
@@ -480,23 +569,23 @@
 
           <div class="fc-face fc-back shadow-md">
             <div>
-              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">सही उत्तर</span>
-              <div id="fcBackAns" class="font-extrabold text-base sm:text-lg text-emerald-600 dark:text-emerald-400 mt-3 mb-2"></div>
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">सही उत्तर</span>
+              <div id="fcBackAns" class="font-extrabold text-base sm:text-lg text-emerald-700 dark:text-emerald-400 mt-3 mb-2"></div>
               <p id="fcBackExp" class="text-xs sm:text-sm font-medium leading-relaxed mb-3" style="color:var(--text)"></p>
             </div>
-            <div id="fcBackNote" class="hidden text-xs font-extrabold p-3 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300"></div>
+            <div id="fcBackNote" class="hidden text-xs font-extrabold p-3 rounded-xl bg-amber-50 dark:bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300"></div>
           </div>
         </div>
       </div>
 
       <div class="flex items-center justify-between gap-3">
         <button onclick="fcNav(-1)" class="duo-btn flex-1 py-3 rounded-2xl border-2 text-xs sm:text-sm font-extrabold" style="border-color:var(--border); background:var(--surface)">← पिछला कार्ड</button>
-        <button onclick="fcNav(1)" class="duo-btn flex-1 py-3 rounded-2xl bg-blue-600 border-blue-800 text-white text-xs sm:text-sm font-extrabold">अगला कार्ड →</button>
+        <button onclick="fcNav(1)" class="duo-btn flex-1 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs sm:text-sm font-extrabold">अगला कार्ड →</button>
       </div>
     </section>
 
     <!-- ================= LINE-BY-LINE REVISION KEY VIEW ================= -->
-    <section id="keyView" class="hidden max-w-4xl mx-auto">
+    <section id="keyView" class="hidden view-panel max-w-4xl mx-auto">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div class="flex items-center gap-3">
           <button onclick="goHome()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface)">← वापस</button>
@@ -513,10 +602,10 @@
 
   <!-- ================= TEST MODE MODAL ================= -->
   <div id="modeModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="app-card rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border-2 border-blue-500/30">
+    <div class="app-card modal-pop rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border-2 border-indigo-500/30">
       <div class="flex items-start justify-between gap-3 mb-3">
         <div>
-          <span id="mmBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400"></span>
+          <span id="mmBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300"></span>
           <h3 id="mmTitle" class="font-extrabold text-base sm:text-lg leading-snug mt-1.5"></h3>
         </div>
         <button onclick="closeModeModal()" class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm hover:bg-rose-500/15 text-rose-500">✕</button>
@@ -526,7 +615,7 @@
       <div id="mmCountBox" class="p-3 rounded-2xl border mb-4" style="border-color:var(--border); background:var(--surface-2)">
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--muted)">🎯 प्रश्नों की संख्या चुनें (Mock Size)</span>
-          <span id="mmCountActiveTag" class="font-mono-num text-[11px] font-extrabold text-blue-600 dark:text-blue-400"></span>
+          <span id="mmCountActiveTag" class="font-mono-num text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400"></span>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           <div id="mmPresetBtns" class="flex flex-wrap gap-1.5"></div>
@@ -537,7 +626,7 @@
               min="1"
               oninput="onCustomCountTyped(this.value)"
               placeholder="Custom"
-              class="w-20 px-2.5 py-1 rounded-xl border font-mono-num text-xs font-extrabold text-center outline-none focus:ring-2 focus:ring-blue-500/40"
+              class="w-20 px-2.5 py-1 rounded-xl border font-mono-num text-xs font-extrabold text-center outline-none focus:ring-2 focus:ring-indigo-500/40"
               style="background:var(--surface); border-color:var(--border); color:var(--text)"
             />
           </div>
@@ -545,7 +634,7 @@
       </div>
 
       <div class="space-y-2.5 mb-5">
-        <button onclick="startTestWithMode('practice')" class="w-full text-left p-3.5 rounded-2xl border-2 transition hover:border-blue-500 flex items-center gap-3" style="border-color:var(--border); background:var(--surface-2)">
+        <button onclick="startTestWithMode('practice')" class="w-full text-left p-3.5 rounded-2xl border-2 transition hover:border-indigo-500 flex items-center gap-3" style="border-color:var(--border); background:var(--surface-2)">
           <span class="text-2xl">🎯</span>
           <div>
             <div class="font-extrabold text-sm">Practice Mode (Instant Answer)</div>
@@ -553,7 +642,7 @@
           </div>
         </button>
 
-        <button onclick="startTestWithMode('ssc')" class="w-full text-left p-3.5 rounded-2xl border-2 transition hover:border-blue-500 flex items-center gap-3" style="border-color:var(--border); background:var(--surface-2)">
+        <button onclick="startTestWithMode('ssc')" class="w-full text-left p-3.5 rounded-2xl border-2 transition hover:border-indigo-500 flex items-center gap-3" style="border-color:var(--border); background:var(--surface-2)">
           <span class="text-2xl">⏱️</span>
           <div>
             <div class="font-extrabold text-sm">SSC Exam Mode (+2 / -0.5)</div>
@@ -561,7 +650,7 @@
           </div>
         </button>
 
-        <button onclick="startTestWithMode('cds')" class="w-full text-left p-3.5 rounded-2xl border-2 transition hover:border-blue-500 flex items-center gap-3" style="border-color:var(--border); background:var(--surface-2)">
+        <button onclick="startTestWithMode('cds')" class="w-full text-left p-3.5 rounded-2xl border-2 transition hover:border-indigo-500 flex items-center gap-3" style="border-color:var(--border); background:var(--surface-2)">
           <span class="text-2xl">🎖️</span>
           <div>
             <div class="font-extrabold text-sm">CDS Exam Mode (+0.83 / -0.27)</div>
@@ -571,7 +660,7 @@
       </div>
 
       <label class="flex items-center gap-2 text-xs font-bold cursor-pointer select-none" style="color:var(--muted)">
-        <input type="checkbox" id="shuffleCheck" class="w-4 h-4 accent-blue-600 rounded" />
+        <input type="checkbox" id="shuffleCheck" class="w-4 h-4 accent-indigo-600 rounded" />
         <span>प्रश्नों का क्रम Shuffle करें</span>
       </label>
     </div>
@@ -579,7 +668,7 @@
 
   <!-- ================= AI CHAT LINKS SETUP MODAL ================= -->
   <div id="aiLinksModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="app-card rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border-2 border-blue-500/30">
+    <div class="app-card modal-pop rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border-2 border-indigo-500/30">
       <div class="flex items-start justify-between gap-2 mb-3">
         <div>
           <h3 class="font-extrabold text-base sm:text-lg leading-tight">🔗 अपनी Fixed AI Chat लिंक सेव करें</h3>
@@ -590,18 +679,18 @@
 
       <div class="space-y-3 mb-4">
         <div>
-          <label class="block text-xs font-extrabold mb-1 text-emerald-600 dark:text-emerald-400">🤖 ChatGPT Chat URL</label>
+          <label class="block text-xs font-extrabold mb-1 text-emerald-700 dark:text-emerald-400">🤖 ChatGPT Chat URL</label>
           <input id="inputChatgptUrl" type="url" placeholder="https://chatgpt.com/c/your-chat-id" class="w-full px-3.5 py-2.5 rounded-xl border text-xs font-semibold outline-none focus:ring-2 focus:ring-emerald-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)" />
         </div>
         <div>
-          <label class="block text-xs font-extrabold mb-1 text-blue-600 dark:text-blue-400">✨ Gemini Chat URL</label>
-          <input id="inputGeminiUrl" type="url" placeholder="https://gemini.google.com/app/your-chat-id" class="w-full px-3.5 py-2.5 rounded-xl border text-xs font-semibold outline-none focus:ring-2 focus:ring-blue-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)" />
+          <label class="block text-xs font-extrabold mb-1 text-indigo-600 dark:text-indigo-400">✨ Gemini Chat URL</label>
+          <input id="inputGeminiUrl" type="url" placeholder="https://gemini.google.com/app/your-chat-id" class="w-full px-3.5 py-2.5 rounded-xl border text-xs font-semibold outline-none focus:ring-2 focus:ring-indigo-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)" />
         </div>
       </div>
 
       <div class="flex gap-2">
-        <button onclick="resetAiLinks()" class="px-3.5 py-2.5 rounded-xl bg-rose-500/10 text-rose-600 text-xs font-extrabold hover:bg-rose-500/20">Reset</button>
-        <button onclick="saveAiLinks()" class="duo-btn flex-1 py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">💾 Links Save करें</button>
+        <button onclick="resetAiLinks()" class="px-3.5 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 text-xs font-extrabold hover:bg-rose-100">Reset</button>
+        <button onclick="saveAiLinks()" class="duo-btn flex-1 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold">💾 Links Save करें</button>
       </div>
     </div>
   </div>
@@ -612,7 +701,7 @@
       <div class="px-5 py-4 border-b flex items-center justify-between gap-2" style="border-color:var(--border); background:var(--surface-2)">
         <div>
           <h3 class="font-extrabold text-base leading-tight">📥 AI JSON Import करें</h3>
-          <p id="aiImportSubLabel" class="text-[11px] font-semibold mt-0.5 text-blue-600 dark:text-blue-400"></p>
+          <p id="aiImportSubLabel" class="text-[11px] font-semibold mt-0.5 text-indigo-600 dark:text-indigo-400"></p>
         </div>
         <button onclick="closeAiImportModal()" class="w-8 h-8 rounded-xl text-rose-500 font-bold hover:bg-rose-500/15">✕</button>
       </div>
@@ -621,11 +710,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] font-extrabold mb-1" style="color:var(--muted)">Set का नाम (Optional)</label>
-            <input id="aiImportTitleInput" type="text" placeholder="जैसे: Polity AI Practice Set 1" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold outline-none focus:ring-2 focus:ring-blue-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)" />
+            <input id="aiImportTitleInput" type="text" placeholder="जैसे: Polity AI Practice Set 1" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold outline-none focus:ring-2 focus:ring-indigo-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)" />
           </div>
           <div>
             <label class="block text-[11px] font-extrabold mb-1" style="color:var(--muted)">या .json फाइल चुनें</label>
-            <label class="w-full px-3 py-2 rounded-xl border text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1.5 hover:border-blue-500 transition" style="background:var(--surface-2); border-color:var(--border)">
+            <label class="w-full px-3 py-2 rounded-xl border text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1.5 hover:border-indigo-500 transition" style="background:var(--surface-2); border-color:var(--border)">
               <span>📁</span><span>Upload .json File</span>
               <input id="aiJsonFileInput" type="file" accept=".json,application/json,text/plain" onchange="handleAiFileUpload(event)" class="hidden" />
             </label>
@@ -635,26 +724,26 @@
         <div>
           <div class="flex items-center justify-between mb-1">
             <label class="text-[11px] font-extrabold" style="color:var(--muted)">ChatGPT / Gemini से मिला JSON यहाँ Paste करें</label>
-            <button onclick="document.getElementById('aiJsonTextarea').value=''" class="text-[11px] font-bold text-rose-500 hover:underline">Clear</button>
+            <button onclick="document.getElementById('aiJsonTextarea').value=''" class="text-[11px] font-bold text-rose-600 hover:underline">Clear</button>
           </div>
-          <textarea id="aiJsonTextarea" rows="8" placeholder='{"title": "AI Practice Set", "questions": [{"q": "प्रश्न...", "options": ["A", "B", "C", "D"], "ans": 0, "exp": "व्याख्या...", "note": "शॉर्ट नोट"}]}' class="w-full p-3 rounded-2xl border font-mono-num text-[11px] leading-relaxed outline-none focus:ring-2 focus:ring-blue-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)"></textarea>
+          <textarea id="aiJsonTextarea" rows="8" placeholder='{"title": "AI Practice Set", "questions": [{"q": "प्रश्न...", "options": ["A", "B", "C", "D"], "ans": 0, "exp": "व्याख्या...", "note": "शॉर्ट नोट"}]}' class="w-full p-3 rounded-2xl border font-mono-num text-[11px] leading-relaxed outline-none focus:ring-2 focus:ring-indigo-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)"></textarea>
         </div>
 
-        <div id="aiImportError" class="hidden text-xs font-bold p-3 rounded-xl bg-rose-500/10 text-rose-600 border border-rose-500/25"></div>
+        <div id="aiImportError" class="hidden text-xs font-bold p-3 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/25"></div>
       </div>
 
       <div class="px-5 py-3.5 border-t flex items-center justify-end gap-2" style="border-color:var(--border)">
         <button onclick="closeAiImportModal()" class="px-4 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface-2)">Cancel</button>
-        <button onclick="importAiJsonData()" class="duo-btn px-5 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">✅ Import &amp; Save</button>
+        <button onclick="importAiJsonData()" class="duo-btn px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold">✅ Import &amp; Save</button>
       </div>
     </div>
   </div>
 
   <!-- ================= NAME LOGIN OVERLAY ================= -->
   <div id="loginModal" class="hidden fixed inset-0 z-[70] bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="app-card rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-blue-500/40">
+    <div class="app-card modal-pop rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-indigo-500/40">
       <div class="text-center mb-5">
-        <div class="w-16 h-16 mx-auto mb-3 rounded-3xl bg-gradient-to-br from-blue-500 to-blue-700 text-white font-extrabold text-2xl flex items-center justify-center shadow-lg border-b-4 border-blue-900">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-3xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-extrabold text-2xl flex items-center justify-center shadow-lg border-b-4 border-indigo-900">
           GS
         </div>
         <h2 class="font-extrabold text-xl sm:text-2xl tracking-tight">GS Master में स्वागत है!</h2>
@@ -672,7 +761,7 @@
             maxlength="40"
             autocomplete="name"
             placeholder="जैसे: राहुल कुमार"
-            class="w-full px-4 py-3 rounded-2xl border-2 text-sm font-bold outline-none focus:border-blue-500 transition"
+            class="w-full px-4 py-3 rounded-2xl border-2 text-sm font-bold outline-none focus:border-indigo-500 transition"
             style="background:var(--surface-2); border-color:var(--border); color:var(--text)"
           />
         </div>
@@ -680,14 +769,14 @@
         <div>
           <label class="block text-xs font-extrabold mb-1.5" style="color:var(--muted)">🎯 टारगेट एग्जाम (Optional)</label>
           <div class="grid grid-cols-4 gap-1.5" id="loginExamPills">
-            <button type="button" onclick="selectLoginExam('SSC')" data-exam="SSC" class="lexam-btn py-2 rounded-xl text-xs font-extrabold border bg-blue-600 text-white border-blue-700">SSC</button>
+            <button type="button" onclick="selectLoginExam('SSC')" data-exam="SSC" class="lexam-btn py-2 rounded-xl text-xs font-extrabold border bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-indigo-700">SSC</button>
             <button type="button" onclick="selectLoginExam('CDS')" data-exam="CDS" class="lexam-btn py-2 rounded-xl text-xs font-extrabold border app-card">CDS</button>
             <button type="button" onclick="selectLoginExam('Railway')" data-exam="Railway" class="lexam-btn py-2 rounded-xl text-xs font-extrabold border app-card">Railway</button>
             <button type="button" onclick="selectLoginExam('UPSSSC')" data-exam="UPSSSC" class="lexam-btn py-2 rounded-xl text-xs font-extrabold border app-card">UPSSSC</button>
           </div>
         </div>
 
-        <button type="submit" class="duo-btn w-full py-3.5 rounded-2xl bg-blue-600 border-blue-800 text-white text-sm font-extrabold shadow-md hover:brightness-105 transition">
+        <button type="submit" class="duo-btn w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-sm font-extrabold shadow-md hover:brightness-105 transition">
           🚀 लॉगिन करें &amp; पढ़ाई शुरू करें
         </button>
       </form>
@@ -696,14 +785,14 @@
 
   <!-- ================= USER PROFILE / SWITCH MODAL ================= -->
   <div id="profileModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="app-card rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border-2 border-blue-500/30">
+    <div class="app-card rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border-2 border-indigo-500/30">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-extrabold text-base">👤 आपकी प्रोफ़ाइल</h3>
         <button onclick="closeProfileModal()" class="w-8 h-8 rounded-xl text-rose-500 font-bold hover:bg-rose-500/15">✕</button>
       </div>
 
       <div class="p-4 rounded-2xl mb-4 flex items-center gap-3" style="background:var(--surface-2)">
-        <div id="profAvatar" class="w-12 h-12 rounded-2xl bg-blue-600 text-white font-extrabold text-lg flex items-center justify-center shrink-0">S</div>
+        <div id="profAvatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-extrabold text-lg flex items-center justify-center shrink-0">S</div>
         <div class="min-w-0">
           <div id="profName" class="font-extrabold text-base truncate">Student</div>
           <div id="profMeta" class="text-[11px] font-semibold mt-0.5" style="color:var(--muted)">Target: SSC</div>
@@ -711,10 +800,10 @@
       </div>
 
       <div class="space-y-2">
-        <button onclick="switchUserLogout()" class="w-full py-2.5 rounded-xl bg-rose-500/10 text-rose-600 border border-rose-500/25 text-xs font-extrabold hover:bg-rose-500/20 transition">
+        <button onclick="switchUserLogout()" class="w-full py-2.5 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/25 text-xs font-extrabold hover:bg-rose-100 transition">
           🔄 नाम बदलें / Logout करें
         </button>
-        <button onclick="closeProfileModal()" class="duo-btn w-full py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">
+        <button onclick="closeProfileModal()" class="duo-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold">
           बंद करें
         </button>
       </div>
@@ -738,7 +827,7 @@
           style="background:var(--surface-2); border-color:var(--border); color:var(--text)"
         />
         <div id="adminPinErr" class="hidden text-[11px] font-bold text-rose-600 text-center">❌ गलत PIN!</div>
-        <button type="submit" class="duo-btn w-full py-2.5 rounded-xl bg-indigo-600 border-indigo-800 text-white text-xs font-extrabold">
+        <button type="submit" class="duo-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold">
           🔓 Admin Panel खोलें
         </button>
       </form>
@@ -747,19 +836,19 @@
 
   <!-- ================= ADMIN LIVE ACTIVITY TRACKER MODAL ================= -->
   <div id="adminModal" class="hidden fixed inset-0 z-[65] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
-    <div class="app-card rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border-2 border-indigo-500/40 overflow-hidden">
+    <div class="app-card modal-pop rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border-2 border-indigo-500/40 overflow-hidden">
       <!-- Header -->
       <div class="px-4 sm:px-5 py-3.5 border-b flex flex-wrap items-center justify-between gap-2" style="border-color:var(--border); background:var(--surface-2)">
         <div>
           <div class="flex items-center gap-2">
             <h2 class="font-extrabold text-base sm:text-lg leading-tight">🛡️ GS Master — Live User &amp; Activity Tracker</h2>
-            <span id="adminSyncBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300">Local</span>
+            <span id="adminSyncBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">Local</span>
           </div>
           <p class="text-[11px] font-semibold mt-0.5" style="color:var(--muted)">किसने कब Login किया, क्या किया और क्या Rating/सुझाव दिया — पूरा लाइव रिकॉर्ड</p>
         </div>
         <div class="flex items-center gap-1.5">
-          <button onclick="refreshAdminTracker()" id="btnAdminRefresh" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold hover:bg-blue-700 transition">🔄 Refresh</button>
-          <button onclick="closeAdminModal()" class="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-600 font-extrabold hover:bg-rose-500/20">✕</button>
+          <button onclick="refreshAdminTracker()" id="btnAdminRefresh" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-extrabold hover:opacity-95 transition">🔄 Refresh</button>
+          <button onclick="closeAdminModal()" class="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 font-extrabold hover:bg-rose-100">✕</button>
         </div>
       </div>
 
@@ -767,7 +856,7 @@
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 px-4 sm:px-5 pt-3.5">
         <div class="rounded-2xl p-3 border" style="border-color:var(--border); background:var(--surface-2)">
           <div class="text-[10px] font-extrabold uppercase" style="color:var(--muted)">Total Users</div>
-          <div id="admTotalUsers" class="font-mono-num font-extrabold text-lg text-blue-600 dark:text-blue-400">0</div>
+          <div id="admTotalUsers" class="font-mono-num font-extrabold text-lg text-indigo-600 dark:text-indigo-400">0</div>
         </div>
         <div class="rounded-2xl p-3 border" style="border-color:var(--border); background:var(--surface-2)">
           <div class="text-[10px] font-extrabold uppercase" style="color:var(--muted)">Active Today</div>
@@ -775,7 +864,7 @@
         </div>
         <div class="rounded-2xl p-3 border" style="border-color:var(--border); background:var(--surface-2)">
           <div class="text-[10px] font-extrabold uppercase" style="color:var(--muted)">Total Actions</div>
-          <div id="admTotalLogs" class="font-mono-num font-extrabold text-lg text-indigo-600 dark:text-indigo-400">0</div>
+          <div id="admTotalLogs" class="font-mono-num font-extrabold text-lg text-purple-600 dark:text-purple-400">0</div>
         </div>
         <div class="rounded-2xl p-3 border" style="border-color:var(--border); background:var(--surface-2)">
           <div class="text-[10px] font-extrabold uppercase" style="color:var(--muted)">Tests / Avg ★</div>
@@ -785,7 +874,7 @@
 
       <!-- Admin Sub-Tabs -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 px-4 sm:px-5 py-3 border-b" style="border-color:var(--border)">
-        <button onclick="switchAdminTab('users')" id="atab-users" class="py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white">👥 Users</button>
+        <button onclick="switchAdminTab('users')" id="atab-users" class="py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 text-white">👥 Users</button>
         <button onclick="switchAdminTab('logs')" id="atab-logs" class="py-2 rounded-xl text-xs font-extrabold app-card">📜 Live Activity</button>
         <button onclick="switchAdminTab('feedback')" id="atab-feedback" class="py-2 rounded-xl text-xs font-extrabold app-card">⭐ Feedback (0)</button>
         <button onclick="switchAdminTab('cloud')" id="atab-cloud" class="py-2 rounded-xl text-xs font-extrabold app-card">☁️ Firebase Setup</button>
@@ -796,7 +885,7 @@
 
         <!-- Panel 1: Users List -->
         <div id="apanel-users" class="space-y-3">
-          <input type="text" id="admUserSearch" oninput="renderAdminUsers()" placeholder="🔍 यूज़र का नाम खोजें..." class="w-full px-3.5 py-2 rounded-xl border text-xs font-semibold outline-none focus:ring-2 focus:ring-blue-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)" />
+          <input type="text" id="admUserSearch" oninput="renderAdminUsers()" placeholder="🔍 यूज़र का नाम खोजें..." class="w-full px-3.5 py-2 rounded-xl border text-xs font-semibold outline-none focus:ring-2 focus:ring-indigo-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)" />
           <div id="admUsersList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
         </div>
 
@@ -817,7 +906,7 @@
               <option value="book">📚 3D Books</option>
               <option value="module">🧠 Modules</option>
             </select>
-            <input type="text" id="admLogSearch" oninput="renderAdminLogs()" placeholder="🔍 एक्टिविटी खोजें..." class="flex-1 px-3.5 py-2 rounded-xl border text-xs font-semibold outline-none focus:ring-2 focus:ring-blue-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)" />
+            <input type="text" id="admLogSearch" oninput="renderAdminLogs()" placeholder="🔍 एक्टिविटी खोजें..." class="flex-1 px-3.5 py-2 rounded-xl border text-xs font-semibold outline-none focus:ring-2 focus:ring-indigo-500/40" style="background:var(--surface-2); border-color:var(--border); color:var(--text)" />
           </div>
           <div id="admLogsList" class="space-y-2"></div>
         </div>
@@ -845,19 +934,19 @@
           <div class="p-4 rounded-2xl border space-y-2.5" style="border-color:var(--border); background:var(--surface-2)">
             <h3 class="font-extrabold text-sm">☁️ Live Multi-Device Tracking (Firebase Realtime Database)</h3>
             <p class="text-xs leading-relaxed" style="color:var(--muted)">
-              सभी दूसरे फ़ोन/यूज़र्स का डेटा और सुझाव लाइव देखने के लिए अपना <strong>Firebase Realtime Database URL</strong> यहाँ पेस्ट करें और कोड में भी <code class="font-mono-num text-blue-600">DEFAULT_FIREBASE_DB_URL</code> पर डाल दें:
+              सभी दूसरे फ़ोन/यूज़र्स का डेटा और सुझाव लाइव देखने के लिए अपना <strong>Firebase Realtime Database URL</strong> यहाँ पेस्ट करें और कोड में भी <code class="font-mono-num text-indigo-600">DEFAULT_FIREBASE_DB_URL</code> पर डाल दें:
             </p>
-            <input type="url" id="admFirebaseUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl border font-mono-num text-xs font-semibold outline-none focus:ring-2 focus:ring-blue-500/40" style="background:var(--surface); border-color:var(--border); color:var(--text)" />
+            <input type="url" id="admFirebaseUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl border font-mono-num text-xs font-semibold outline-none focus:ring-2 focus:ring-indigo-500/40" style="background:var(--surface); border-color:var(--border); color:var(--text)" />
             <div class="flex flex-wrap gap-2">
-              <button onclick="saveAdminFirebaseUrl()" class="duo-btn px-4 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">💾 Save &amp; Test Live Sync</button>
+              <button onclick="saveAdminFirebaseUrl()" class="duo-btn px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold">💾 Save &amp; Test Live Sync</button>
               <button onclick="exportTrackerLogs()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface)">📥 Export Logs JSON</button>
-              <button onclick="clearTrackerLogs()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 text-rose-600 border border-rose-500/25 text-xs font-extrabold">🗑️ Clear Logs</button>
+              <button onclick="clearTrackerLogs()" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/25 text-xs font-extrabold">🗑️ Clear Logs</button>
             </div>
             <div id="admFirebaseMsg" class="hidden text-xs font-bold pt-1"></div>
           </div>
 
           <div class="p-4 rounded-2xl border text-xs space-y-1.5" style="border-color:var(--border); background:var(--surface-2)">
-            <div class="font-extrabold text-blue-600 dark:text-blue-400">💡 सभी यूज़र्स के फ़ोन से ऑटो-ट्रैक कैसे होगा?</div>
+            <div class="font-extrabold text-indigo-600 dark:text-indigo-400">💡 सभी यूज़र्स के फ़ोन से ऑटो-ट्रैक कैसे होगा?</div>
             <p style="color:var(--muted)">जब आपका Firebase Realtime DB URL <code class="font-mono-num">DEFAULT_FIREBASE_DB_URL</code> में सेट रहता है, तो जो भी व्यक्ति GS Master खोलेगा उसका Login, एक्टिविटी और Suggestion/Rating अपने आप आपके Admin Panel में लाइव दिखने लगेगी।</p>
           </div>
         </div>
@@ -868,25 +957,25 @@
 
   <!-- ================= PWA INSTALL GUIDE MODAL ================= -->
   <div id="installModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="app-card rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-blue-500/30">
+    <div class="app-card rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-indigo-500/30">
       <div class="flex items-center justify-between mb-3">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white font-extrabold text-sm flex items-center justify-center border-b-2 border-blue-900">GS</div>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-extrabold text-sm flex items-center justify-center border-b-2 border-indigo-900">GS</div>
           <h3 class="font-extrabold text-base">GS Master App Install करें</h3>
         </div>
         <button onclick="document.getElementById('installModal').classList.add('hidden')" class="w-8 h-8 rounded-xl text-rose-500 font-bold hover:bg-rose-500/15">✕</button>
       </div>
       <div class="space-y-3 text-xs sm:text-sm font-medium leading-relaxed" style="color:var(--muted)">
         <div class="p-3 rounded-2xl" style="background:var(--surface-2)">
-          <div class="font-extrabold text-blue-600 dark:text-blue-400 mb-1">🤖 Android (Chrome)</div>
+          <div class="font-extrabold text-indigo-600 dark:text-indigo-400 mb-1">🤖 Android (Chrome)</div>
           ऊपर दाईं ओर <strong>⋮ (3 Dots)</strong> पर टैप करें → <strong>"Install app"</strong> या <strong>"Add to Home screen"</strong> चुनें।
         </div>
         <div class="p-3 rounded-2xl" style="background:var(--surface-2)">
-          <div class="font-extrabold text-blue-600 dark:text-blue-400 mb-1">🍎 iPhone / iPad (Safari)</div>
+          <div class="font-extrabold text-indigo-600 dark:text-indigo-400 mb-1">🍎 iPhone / iPad (Safari)</div>
           नीचे <strong>Share (⬆️)</strong> आइकन पर टैप करें → <strong>"Add to Home Screen"</strong> चुनें।
         </div>
       </div>
-      <button onclick="document.getElementById('installModal').classList.add('hidden')" class="duo-btn w-full mt-4 py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">
+      <button onclick="document.getElementById('installModal').classList.add('hidden')" class="duo-btn w-full mt-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold">
         समझ गया 👍
       </button>
     </div>
@@ -899,7 +988,7 @@
 
   <div id="fbToast" role="dialog" aria-label="Suggestion and Rating Box">
     <div class="flex items-center justify-between gap-2 mb-2">
-      <span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/40">
+      <span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/40">
         🔔 GS Master फ़ीडबैक
       </span>
       <button type="button" onclick="dismissFbToast(3)" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold hover:bg-rose-500/15 text-slate-400 hover:text-rose-500" title="बंद करें">✕</button>
@@ -936,15 +1025,15 @@
       <button type="button" onclick="dismissFbToast(3)" class="px-3 py-2 rounded-xl border text-[11px] font-extrabold" style="border-color:var(--border); background:var(--surface-2); color:var(--muted)">
         बाद में
       </button>
-      <button type="button" id="fbSubmitBtn" onclick="submitUserFeedback()" class="duo-btn flex-1 py-2 rounded-xl bg-slate-900 dark:bg-amber-500 border-amber-600 dark:border-amber-700 text-amber-300 dark:text-slate-950 text-xs font-extrabold">
+      <button type="button" id="fbSubmitBtn" onclick="submitUserFeedback()" class="duo-btn flex-1 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 border-amber-700 text-white text-xs font-extrabold">
         🚀 सुझाव भेजें
       </button>
     </div>
-    <div id="fbStatusMsg" class="hidden text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 mt-2 text-center"></div>
+    <div id="fbStatusMsg" class="hidden text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400 mt-2 text-center"></div>
   </div>
 
   <!-- ================= FIXED 5-TAB BOTTOM NAVIGATION BAR ================= -->
-  <nav id="bottomNav" class="fixed bottom-0 inset-x-0 z-40 app-card border-x-0 border-b-0 backdrop-blur-md bg-white/95 dark:bg-[#0f172a]/95 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
+  <nav id="bottomNav" class="fixed bottom-0 inset-x-0 z-40 app-card glass-header border-x-0 border-b-0 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
     <div class="max-w-3xl mx-auto grid grid-cols-5 px-1.5 py-1.5">
       <button onclick="switchTab('notes')" id="nav-notes" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
         <span class="text-lg leading-none">📖</span>
@@ -958,7 +1047,7 @@
         <span class="text-lg leading-none">⚡</span>
         <span class="text-[10px] font-extrabold mt-1">AI</span>
       </button>
-      <a href="books.html" id="nav-books" onclick="trackActivity('book', '3D AI Books Library खोला')" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl transition hover:bg-blue-500/10">
+      <a href="books.html" id="nav-books" onclick="trackActivity('book', '3D AI Books Library खोला')" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl transition hover:bg-indigo-500/10">
         <span class="text-lg leading-none">📚</span>
         <span class="text-[10px] font-extrabold mt-1">Books</span>
       </a>
@@ -1160,7 +1249,9 @@
       ["notes", "pyq", "ai", "vault"].forEach(t => {
         const el = document.getElementById("nav-" + t);
         const on = t === tab;
-        el.classList.toggle("bg-blue-600", on);
+        el.classList.toggle("bg-gradient-to-r", on);
+        el.classList.toggle("from-indigo-600", on);
+        el.classList.toggle("to-purple-600", on);
         el.classList.toggle("text-white", on);
         el.classList.toggle("shadow-sm", on);
       });
@@ -1183,7 +1274,7 @@
         const active = s.key === activeSubject;
         return `
           <button onclick="selectSubject('${s.key}')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 ${
-            active ? 'bg-blue-600 text-white border-blue-700 shadow-sm' : 'app-card hover:border-blue-400'
+            active ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-indigo-700 shadow-sm' : 'app-card hover:border-indigo-400'
           }">
             <span>${s.icon}</span><span>${s.name}</span>
           </button>`;
@@ -1395,8 +1486,8 @@
                 <div class="app-card rounded-3xl p-8 text-center max-w-md mx-auto">
                   <div class="text-3xl mb-2">⚠️</div>
                   <h3 class="font-extrabold text-base mb-1">${escapeHtml(parent.lec)} फाइल लोड नहीं हो सकी</h3>
-                  <p class="text-xs font-medium mb-4" style="color:var(--muted)">कृपया चेक करें कि <code class="font-mono-num text-blue-600">${escapeHtml(parent.file)}</code> अपलोड है।</p>
-                  <button onclick="closeLectureDrill()" class="duo-btn px-4 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">← वापस जाएं</button>
+                  <p class="text-xs font-medium mb-4" style="color:var(--muted)">कृपया चेक करें कि <code class="font-mono-num text-indigo-600">${escapeHtml(parent.file)}</code> अपलोड है।</p>
+                  <button onclick="closeLectureDrill()" class="duo-btn px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold">← वापस जाएं</button>
                 </div>`;
               return;
             }
@@ -1409,15 +1500,15 @@
             });
 
             const headerBar = `
-              <div class="app-card rounded-3xl p-4 sm:p-5 mb-4 border-2 border-blue-500/35 shadow-sm">
+              <div class="app-card rounded-3xl p-4 sm:p-5 mb-4 border-2 border-indigo-500/35 shadow-sm">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                   <div class="flex items-start sm:items-center gap-3 min-w-0">
-                    <button onclick="closeLectureDrill()" class="duo-btn shrink-0 px-3.5 py-2 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold">
+                    <button onclick="closeLectureDrill()" class="duo-btn shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold">
                       ← सभी Lectures
                     </button>
                     <div class="min-w-0">
                       <div class="flex items-center gap-2">
-                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-blue-500/15 text-blue-600 dark:text-blue-400">${escapeHtml(parent.lec)}</span>
+                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">${escapeHtml(parent.lec)}</span>
                         <span class="text-[11px] font-bold" style="color:var(--muted)">${parent.subTopics.length} Sub-Topics • ${parent.questions.length} Qs</span>
                       </div>
                       <h3 class="font-extrabold text-base sm:text-lg leading-snug mt-0.5 truncate">${escapeHtml(parent.title)}</h3>
@@ -1425,13 +1516,13 @@
                   </div>
 
                   <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="duo-btn px-3.5 py-2 rounded-xl bg-indigo-600 border-indigo-800 text-white text-xs font-extrabold flex items-center gap-1">
+                    <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="duo-btn px-3.5 py-2 rounded-xl bg-purple-600 border-purple-800 text-white text-xs font-extrabold flex items-center gap-1">
                       <span>🔥</span><span>Full Lec Test (${parent.questions.length})</span>
                     </button>
-                    <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                    <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
                       🃏 All Cards
                     </button>
-                    <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                    <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
                       📖 Full Key
                     </button>
                   </div>
@@ -1450,10 +1541,10 @@
               filteredSubs.map(sub => {
                 const previewQ = sub.questions[0] ? sub.questions[0].q : "";
                 return `
-                  <div class="app-card rounded-2xl p-5 flex flex-col justify-between hover:border-blue-400 hover:shadow-md transition">
+                  <div class="app-card card-lift rounded-2xl p-5 flex flex-col justify-between hover:border-indigo-400">
                     <div>
                       <div class="flex items-center justify-between gap-2 mb-2.5">
-                        <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">Box ${sub.num} / ${String(parent.subTopics.length).padStart(2, "0")}</span>
+                        <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300">Box ${sub.num} / ${String(parent.subTopics.length).padStart(2, "0")}</span>
                         <span class="font-mono-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg" style="background:var(--surface-2); color:var(--muted)">${sub.questions.length} Qs</span>
                       </div>
                       <h4 class="font-extrabold text-base leading-snug mb-2">${escapeHtml(sub.title)}</h4>
@@ -1461,14 +1552,14 @@
                     </div>
 
                     <div class="space-y-2 pt-3 border-t" style="border-color:var(--border)">
-                      <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="duo-btn w-full py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
+                      <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="duo-btn btn-shimmer w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
                         <span>▶</span><span>Start Test</span>
                       </button>
                       <div class="grid grid-cols-2 gap-2">
-                        <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                        <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
                           🃏 Cards
                         </button>
-                        <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                        <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
                           📖 Key
                         </button>
                       </div>
@@ -1494,7 +1585,7 @@
               <div class="text-4xl mb-2">⚡</div>
               <h3 class="font-extrabold text-base mb-1">कोई AI Set नहीं मिला</h3>
               <p class="text-xs font-medium mb-4" style="color:var(--muted)">ऊपर <strong>Copy JSON Prompt</strong> करके ChatGPT या Gemini से इस विषय के प्रश्न बनवाएं और <strong>📥 Import JSON</strong> से यहाँ जोड़ें।</p>
-              <button onclick="openAiImportModal()" class="duo-btn px-5 py-2.5 rounded-xl bg-indigo-600 border-indigo-800 text-white text-xs font-extrabold">📥 पहला JSON Import करें</button>
+              <button onclick="openAiImportModal()" class="duo-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold">📥 पहला JSON Import करें</button>
             </div>`;
         } else {
           area.innerHTML = `
@@ -1517,18 +1608,18 @@
               `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md truncate max-w-full" style="background:var(--surface-2); color:var(--muted)">${escapeHtml(s)}</span>`
             ).join("");
             const extraCount = (t.previewSections || []).length > 3
-              ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400">+${t.previewSections.length - 3} और</span>`
+              ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400">+${t.previewSections.length - 3} और</span>`
               : "";
 
             return `
-              <div class="app-card rounded-2xl p-5 flex flex-col justify-between hover:border-blue-400 hover:shadow-md transition">
+              <div class="app-card card-lift rounded-2xl p-5 flex flex-col justify-between hover:border-indigo-400">
                 <div class="cursor-pointer" onclick="openLectureDrill('${escapeHtml(t.id)}')">
                   <div class="flex items-center justify-between gap-2 mb-2.5">
                     <div class="flex items-center gap-1.5 min-w-0">
-                      <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400">${escapeHtml(t.lec)}</span>
-                      ${t.isCustomAi ? `<button onclick="event.stopPropagation(); deleteAiCustomTopic('${activeSubject}','${escapeHtml(t.id)}')" class="text-[10px] font-extrabold px-2 py-1 rounded-lg bg-rose-500/15 text-rose-600 hover:bg-rose-500/25 transition" title="इस AI Set को हटाएं">🗑️ हटाएं</button>` : ''}
+                      <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">${escapeHtml(t.lec)}</span>
+                      ${t.isCustomAi ? `<button onclick="event.stopPropagation(); deleteAiCustomTopic('${activeSubject}','${escapeHtml(t.id)}')" class="text-[10px] font-extrabold px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400 hover:bg-rose-100 transition" title="इस AI Set को हटाएं">🗑️ हटाएं</button>` : ''}
                     </div>
-                    <span class="font-mono-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 shrink-0">${totalBoxes} Boxes • ${totalQs} Qs</span>
+                    <span class="font-mono-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 shrink-0">${totalBoxes} Boxes • ${totalQs} Qs</span>
                   </div>
                   <h3 class="font-extrabold text-base leading-snug mb-1.5">${escapeHtml(t.title)}</h3>
                   ${t.subtitle ? `<p class="text-xs font-medium leading-relaxed mb-3" style="color:var(--muted)">${escapeHtml(t.subtitle)}</p>` : ''}
@@ -1536,14 +1627,14 @@
                 </div>
 
                 <div class="space-y-2 pt-3 border-t" style="border-color:var(--border)">
-                  <button onclick="openLectureDrill('${escapeHtml(t.id)}')" class="duo-btn w-full py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
+                  <button onclick="openLectureDrill('${escapeHtml(t.id)}')" class="duo-btn btn-shimmer w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
                     <span>📂</span><span>Sub-Topics खोलें (${totalBoxes} Boxes)</span>
                   </button>
                   <div class="grid grid-cols-2 gap-2">
-                    <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                    <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
                       ⚡ Full Test (${totalQs})
                     </button>
-                    <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                    <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
                       🃏 All Cards
                     </button>
                   </div>
@@ -1552,12 +1643,12 @@
           }
 
           return `
-            <div class="app-card rounded-2xl p-5 flex flex-col justify-between hover:border-blue-400 hover:shadow-md transition">
+            <div class="app-card card-lift rounded-2xl p-5 flex flex-col justify-between hover:border-indigo-400">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2.5">
                   <div class="flex items-center gap-1.5 min-w-0">
-                    <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400">${escapeHtml(t.lec)}</span>
-                    ${t.isCustomAi ? `<button onclick="deleteAiCustomTopic('${activeSubject}','${escapeHtml(t.id)}')" class="text-[10px] font-extrabold px-2 py-1 rounded-lg bg-rose-500/15 text-rose-600 hover:bg-rose-500/25 transition" title="इस AI Set को हटाएं">🗑️ हटाएं</button>` : ''}
+                    <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">${escapeHtml(t.lec)}</span>
+                    ${t.isCustomAi ? `<button onclick="deleteAiCustomTopic('${activeSubject}','${escapeHtml(t.id)}')" class="text-[10px] font-extrabold px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400 hover:bg-rose-100 transition" title="इस AI Set को हटाएं">🗑️ हटाएं</button>` : ''}
                   </div>
                   <span class="font-mono-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg shrink-0" style="background:var(--surface-2); color:var(--muted)">${totalQs} Qs</span>
                 </div>
@@ -1566,14 +1657,14 @@
               </div>
 
               <div class="space-y-2 pt-3 border-t" style="border-color:var(--border)">
-                <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="duo-btn w-full py-2.5 rounded-xl bg-blue-600 border-blue-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
+                <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="duo-btn btn-shimmer w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
                   <span>▶</span><span>Start Test</span>
                 </button>
                 <div class="grid grid-cols-2 gap-2">
-                  <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                  <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
                     🃏 Cards
                   </button>
-                  <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-blue-400" style="border-color:var(--border); background:var(--surface-2)">
+                  <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
                     📖 Key
                   </button>
                 </div>
@@ -1601,21 +1692,21 @@
 
       area.innerHTML = `
         <div class="app-card rounded-2xl p-4 mb-4 flex flex-wrap items-center justify-between gap-2.5">
-          <div class="text-xs font-extrabold">कुल सेव गलतियाँ: <span class="text-rose-600 dark:text-rose-400">${mistakeVault.length} प्रश्न</span></div>
+          <div class="text-xs font-extrabold">कुल सेव गलतियाँ: <span class="text-rose-700 dark:text-rose-400">${mistakeVault.length} प्रश्न</span></div>
           <div class="flex flex-wrap gap-2">
             <button onclick="startVaultQuiz()" class="duo-btn px-4 py-2 rounded-xl bg-rose-600 border-rose-800 text-white text-xs font-extrabold">▶ Practice All (${mistakeVault.length})</button>
             <button onclick="openVaultFlashcards()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface-2)">🃏 Cards</button>
-            <button onclick="clearVault()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 text-rose-600 text-xs font-extrabold">🗑️ Clear</button>
+            <button onclick="clearVault()" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 text-xs font-extrabold">🗑️ Clear</button>
           </div>
         </div>
         <div class="space-y-3">
           ${list.map((m, idx) => `
-            <div class="app-card rounded-2xl p-4 border-l-4 border-l-rose-500">
+            <div class="app-card rounded-2xl p-4 border-l-4 border-l-rose-600">
               <div class="flex items-start justify-between gap-2 mb-1.5">
                 <div class="font-extrabold text-xs sm:text-sm leading-snug">${idx + 1}. ${escapeHtml(m.q)}</div>
-                <button onclick="removeFromVault(${mistakeVault.indexOf(m)})" class="text-[11px] font-bold text-rose-500 hover:underline shrink-0">हटाएं</button>
+                <button onclick="removeFromVault(${mistakeVault.indexOf(m)})" class="text-[11px] font-bold text-rose-600 hover:underline shrink-0">हटाएं</button>
               </div>
-              <div class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 mb-1">✓ सही उत्तर: ${escapeHtml(m.options[m.ans])}</div>
+              <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 mb-1">✓ सही उत्तर: ${escapeHtml(m.options[m.ans])}</div>
               ${m.exp ? `<p class="text-xs leading-relaxed" style="color:var(--muted)">${escapeHtml(m.exp)}</p>` : ''}
               ${m.note ? `<div class="mt-2 text-[11px] font-extrabold text-amber-700 dark:text-amber-300">📌 ${escapeHtml(m.note)}</div>` : ''}
             </div>
@@ -1682,7 +1773,7 @@
         const btnVal = Number(btn.dataset.cnt);
         const on = btnVal === valid;
         btn.className = `mm-preset-btn px-2.5 py-1 rounded-xl font-mono-num text-xs font-extrabold border transition ${
-          on ? 'bg-blue-600 text-white border-blue-700 shadow-sm' : 'app-card hover:border-blue-400'
+          on ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-indigo-700 shadow-sm' : 'app-card hover:border-indigo-400'
         }`;
       });
     }
@@ -1699,7 +1790,7 @@
         document.querySelectorAll(".mm-preset-btn").forEach(btn => {
           const on = Number(btn.dataset.cnt) === selectedMockCount;
           btn.className = `mm-preset-btn px-2.5 py-1 rounded-xl font-mono-num text-xs font-extrabold border transition ${
-            on ? 'bg-blue-600 text-white border-blue-700 shadow-sm' : 'app-card hover:border-blue-400'
+            on ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-indigo-700 shadow-sm' : 'app-card hover:border-indigo-400'
           }`;
         });
       }
@@ -1816,7 +1907,12 @@
     function updateQuizTimerText() {
       const m = String(Math.floor(activeQuiz.timer / 60)).padStart(2, "0");
       const s = String(activeQuiz.timer % 60).padStart(2, "0");
-      document.getElementById("qzTimer").textContent = `⏱ ${m}:${s}`;
+      const tEl = document.getElementById("qzTimer");
+      tEl.textContent = `⏱ ${m}:${s}`;
+      const urgent = activeQuiz.mode !== "practice" && activeQuiz.timer <= 30 && activeQuiz.timer > 0;
+      tEl.classList.toggle("timer-urgent", urgent);
+      tEl.classList.toggle("bg-rose-50", urgent);
+      tEl.classList.toggle("text-rose-700", urgent);
     }
 
     function togglePalette() {
@@ -1827,9 +1923,9 @@
     function renderPalette() {
       document.getElementById("qzPaletteGrid").innerHTML = activeQuiz.questions.map((_, i) => {
         let cls = "app-card";
-        if (activeQuiz.review[i]) cls = "bg-violet-600 text-white border-violet-700";
+        if (activeQuiz.review[i]) cls = "bg-purple-600 text-white border-purple-700";
         else if (activeQuiz.answers[i] !== null) cls = "bg-emerald-600 text-white border-emerald-700";
-        const ring = i === activeQuiz.idx ? "ring-2 ring-blue-500" : "";
+        const ring = i === activeQuiz.idx ? "ring-2 ring-indigo-500" : "";
         return `<button onclick="jumpQ(${i})" class="h-8 rounded-lg font-mono-num text-xs font-extrabold border ${cls} ${ring}">${i + 1}</button>`;
       }).join("");
     }
@@ -1849,8 +1945,8 @@
       document.getElementById("qzNext").classList.toggle("hidden", activeQuiz.idx === total - 1);
 
       const rb = document.getElementById("qzReviewBtn");
-      rb.style.borderColor = activeQuiz.review[activeQuiz.idx] ? "#7c3aed" : "var(--border)";
-      rb.style.color = activeQuiz.review[activeQuiz.idx] ? "#7c3aed" : "var(--text)";
+      rb.style.borderColor = activeQuiz.review[activeQuiz.idx] ? "#9333ea" : "var(--border)";
+      rb.style.color = activeQuiz.review[activeQuiz.idx] ? "#7e22ce" : "var(--text)";
 
       const locked = activeQuiz.mode === "practice" && chosen !== null;
       const letters = ["A", "B", "C", "D"];
@@ -1858,11 +1954,11 @@
       document.getElementById("qzOptions").innerHTML = q.options.map((opt, idx) => {
         let st = "border-color:var(--border); background:var(--surface);";
         if (locked) {
-          if (idx === q.ans) st = "border-color:#10b981; background:rgba(16,185,129,0.14);";
-          else if (idx === chosen) st = "border-color:#f43f5e; background:rgba(244,63,94,0.14);";
+          if (idx === q.ans) st = "border-color:#059669; background:rgba(5,150,105,0.12);";
+          else if (idx === chosen) st = "border-color:#e11d48; background:rgba(225,29,72,0.12);";
           else st += " opacity:0.55;";
         } else if (chosen === idx) {
-          st = "border-color:#2563eb; background:rgba(37,99,235,0.12);";
+          st = "border-color:#4f46e5; background:rgba(79,70,229,0.10);";
         }
         return `
           <button onclick="pickOption(${idx})" ${locked ? 'disabled' : ''} class="opt-btn w-full text-left p-3.5 rounded-2xl border-2 font-bold text-xs sm:text-sm flex items-start gap-3" style="${st}">
@@ -1874,11 +1970,15 @@
       const fb = document.getElementById("qzFeedback");
       if (locked) {
         const isRight = chosen === q.ans;
-        fb.classList.remove("hidden", "bg-emerald-500/10", "border-emerald-500/30", "bg-rose-500/10", "border-rose-500/30");
-        fb.classList.add(isRight ? "bg-emerald-500/10" : "bg-rose-500/10", isRight ? "border-emerald-500/30" : "border-rose-500/30");
+        fb.classList.remove("hidden", "bg-emerald-50", "dark:bg-emerald-500/10", "border-emerald-500/30", "bg-rose-50", "dark:bg-rose-500/10", "border-rose-500/30");
+        if (isRight) {
+          fb.classList.add("bg-emerald-50", "dark:bg-emerald-500/10", "border-emerald-500/30");
+        } else {
+          fb.classList.add("bg-rose-50", "dark:bg-rose-500/10", "border-rose-500/30");
+        }
         document.getElementById("qzFbStatus").innerHTML = isRight
-          ? `<span class="text-emerald-600 dark:text-emerald-400">✅ बिल्कुल सही उत्तर!</span>`
-          : `<span class="text-rose-600 dark:text-rose-400">❌ गलत — सही उत्तर: ${escapeHtml(q.options[q.ans])}</span>`;
+          ? `<span class="text-emerald-700 dark:text-emerald-400">✅ बिल्कुल सही उत्तर!</span>`
+          : `<span class="text-rose-700 dark:text-rose-400">❌ गलत — सही उत्तर: ${escapeHtml(q.options[q.ans])}</span>`;
         document.getElementById("qzFbExp").textContent = q.exp || "";
         const noteEl = document.getElementById("qzFbNote");
         if (q.note) {
@@ -1966,7 +2066,7 @@
       reviewFilter = f;
       document.querySelectorAll(".rf-btn").forEach(btn => {
         const on = btn.dataset.rf === f;
-        btn.className = `rf-btn px-3 py-1 rounded-xl text-xs font-extrabold ${on ? 'bg-blue-600 text-white' : 'app-card'}`;
+        btn.className = `rf-btn px-3 py-1 rounded-xl text-xs font-extrabold ${on ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white' : 'app-card'}`;
       });
       renderResultReview();
     }
@@ -1981,14 +2081,14 @@
       document.getElementById("resReviewList").innerHTML = items.length ? items.map(({ q, i, ans }) => {
         const isRight = ans === q.ans;
         const isSkip = ans === null;
-        const st = isRight ? "border-emerald-500/30 bg-emerald-500/5" : isSkip ? "border-amber-500/30 bg-amber-500/5" : "border-rose-500/30 bg-rose-500/5";
+        const st = isRight ? "border-emerald-500/30 bg-emerald-50/70 dark:bg-emerald-500/5" : isSkip ? "border-amber-500/30 bg-amber-50/70 dark:bg-amber-500/5" : "border-rose-500/30 bg-rose-50/70 dark:bg-rose-500/5";
         return `
           <div class="p-4 rounded-2xl border text-xs sm:text-sm ${st}">
             <div class="font-extrabold mb-1.5">${i + 1}. ${escapeHtml(q.q)}</div>
-            <div class="font-bold ${isRight ? 'text-emerald-600 dark:text-emerald-400' : isSkip ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400'}">
+            <div class="font-bold ${isRight ? 'text-emerald-700 dark:text-emerald-400' : isSkip ? 'text-amber-700 dark:text-amber-400' : 'text-rose-700 dark:text-rose-400'}">
               ${isRight ? '✅ आपका उत्तर सही:' : isSkip ? '⏭️ Skipped' : '❌ आपका उत्तर:'} ${isSkip ? '' : escapeHtml(q.options[ans])}
             </div>
-            ${!isRight ? `<div class="font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">✓ सही उत्तर: ${escapeHtml(q.options[q.ans])}</div>` : ''}
+            ${!isRight ? `<div class="font-bold text-emerald-700 dark:text-emerald-400 mt-0.5">✓ सही उत्तर: ${escapeHtml(q.options[q.ans])}</div>` : ''}
             ${q.exp ? `<p class="text-xs mt-1.5 leading-relaxed" style="color:var(--muted)">${escapeHtml(q.exp)}</p>` : ''}
             ${q.note ? `<div class="mt-2 text-[11px] font-extrabold text-amber-700 dark:text-amber-300">📌 ${escapeHtml(q.note)}</div>` : ''}
           </div>`;
@@ -2050,9 +2150,9 @@
       document.getElementById("keyList").innerHTML = topic.questions.map((q, i) => `
         <div class="app-card rounded-2xl p-4 sm:p-5">
           <div class="font-extrabold text-sm leading-snug mb-1.5">${i + 1}. ${escapeHtml(q.q)}</div>
-          <div class="text-xs sm:text-sm font-extrabold text-emerald-600 dark:text-emerald-400 mb-1.5">✓ ${escapeHtml(q.options[q.ans])}</div>
+          <div class="text-xs sm:text-sm font-extrabold text-emerald-700 dark:text-emerald-400 mb-1.5">✓ ${escapeHtml(q.options[q.ans])}</div>
           ${q.exp ? `<p class="text-xs leading-relaxed" style="color:var(--muted)">${escapeHtml(q.exp)}</p>` : ''}
-          ${q.note ? `<div class="mt-2 inline-block text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300">📌 ${escapeHtml(q.note)}</div>` : ''}
+          ${q.note ? `<div class="mt-2 inline-block text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-300">📌 ${escapeHtml(q.note)}</div>` : ''}
         </div>
       `).join("");
       setVisibleView("keyView");
@@ -2309,7 +2409,6 @@
       if (manual) {
         toast.classList.toggle("show");
       } else {
-        // Auto-popup only on Home view and when Login/Admin modals are closed
         const homeVisible = !document.getElementById("homeView").classList.contains("hidden");
         const loginClosed = document.getElementById("loginModal").classList.contains("hidden");
         const adminClosed = document.getElementById("adminModal").classList.contains("hidden");
@@ -2361,13 +2460,11 @@
       btnEl.disabled = true;
       btnEl.textContent = "⏳ भेजा जा रहा है...";
 
-      // 1. Save locally
       const list = getLocalFeedbackArr();
       list.unshift(entry);
       if (list.length > 200) list.length = 200;
       try { localStorage.setItem(STORAGE_FEEDBACK, JSON.stringify(list)); } catch {}
 
-      // 2. Push live to Firebase Realtime Database
       const fbUrl = getFirebaseDbUrl();
       if (fbUrl && navigator.onLine) {
         try {
@@ -2379,7 +2476,6 @@
         } catch {}
       }
 
-      // 3. Also record in Live Activity feed
       trackActivity("feedback", `⭐ ${fbRating}/5 (${fbTag}): ${entry.suggestion}`);
 
       inputEl.value = "";
@@ -2440,7 +2536,6 @@
           sessionStorage.setItem("gs_master_session_logged", "1");
           trackActivity("login", `App खोला (${currentUser.exam || "SSC"} • ${getDeviceLabel()})`);
         }
-        // App khulte hi 4 sec baad notification-style suggestion popup
         scheduleFeedbackPopup(4000);
       } else {
         document.getElementById("loginModal").classList.remove("hidden");
@@ -2456,7 +2551,7 @@
       document.querySelectorAll(".lexam-btn").forEach(btn => {
         const on = btn.dataset.exam === exam;
         btn.className = `lexam-btn py-2 rounded-xl text-xs font-extrabold border transition ${
-          on ? 'bg-blue-600 text-white border-blue-700 shadow-sm' : 'app-card hover:border-blue-400'
+          on ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-indigo-700 shadow-sm' : 'app-card hover:border-indigo-400'
         }`;
       });
     }
@@ -2667,7 +2762,7 @@
       ["users", "logs", "feedback", "cloud"].forEach(t => {
         document.getElementById("apanel-" + t).classList.toggle("hidden", t !== tab);
         document.getElementById("atab-" + t).className = t === tab
-          ? "py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white"
+          ? "py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 text-white"
           : "py-2 rounded-xl text-xs font-extrabold app-card";
       });
     }
@@ -2764,13 +2859,13 @@
 
       if (cloudConnected) {
         badge.textContent = "🟢 Cloud Live";
-        badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400";
+        badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400";
       } else if (fbUrl) {
         badge.textContent = "🟠 Cloud Offline";
-        badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400";
+        badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400";
       } else {
         badge.textContent = "🟡 Local Only";
-        badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300";
+        badge.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300";
       }
 
       const now = Date.now();
@@ -2819,8 +2914,8 @@
           <div class="p-3.5 rounded-2xl border space-y-1.5 text-xs" style="border-color:var(--border); background:var(--surface-2)">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="font-extrabold text-blue-600 dark:text-blue-400 truncate">${escapeHtml(f.userName || "Guest")}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300">${escapeHtml(f.category || "सुझाव")}</span>
+                <span class="font-extrabold text-indigo-600 dark:text-indigo-400 truncate">${escapeHtml(f.userName || "Guest")}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300">${escapeHtml(f.category || "सुझाव")}</span>
               </div>
               <span class="font-mono-num text-[10px] font-bold" style="color:var(--muted)">${f.ts ? formatTimeIST(f.ts) : ""}</span>
             </div>
@@ -2844,7 +2939,7 @@
         <div class="p-3.5 rounded-2xl border flex flex-col justify-between gap-2" style="border-color:var(--border); background:var(--surface-2)">
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">
                 ${escapeHtml((u.name || "U").charAt(0).toUpperCase())}
               </div>
               <div class="min-w-0">
@@ -2852,7 +2947,7 @@
                 <div class="text-[10px] font-bold" style="color:var(--muted)">${escapeHtml(u.exam || "SSC")} • ${escapeHtml(u.device || "📱")}</div>
               </div>
             </div>
-            <span class="text-[10px] font-mono-num font-extrabold px-2 py-0.5 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 shrink-0">
+            <span class="text-[10px] font-mono-num font-extrabold px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 shrink-0">
               ${u.actionsCount || 0} Actions
             </span>
           </div>
@@ -2865,7 +2960,7 @@
 
           <div class="flex items-center justify-between pt-2 border-t text-[11px] font-extrabold" style="border-color:var(--border)">
             <span>🔑 ${u.loginCount || 1} Visits • 🏆 ${u.testsDone || 0} Tests${typeof u.avgAcc === "number" ? ` (${u.avgAcc}%)` : ''}</span>
-            <button onclick="viewSingleUserLogs('${escapeHtml(u.id)}')" class="text-blue-600 dark:text-blue-400 hover:underline">History →</button>
+            <button onclick="viewSingleUserLogs('${escapeHtml(u.id)}')" class="text-indigo-600 dark:text-indigo-400 hover:underline">History →</button>
           </div>
         </div>
       `).join("");
@@ -2891,19 +2986,19 @@
       }).slice(0, 200);
 
       const typeMeta = {
-        login:         { icon: "🔑", cls: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" },
-        logout:        { icon: "🚪", cls: "bg-slate-500/15 text-slate-600 dark:text-slate-300" },
-        feedback:      { icon: "⭐", cls: "bg-amber-500/20 text-amber-700 dark:text-amber-300" },
-        test_start:    { icon: "▶",  cls: "bg-blue-500/15 text-blue-600 dark:text-blue-400" },
-        test_complete: { icon: "🏆", cls: "bg-amber-500/15 text-amber-700 dark:text-amber-300" },
-        flashcards:    { icon: "🃏", cls: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400" },
-        key:           { icon: "📖", cls: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300" },
-        book:          { icon: "📚", cls: "bg-amber-500/15 text-amber-700 dark:text-amber-300" },
-        pdf:           { icon: "📥", cls: "bg-rose-500/15 text-rose-600 dark:text-rose-400" },
-        module:        { icon: "🧠", cls: "bg-teal-500/15 text-teal-700 dark:text-teal-300" },
-        ai_import:     { icon: "⚡", cls: "bg-violet-500/15 text-violet-700 dark:text-violet-300" },
-        drill:         { icon: "📂", cls: "bg-blue-500/10 text-blue-600 dark:text-blue-400" },
-        tab:           { icon: "📑", cls: "bg-slate-500/10 text-slate-600 dark:text-slate-300" }
+        login:         { icon: "🔑", cls: "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" },
+        logout:        { icon: "🚪", cls: "bg-slate-100 dark:bg-slate-500/15 text-slate-600 dark:text-slate-300" },
+        feedback:      { icon: "⭐", cls: "bg-amber-50 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300" },
+        test_start:    { icon: "▶",  cls: "bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300" },
+        test_complete: { icon: "🏆", cls: "bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300" },
+        flashcards:    { icon: "🃏", cls: "bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300" },
+        key:           { icon: "📖", cls: "bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300" },
+        book:          { icon: "📚", cls: "bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300" },
+        pdf:           { icon: "📥", cls: "bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400" },
+        module:        { icon: "🧠", cls: "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" },
+        ai_import:     { icon: "⚡", cls: "bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300" },
+        drill:         { icon: "📂", cls: "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300" },
+        tab:           { icon: "📑", cls: "bg-slate-100 dark:bg-slate-500/10 text-slate-600 dark:text-slate-300" }
       };
 
       const wrap = document.getElementById("admLogsList");
@@ -2913,14 +3008,14 @@
       }
 
       wrap.innerHTML = filtered.map(l => {
-        const tm = typeMeta[l.type] || { icon: "📌", cls: "bg-blue-500/10 text-blue-600" };
+        const tm = typeMeta[l.type] || { icon: "📌", cls: "bg-indigo-50 text-indigo-700" };
         return `
           <div class="p-3 rounded-2xl border flex items-start justify-between gap-2.5 text-xs" style="border-color:var(--border); background:var(--surface-2)">
             <div class="flex items-start gap-2.5 min-w-0">
               <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 ${tm.cls}">${tm.icon}</span>
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-                  <span class="font-extrabold text-blue-600 dark:text-blue-400">${escapeHtml(l.userName || "Unknown")}</span>
+                  <span class="font-extrabold text-indigo-600 dark:text-indigo-400">${escapeHtml(l.userName || "Unknown")}</span>
                   <span class="text-[10px] font-bold" style="color:var(--muted)">• ${escapeHtml(l.device || "")}</span>
                 </div>
                 <div class="font-semibold leading-snug break-words">${escapeHtml(l.detail)}</div>
