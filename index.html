@@ -81,43 +81,7 @@
       background: rgba(79, 70, 229, 0.06);
     }
 
-    /* 3D Flip Flashcard */
-    .fc-scene {
-      perspective: 1200px;
-      min-height: 300px;
-    }
-    .fc-card {
-      position: relative;
-      width: 100%;
-      min-height: 300px;
-      transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      cursor: pointer;
-    }
-    .fc-card.flipped {
-      transform: rotateY(180deg);
-    }
-    .fc-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 1.5rem;
-      background: var(--surface);
-      border: 2.5px solid #4f46e5;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .fc-back {
-      transform: rotateY(180deg);
-      border-color: #059669;
-      overflow-y: auto;
-    }
-    .fc-card .fc-back { pointer-events: none; }
-    .fc-card.flipped .fc-back { pointer-events: auto; }
-    .fc-card.flipped .fc-face:not(.fc-back) { pointer-events: none; }
+    
 
     /* Notification-Style Suggestion & Rating Widget */
     #fbFab {
@@ -362,7 +326,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
           <h2 id="sectionHeading" class="font-extrabold text-base sm:text-lg leading-tight">📖 Class Notes (Line-by-Line)</h2>
-          <p id="sectionSubheading" class="text-xs font-semibold mt-0.5" style="color:var(--muted)">हर लेक्चर से लाइन-बाई-लाइन अभ्यास, फ्लैशकार्ड व रिवीज़न की</p>
+          <p id="sectionSubheading" class="text-xs font-semibold mt-0.5" style="color:var(--muted)">हर लेक्चर की सम्पूर्ण थ्योरी, क्लियर मॉक टेस्ट व रिवीज़न की</p>
         </div>
 
         <div id="searchBarWrap" class="relative sm:w-72 shrink-0">
@@ -543,44 +507,27 @@
       </div>
     </section>
 
-    <!-- ================= 3D FLIP FLASHCARDS VIEW ================= -->
-    <section id="flashcardView" class="hidden view-panel max-w-2xl mx-auto">
-      <div class="flex items-center justify-between gap-3 mb-4">
-        <button onclick="goHome()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface)">← वापस</button>
-        <div class="text-center min-w-0">
-          <div id="fcTitle" class="font-extrabold text-sm truncate">Flashcards</div>
-          <div id="fcCounter" class="font-mono-num text-xs font-bold text-indigo-600 dark:text-indigo-400">1 / 18</div>
-        </div>
-        <button onclick="shuffleFlashcards()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface)">🔀 Shuffle</button>
-      </div>
-
-      <div class="fc-scene mb-5" onclick="document.getElementById('fcCard').classList.toggle('flipped')">
-        <div id="fcCard" class="fc-card">
-          <div class="fc-face shadow-md">
-            <div>
-              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">प्रश्न</span>
-              <h3 id="fcFrontQ" class="font-extrabold text-base sm:text-lg leading-relaxed mt-4"></h3>
-            </div>
-            <div class="pt-3 border-t flex items-center justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400" style="border-color:var(--border)">
-              <span>🔄 Tap / Space to Flip</span>
-              <span>उत्तर देखें →</span>
+    <!-- ================= CONSOLIDATED LECTURE THEORY VIEW ================= -->
+    <section id="theoryView" class="hidden view-panel max-w-4xl mx-auto">
+      <div class="app-card rounded-3xl p-4 sm:p-6 mb-4 shadow-sm border-2 border-indigo-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <button onclick="goHome()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold shrink-0 hover:border-indigo-400 transition" style="border-color:var(--border); background:var(--surface-2)">← वापस</button>
+            <div class="min-w-0">
+              <span id="thBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">Lecture Theory</span>
+              <h2 id="thTitle" class="font-extrabold text-base sm:text-lg leading-tight mt-0.5 truncate">सम्पूर्ण थ्योरी</h2>
             </div>
           </div>
-
-          <div class="fc-face fc-back shadow-md">
-            <div>
-              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">सही उत्तर</span>
-              <div id="fcBackAns" class="font-extrabold text-base sm:text-lg text-emerald-700 dark:text-emerald-400 mt-3 mb-2"></div>
-              <p id="fcBackExp" class="text-xs sm:text-sm font-medium leading-relaxed mb-3" style="color:var(--text)"></p>
-            </div>
-            <div id="fcBackNote" class="hidden text-xs font-extrabold p-3 rounded-xl bg-amber-50 dark:bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300"></div>
-          </div>
+          <button id="thStartMockBtn" onclick="startMockFromTheory()" class="duo-btn btn-shimmer px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs font-extrabold flex items-center gap-1.5 shrink-0">
+            <span>▶</span><span>Start Mock Test</span>
+          </button>
         </div>
       </div>
-
-      <div class="flex items-center justify-between gap-3">
-        <button onclick="fcNav(-1)" class="duo-btn flex-1 py-3 rounded-2xl border-2 text-xs sm:text-sm font-extrabold" style="border-color:var(--border); background:var(--surface)">← पिछला कार्ड</button>
-        <button onclick="fcNav(1)" class="duo-btn flex-1 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs sm:text-sm font-extrabold">अगला कार्ड →</button>
+      <div id="thContent" class="space-y-4"></div>
+      <div class="mt-5 flex justify-center">
+        <button onclick="startMockFromTheory()" class="duo-btn btn-shimmer px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-md">
+          <span>▶</span><span>थ्योरी पढ़ ली? अब Mock Test दें</span>
+        </button>
       </div>
     </section>
 
@@ -901,7 +848,7 @@
               <option value="feedback">⭐ Feedback / Rating</option>
               <option value="test_complete">🏆 Test Completed</option>
               <option value="test_start">▶ Test Started</option>
-              <option value="flashcards">🃏 Flashcards</option>
+              <option value="theory">📘 Lecture Theory</option>
               <option value="key">📖 Revision Key</option>
               <option value="book">📚 3D Books</option>
               <option value="module">🧠 Modules</option>
@@ -1087,7 +1034,7 @@
     ];
 
     const TAB_META = {
-      notes: { title: "📖 Class Notes (Line-by-Line)", sub: "हर लेक्चर से लाइन-बाई-लाइन अभ्यास, फ्लैशकार्ड व रिवीज़न की" },
+      notes: { title: "📖 Class Notes (Line-by-Line)", sub: "हर लेक्चर की सम्पूर्ण थ्योरी, क्लियर मॉक टेस्ट व रिवीज़न की" },
       pyq:   { title: "🏛️ Exam PYQs (SSC & CDS)",      sub: "पिछले वर्षों के महत्वपूर्ण प्रश्नों का विषयवार अभ्यास" },
       ai:    { title: "⚡ AI New Pattern Tests",       sub: "कथन-निष्कर्ष, मिलान और नए ट्रेंड आधारित प्रश्न" },
       vault: { title: "🛡️ Mistake Vault",              sub: "गलत हुए प्रश्नों का ऑटो-सेव संग्रह — कमजोर टॉपिक्स पक्के करें" }
@@ -1123,8 +1070,8 @@
     let activeQuiz = { title: "", mode: "practice", isVault: false, questions: [], answers: [], review: [], idx: 0, timer: 0, timerId: null };
     let reviewFilter = "all";
 
-    // Flashcard State
-    let fcState = { title: "", list: [], idx: 0 };
+    // Theory View State
+    let activeTheoryRef = null;
 
     function escapeHtml(str) {
       return String(str || "")
@@ -1163,14 +1110,7 @@
         document.getElementById("installAppBtn").classList.add("hidden");
       });
 
-      // Keyboard shortcuts for Flashcards
-      document.addEventListener("keydown", (e) => {
-        if (!document.getElementById("flashcardView").classList.contains("hidden")) {
-          if (e.code === "Space") { e.preventDefault(); document.getElementById("fcCard").classList.toggle("flipped"); }
-          else if (e.code === "ArrowRight") fcNav(1);
-          else if (e.code === "ArrowLeft") fcNav(-1);
-        }
-      });
+      
 
       updateStatsUI();
       initUserSession();
@@ -1221,7 +1161,7 @@
 
     // ================= NAVIGATION & DATA LOADING =================
     function setVisibleView(viewId) {
-      ["homeView", "quizView", "resultView", "flashcardView", "keyView"].forEach(id => {
+      ["homeView", "quizView", "resultView", "theoryView", "keyView"].forEach(id => {
         document.getElementById(id).classList.toggle("hidden", id !== viewId);
       });
       // Hide bottom nav & feedback widget during active study/test views
@@ -1408,6 +1348,7 @@
           subtitle: t.subtitle || t.sub || t.description || "",
           file: t.file || "",
           questions: normQs,
+          theory: Array.isArray(t.theory) ? t.theory : [],
           subTopics,
           previewSections,
           questionCount: qCount,
@@ -1453,6 +1394,9 @@
       if (!normQs.length) return null;
 
       topic.questions = normQs;
+      if (rawJson && !Array.isArray(rawJson) && Array.isArray(rawJson.theory)) {
+        topic.theory = rawJson.theory;
+      }
       topic.subTopics = buildSubTopics(topic.id, normQs);
       topic.questionCount = normQs.length;
       topic.boxCount = topic.subTopics.length;
@@ -1519,8 +1463,8 @@
                     <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="duo-btn px-3.5 py-2 rounded-xl bg-purple-600 border-purple-800 text-white text-xs font-extrabold flex items-center gap-1">
                       <span>🔥</span><span>Full Lec Test (${parent.questions.length})</span>
                     </button>
-                    <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
-                      🃏 All Cards
+                    <button onclick="openLectureTheory('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
+                      📘 Full Theory
                     </button>
                     <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}')" class="px-3 py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
                       📖 Full Key
@@ -1556,8 +1500,8 @@
                         <span>▶</span><span>Start Test</span>
                       </button>
                       <div class="grid grid-cols-2 gap-2">
-                        <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
-                          🃏 Cards
+                        <button onclick="openLectureTheory('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
+                          📘 Theory
                         </button>
                         <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(parent.id)}','${escapeHtml(sub.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
                           📖 Key
@@ -1634,8 +1578,8 @@
                     <button onclick="openTopicModal('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
                       ⚡ Full Test (${totalQs})
                     </button>
-                    <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
-                      🃏 All Cards
+                    <button onclick="openLectureTheory('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
+                      📘 Full Theory
                     </button>
                   </div>
                 </div>
@@ -1661,8 +1605,8 @@
                   <span>▶</span><span>Start Test</span>
                 </button>
                 <div class="grid grid-cols-2 gap-2">
-                  <button onclick="openFlashcards('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
-                    🃏 Cards
+                  <button onclick="openLectureTheory('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
+                    📘 Theory
                   </button>
                   <button onclick="openRevisionKey('${activeTab}','${activeSubject}','${escapeHtml(t.id)}')" class="py-2 rounded-xl border text-xs font-extrabold transition hover:border-indigo-400" style="border-color:var(--border); background:var(--surface-2)">
                     📖 Key
@@ -1695,7 +1639,6 @@
           <div class="text-xs font-extrabold">कुल सेव गलतियाँ: <span class="text-rose-700 dark:text-rose-400">${mistakeVault.length} प्रश्न</span></div>
           <div class="flex flex-wrap gap-2">
             <button onclick="startVaultQuiz()" class="duo-btn px-4 py-2 rounded-xl bg-rose-600 border-rose-800 text-white text-xs font-extrabold">▶ Practice All (${mistakeVault.length})</button>
-            <button onclick="openVaultFlashcards()" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface-2)">🃏 Cards</button>
             <button onclick="clearVault()" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 text-xs font-extrabold">🗑️ Clear</button>
           </div>
         </div>
@@ -2100,45 +2043,70 @@
       if (wrongQs.length) launchQuiz(activeQuiz.title + " (Wrong Only)", wrongQs, "practice", activeQuiz.isVault);
     }
 
-    // ================= 3D FLIP FLASHCARDS =================
-    async function openFlashcards(tab, subject, id, subId = null) {
+    // ================= CONSOLIDATED LECTURE THEORY VIEW =================
+    async function openLectureTheory(tab, subject, id, subId = null) {
       const topic = await findTopic(tab, subject, id, subId);
       if (!topic) return;
-      fcState = { title: topic.title, list: [...topic.questions], idx: 0 };
-      setVisibleView("flashcardView");
-      renderFlashcard();
-      trackActivity("flashcards", `3D Flashcards खोले: ${topic.title} (${topic.questions.length} Cards)`);
-    }
-    function openVaultFlashcards() {
-      if (!mistakeVault.length) return;
-      fcState = { title: "🛡️ Mistake Vault Cards", list: [...mistakeVault], idx: 0 };
-      setVisibleView("flashcardView");
-      renderFlashcard();
-    }
-    function shuffleFlashcards() {
-      fcState.list = shuffleArr(fcState.list);
-      fcState.idx = 0;
-      renderFlashcard();
-    }
-    function fcNav(dir) {
-      fcState.idx = (fcState.idx + dir + fcState.list.length) % fcState.list.length;
-      renderFlashcard();
-    }
-    function renderFlashcard() {
-      const item = fcState.list[fcState.idx];
-      document.getElementById("fcCard").classList.remove("flipped");
-      document.getElementById("fcTitle").textContent = fcState.title;
-      document.getElementById("fcCounter").textContent = `${fcState.idx + 1} / ${fcState.list.length}`;
-      document.getElementById("fcFrontQ").textContent = item.q;
-      document.getElementById("fcBackAns").textContent = "✓ " + item.options[item.ans];
-      document.getElementById("fcBackExp").textContent = item.exp || "";
-      const noteEl = document.getElementById("fcBackNote");
-      if (item.note) {
-        noteEl.textContent = "📌 " + item.note;
-        noteEl.classList.remove("hidden");
+      activeTheoryRef = { tab, subject, id, subId };
+
+      document.getElementById("thBadge").textContent = `${topic.lec} • सम्पूर्ण थ्योरी (One-Place Notes)`;
+      document.getElementById("thTitle").textContent = topic.title;
+
+      const thWrap = document.getElementById("thContent");
+      const theorySections = Array.isArray(topic.theory) && topic.theory.length ? topic.theory : null;
+
+      if (theorySections) {
+        thWrap.innerHTML = theorySections.map((sec, idx) => `
+          <div class="app-card card-lift rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center gap-2.5 mb-3 pb-2 border-b" style="border-color:var(--border)">
+              <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">${String(idx + 1).padStart(2, "0")}</span>
+              <h3 class="font-extrabold text-sm sm:text-base leading-snug">${escapeHtml(sec.heading || sec.title)}</h3>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm leading-relaxed font-medium">
+              ${(sec.points || []).map(pt => `<li class="flex items-start gap-2"><span class="text-indigo-600 dark:text-indigo-400 font-extrabold mt-0.5">▸</span><span>${escapeHtml(pt)}</span></li>`).join("")}
+            </ul>
+            ${sec.trick ? `<div class="mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-500/15 border-l-4 border-amber-500 text-amber-950 dark:text-amber-200 text-xs font-extrabold">💡 ट्रिक / खास नोट: ${escapeHtml(sec.trick)}</div>` : ''}
+          </div>
+        `).join("");
       } else {
-        noteEl.classList.add("hidden");
+        // Auto-build clean consolidated theory from questions if JSON has no separate theory array
+        const grouped = {};
+        const order = [];
+        topic.questions.forEach(q => {
+          const secName = q.section || "प्रमुख परीक्षा बिंदु (Key Concepts)";
+          if (!grouped[secName]) { grouped[secName] = []; order.push(secName); }
+          grouped[secName].push(q);
+        });
+
+        thWrap.innerHTML = order.map((secName, idx) => `
+          <div class="app-card card-lift rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center gap-2.5 mb-3 pb-2 border-b" style="border-color:var(--border)">
+              <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-mono-num text-xs font-extrabold flex items-center justify-center shrink-0">${String(idx + 1).padStart(2, "0")}</span>
+              <h3 class="font-extrabold text-sm sm:text-base leading-snug">${escapeHtml(secName)}</h3>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
+              ${grouped[secName].map(q => `
+                <li class="flex items-start gap-2">
+                  <span class="text-indigo-600 dark:text-indigo-400 font-extrabold mt-0.5">▸</span>
+                  <div>
+                    <span class="font-extrabold text-slate-900 dark:text-white">${escapeHtml(q.options[q.ans])}</span>
+                    ${q.exp ? ` — <span class="font-medium" style="color:var(--muted)">${escapeHtml(q.exp)}</span>` : ''}
+                    ${q.note ? `<div class="mt-1 text-[11px] font-extrabold text-amber-800 dark:text-amber-300">📌 ${escapeHtml(q.note)}</div>` : ''}
+                  </div>
+                </li>`).join("")}
+            </ul>
+          </div>
+        `).join("");
       }
+
+      setVisibleView("theoryView");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      trackActivity("theory", `Theory पढ़ी: ${topic.lec} — ${topic.title}`);
+    }
+
+    function startMockFromTheory() {
+      if (!activeTheoryRef) return;
+      openTopicModal(activeTheoryRef.tab, activeTheoryRef.subject, activeTheoryRef.id, activeTheoryRef.subId);
     }
 
     // ================= LINE-BY-LINE REVISION KEY =================
@@ -2991,7 +2959,7 @@
         feedback:      { icon: "⭐", cls: "bg-amber-50 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300" },
         test_start:    { icon: "▶",  cls: "bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300" },
         test_complete: { icon: "🏆", cls: "bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300" },
-        flashcards:    { icon: "🃏", cls: "bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300" },
+        theory:        { icon: "📘", cls: "bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300" },
         key:           { icon: "📖", cls: "bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300" },
         book:          { icon: "📚", cls: "bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300" },
         pdf:           { icon: "📥", cls: "bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400" },
