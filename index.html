@@ -3317,35 +3317,70 @@
       progPct.textContent = "5%";
       progBar.style.width = "5%";
 
-      const urlsToCache = new Set([
+      const corePages = [
         "./",
         "./index.html",
         "./books.html",
+        "./articles.html",
+        "./marathons.html",
+        "./mindmap.html"
+      ];
+
+      const urlsToCache = new Set([
+        ...corePages,
         "./manifest.json",
+        "./icon.svg",
+        "./icon-192.png",
         "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
         "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"
       ]);
 
-      // Step 1: Discover all master JSONs + their lecture JSONs & PDFs in parallel
-      const tabsToScan = ["notes", "pyq", "ai"];
-      const masterUrls = [];
-      tabsToScan.forEach(tb => {
-        SUBJECTS.forEach(s => masterUrls.push(`data/${tb}/${s.key}.json`));
-      });
-
       const cache = ("caches" in window) ? await caches.open(OFFLINE_CACHE_NAME) : null;
 
+      // Step 1A: Cache all core HTML pages (Books, Articles, Marathons, Mind Map) & auto-discover any JSON links inside them
+      const discoveredMasterJsons = new Set();
       await Promise.allSettled(
-        masterUrls.map(async (mUrl) => {
+        corePages.map(async (pUrl) => {
+          try {
+            const res = await fetch(pUrl, { cache: "no-cache" });
+            if (res && res.ok) {
+              if (cache) await cache.put(pUrl, res.clone());
+              const text = await res.text();
+              const matches = text.match(/["'`](data\/[^"'`\s]+\.json)["'`]/g) || [];
+              matches.forEach(m => {
+                const clean = m.slice(1, -1);
+                if (!clean.includes("${")) discoveredMasterJsons.add(clean);
+              });
+            }
+          } catch (_) {}
+        })
+      );
+
+      // Step 1B: Discover all Notes, PYQ, AI & Books master JSONs + their chapter/lecture JSONs & PDFs
+      const tabsToScan = ["notes", "pyq", "ai", "books"];
+      tabsToScan.forEach(tb => {
+        SUBJECTS.forEach(s => {
+          discoveredMasterJsons.add(`data/${tb}/${s.key}.json`);
+          if (tb === "books") discoveredMasterJsons.add(`data/books/${s.key}/index.json`);
+        });
+      });
+
+      await Promise.allSettled(
+        Array.from(discoveredMasterJsons).map(async (mUrl) => {
           try {
             const res = await fetch(mUrl, { cache: "no-cache" });
             if (res && res.ok) {
               if (cache) await cache.put(mUrl, res.clone());
               const json = await res.json();
-              const list = Array.isArray(json) ? json : (json.topics || json.lectures || json.sets || []);
+              const list = Array.isArray(json)
+                ? json
+                : (json.topics || json.lectures || json.sets || json.chapters || json.books || []);
               list.forEach(item => {
-                if (item && item.file) urlsToCache.add(item.file);
-                if (item && item.pdf) urlsToCache.add(item.pdf);
+                if (!item || typeof item !== "object") return;
+                if (item.file) urlsToCache.add(item.file);
+                if (item.pdf) urlsToCache.add(item.pdf);
+                if (item.json) urlsToCache.add(item.json);
+                if (item.url && String(item.url).endsWith(".json")) urlsToCache.add(item.url);
               });
             }
           } catch (_) {}
