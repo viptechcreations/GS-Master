@@ -262,6 +262,9 @@
         <button id="headerUserPill" onclick="openProfileModal()" class="hidden px-2.5 py-1.5 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 max-w-[125px] sm:max-w-[160px] transition hover:border-indigo-500" style="border-color:var(--border); background:var(--surface-2)" title="User Profile">
           <span>👤</span><span id="headerUserName" class="truncate">Student</span>
         </button>
+        <button id="offlineTimerBtn" onclick="openOfflinePackModal(true)" class="px-2.5 py-1.5 rounded-xl border text-[11px] font-extrabold flex items-center gap-1 transition hover:border-indigo-500" style="border-color:var(--border); background:var(--surface-2)" title="24h Offline Pack Status">
+          <span id="offlineTimerIcon">📥</span><span id="offlineTimerText" class="font-mono-num">Offline</span>
+        </button>
         <span id="offlineBadge" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400 border border-amber-500/40">
           📡 Offline
         </span>
@@ -919,6 +922,55 @@
     </div>
   </div>
 
+  <!-- ================= 24-HOUR OFFLINE SYNC POPUP MODAL ================= -->
+  <div id="offlinePackModal" class="hidden fixed inset-0 z-[69] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="app-card modal-pop rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border-2 border-indigo-500/35">
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white text-xl flex items-center justify-center shadow-md shrink-0">📥</div>
+          <div>
+            <h3 class="font-extrabold text-base leading-tight">बिना इंटरनेट (Offline) चलाएँ?</h3>
+            <p class="text-[11px] font-semibold mt-0.5 text-indigo-600 dark:text-indigo-400">24-Hour Auto-Reset Offline Pack</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeOfflinePackModal()" class="w-8 h-8 rounded-xl text-rose-500 font-bold hover:bg-rose-500/15 shrink-0">✕</button>
+      </div>
+
+      <p id="opDescText" class="text-xs sm:text-sm font-semibold leading-relaxed mb-4" style="color:var(--muted)">
+        अगर आप बिना इंटरनेट के भी पूरा ऐप स्मूथ चलाना चाहते हैं, तो नीचे क्लिक करें — <strong>10–15 सेकंड में सभी Notes, PYQ JSON और PDFs</strong> एक साथ सेव हो जाएंगे और <strong>24 घंटे</strong> तक बिना नेट के चलेंगे!
+      </p>
+
+      <!-- Active 24h Countdown Box (shown when already synced) -->
+      <div id="opActiveBox" class="hidden mb-4 p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-500/35 text-center">
+        <div class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">✅ Offline Mode Active है</div>
+        <div id="opModalCountdown" class="font-mono-num text-xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-1">23:59:59</div>
+        <div id="opCachedStats" class="text-[11px] font-semibold mt-1" style="color:var(--muted)">24 घंटे बाद कैश अपने-आप रीसेट हो जाएगा</div>
+      </div>
+
+      <!-- Live Progress Box (shown during download) -->
+      <div id="opProgressBox" class="hidden mb-4 p-3.5 rounded-2xl border space-y-2" style="border-color:var(--border); background:var(--surface-2)">
+        <div class="flex items-center justify-between text-xs font-extrabold">
+          <span id="opProgressStatus">⏳ फ़ाइलें स्कैन हो रही हैं...</span>
+          <span id="opProgressPct" class="font-mono-num text-indigo-600 dark:text-indigo-400">0%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+          <div id="opProgressBar" class="h-full bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full transition-all duration-200" style="width:0%"></div>
+        </div>
+        <div id="opProgressDetail" class="text-[10px] font-semibold truncate" style="color:var(--muted)">कृपया कुछ सेकंड प्रतीक्षा करें...</div>
+      </div>
+
+      <div class="space-y-2">
+        <button id="opStartBtn" type="button" onclick="startFullOfflineDownload()" class="duo-btn btn-shimmer w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 border-indigo-800 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 shadow-md">
+          <span>⚡</span><span id="opStartBtnText">हाँ, सभी JSON + PDFs लोड करें (24h)</span>
+        </button>
+        <div class="flex gap-2">
+          <button id="opResetBtn" type="button" onclick="manualResetOfflinePack()" class="hidden flex-1 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/25 text-xs font-extrabold">🗑️ Reset Cache</button>
+          <button type="button" onclick="closeOfflinePackModal(true)" class="flex-1 py-2 rounded-xl border text-xs font-extrabold" style="border-color:var(--border); background:var(--surface-2); color:var(--muted)">बाद में</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= PWA INSTALL GUIDE MODAL ================= -->
   <div id="installModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="app-card rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-indigo-500/30">
@@ -1130,6 +1182,7 @@
 
       updateStatsUI();
       initUserSession();
+      initOfflineTimerAndPopup();
       switchTab("notes");
     }
 
@@ -3120,6 +3173,226 @@
     function closePdfViewer() {
       document.getElementById("pdfViewerModal").classList.add("hidden");
       pdfDoc = null;
+    }
+
+    // ================= 24-HOUR ONE-CLICK OFFLINE PACK & LIVE TIMER =================
+    const STORAGE_OFFLINE_EXPIRY = "gs_master_offline_expiry_v2";
+    const STORAGE_OFFLINE_COUNT = "gs_master_offline_count_v2";
+    const OFFLINE_CACHE_NAME = "master-offline-24h-v2-runtime";
+    const OFFLINE_TTL_MS = 24 * 60 * 60 * 1000;
+    let offlineTimerInterval = null;
+    let isDownloadingOffline = false;
+
+    function formatCountdownHMS(msLeft) {
+      const totalSec = Math.max(0, Math.floor(msLeft / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function sendSwMessage(payload) {
+      if ("serviceWorker" in navigator) {
+        if (navigator.serviceWorker.controller) {
+          navigator.serviceWorker.controller.postMessage(payload);
+        }
+        navigator.serviceWorker.ready.then(reg => {
+          if (reg && reg.active) reg.active.postMessage(payload);
+        }).catch(() => {});
+      }
+    }
+
+    function updateOfflineTimerUI() {
+      const expiry = Number(localStorage.getItem(STORAGE_OFFLINE_EXPIRY) || 0);
+      const count = Number(localStorage.getItem(STORAGE_OFFLINE_COUNT) || 0);
+      const now = Date.now();
+      const left = expiry - now;
+
+      const btn = document.getElementById("offlineTimerBtn");
+      const iconEl = document.getElementById("offlineTimerIcon");
+      const txtEl = document.getElementById("offlineTimerText");
+      const activeBox = document.getElementById("opActiveBox");
+      const modalCd = document.getElementById("opModalCountdown");
+      const cachedStats = document.getElementById("opCachedStats");
+      const resetBtn = document.getElementById("opResetBtn");
+      const startBtnTxt = document.getElementById("opStartBtnText");
+
+      if (expiry > 0 && left > 0) {
+        const hms = formatCountdownHMS(left);
+        if (iconEl) iconEl.textContent = "⚡";
+        if (txtEl) txtEl.textContent = hms;
+        if (btn) {
+          btn.style.borderColor = "#059669";
+          btn.style.color = "#047857";
+        }
+        if (activeBox) activeBox.classList.remove("hidden");
+        if (modalCd) modalCd.textContent = hms;
+        if (cachedStats) cachedStats.textContent = `${count} फ़ाइलें (JSON + PDF) सेव हैं • 24h बाद ऑटो-रीसेट`;
+        if (resetBtn) resetBtn.classList.remove("hidden");
+        if (startBtnTxt && !isDownloadingOffline) startBtnTxt.textContent = "🔄 फिर से अपडेट करें (Fresh 24h)";
+      } else {
+        if (expiry > 0 && left <= 0) {
+          // 24 hours expired -> Auto reset!
+          localStorage.removeItem(STORAGE_OFFLINE_EXPIRY);
+          localStorage.removeItem(STORAGE_OFFLINE_COUNT);
+          sendSwMessage({ type: "RESET_OFFLINE_CACHE" });
+          if ("caches" in window) {
+            caches.delete(OFFLINE_CACHE_NAME).catch(() => {});
+          }
+        }
+        if (iconEl) iconEl.textContent = "📥";
+        if (txtEl) txtEl.textContent = "Offline";
+        if (btn) {
+          btn.style.borderColor = "var(--border)";
+          btn.style.color = "var(--text)";
+        }
+        if (activeBox) activeBox.classList.add("hidden");
+        if (resetBtn) resetBtn.classList.add("hidden");
+        if (startBtnTxt && !isDownloadingOffline) startBtnTxt.textContent = "हाँ, सभी JSON + PDFs लोड करें (24h)";
+      }
+    }
+
+    function initOfflineTimerAndPopup() {
+      updateOfflineTimerUI();
+      if (offlineTimerInterval) clearInterval(offlineTimerInterval);
+      offlineTimerInterval = setInterval(updateOfflineTimerUI, 1000);
+
+      // Show auto popup on app open if online & not already synced for 24h
+      const expiry = Number(localStorage.getItem(STORAGE_OFFLINE_EXPIRY) || 0);
+      const dismissedThisSession = sessionStorage.getItem("gs_offline_popup_dismissed");
+      if (navigator.onLine && (!expiry || Date.now() >= expiry) && !dismissedThisSession) {
+        setTimeout(() => {
+          const loginHidden = document.getElementById("loginModal").classList.contains("hidden");
+          const homeVisible = !document.getElementById("homeView").classList.contains("hidden");
+          if (loginHidden && homeVisible) {
+            openOfflinePackModal(false);
+          }
+        }, 1400);
+      }
+    }
+
+    function openOfflinePackModal(manual = false) {
+      updateOfflineTimerUI();
+      document.getElementById("offlinePackModal").classList.remove("hidden");
+    }
+
+    function closeOfflinePackModal(rememberDismiss = false) {
+      if (isDownloadingOffline) return;
+      if (rememberDismiss) sessionStorage.setItem("gs_offline_popup_dismissed", "1");
+      document.getElementById("offlinePackModal").classList.add("hidden");
+    }
+
+    async function manualResetOfflinePack() {
+      if (!confirm("क्या आप 24-घंटे का ऑफलाइन कैश अभी रीसेट करना चाहते हैं?")) return;
+      localStorage.removeItem(STORAGE_OFFLINE_EXPIRY);
+      localStorage.removeItem(STORAGE_OFFLINE_COUNT);
+      sendSwMessage({ type: "RESET_OFFLINE_CACHE" });
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      updateOfflineTimerUI();
+    }
+
+    async function startFullOfflineDownload() {
+      if (isDownloadingOffline) return;
+      if (!navigator.onLine) {
+        alert("कृपया पहले इंटरनेट ऑन करें ताकि सभी JSON और PDFs डाउनलोड हो सकें।");
+        return;
+      }
+
+      isDownloadingOffline = true;
+      const startBtn = document.getElementById("opStartBtn");
+      const startTxt = document.getElementById("opStartBtnText");
+      const progBox = document.getElementById("opProgressBox");
+      const progStatus = document.getElementById("opProgressStatus");
+      const progPct = document.getElementById("opProgressPct");
+      const progBar = document.getElementById("opProgressBar");
+      const progDetail = document.getElementById("opProgressDetail");
+
+      startBtn.disabled = true;
+      startTxt.textContent = "⏳ डाउनलोड हो रहा है...";
+      progBox.classList.remove("hidden");
+      progStatus.textContent = "🔍 सभी Notes व PYQ फ़ाइलें खोजी जा रही हैं...";
+      progPct.textContent = "5%";
+      progBar.style.width = "5%";
+
+      const urlsToCache = new Set([
+        "./",
+        "./index.html",
+        "./books.html",
+        "./manifest.json",
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"
+      ]);
+
+      // Step 1: Discover all master JSONs + their lecture JSONs & PDFs in parallel
+      const tabsToScan = ["notes", "pyq", "ai"];
+      const masterUrls = [];
+      tabsToScan.forEach(tb => {
+        SUBJECTS.forEach(s => masterUrls.push(`data/${tb}/${s.key}.json`));
+      });
+
+      const cache = ("caches" in window) ? await caches.open(OFFLINE_CACHE_NAME) : null;
+
+      await Promise.allSettled(
+        masterUrls.map(async (mUrl) => {
+          try {
+            const res = await fetch(mUrl, { cache: "no-cache" });
+            if (res && res.ok) {
+              if (cache) await cache.put(mUrl, res.clone());
+              const json = await res.json();
+              const list = Array.isArray(json) ? json : (json.topics || json.lectures || json.sets || []);
+              list.forEach(item => {
+                if (item && item.file) urlsToCache.add(item.file);
+                if (item && item.pdf) urlsToCache.add(item.pdf);
+              });
+            }
+          } catch (_) {}
+        })
+      );
+
+      // Step 2: Download & cache all discovered JSONs & PDFs in fast parallel batches (6 at a time)
+      const allList = Array.from(urlsToCache);
+      const total = Math.max(1, allList.length);
+      let done = 0;
+      let savedCount = 0;
+
+      progStatus.textContent = `📥 0 / ${total} फ़ाइलें सेव हो रही हैं...`;
+
+      const BATCH_SIZE = 6;
+      for (let i = 0; i < allList.length; i += BATCH_SIZE) {
+        const batch = allList.slice(i, i + BATCH_SIZE);
+        await Promise.allSettled(
+          batch.map(async (u) => {
+            try {
+              const res = await fetch(u, { cache: "no-cache" });
+              if (res && (res.ok || res.type === "opaque")) {
+                if (cache) await cache.put(u, res.clone());
+                savedCount++;
+              }
+            } catch (_) {}
+            done++;
+            const pct = Math.min(100, Math.round((done / total) * 100));
+            progPct.textContent = `${pct}%`;
+            progBar.style.width = `${pct}%`;
+            progStatus.textContent = `📥 ${done} / ${total} फ़ाइलें लोड हो गईं`;
+            progDetail.textContent = u.split("/").pop();
+          })
+        );
+      }
+
+      // Step 3: Set exact 24-hour expiry in localStorage AND Service Worker
+      const expiresAt = Date.now() + OFFLINE_TTL_MS;
+      localStorage.setItem(STORAGE_OFFLINE_EXPIRY, String(expiresAt));
+      localStorage.setItem(STORAGE_OFFLINE_COUNT, String(savedCount));
+      sendSwMessage({ type: "SET_OFFLINE_EXPIRY", expiresAt });
+
+      isDownloadingOffline = false;
+      startBtn.disabled = false;
+      progStatus.textContent = `✅ पूरा हुआ! (${savedCount} फ़ाइलें 24 घंटे के लिए सेव)`;
+      progDetail.textContent = "अब आप इंटरनेट बंद करके भी सभी Mock Tests और PDFs चला सकते हैं।";
+      updateOfflineTimerUI();
     }
 
     // ================= SERVICE WORKER REGISTRATION =================
