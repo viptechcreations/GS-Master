@@ -1,18 +1,12 @@
 // ============================================================================
 // UNIVERSAL 24-HOUR OFFLINE SERVICE WORKER (GS Master / Math Master / Vocab Master)
 // ============================================================================
-// Offline access sirf 24 ghante tak valid rahega.
-// 24 ghante baad cache auto-reset ho jayega aur naya 24h window unlock karne ke liye
-// ek baar internet se connect karke app kholna hoga.
-
-const CACHE_VERSION = "master-offline-24h-v1";
+const CACHE_VERSION = "master-offline-24h-v2";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const META_CACHE = `${CACHE_VERSION}-meta`;
 const META_KEY = "/__offline_expiry_meta__";
-
-// 24 Hours in milliseconds (24 * 60 * 60 * 1000)
-const OFFLINE_TTL_MS = 24 * 60 * 60 * 1000;
+const OFFLINE_TTL_MS = 24 * 60 * 60 * 1000; // 24 Hours
 
 const CORE_ASSETS = [
   "./",
@@ -34,34 +28,31 @@ const CACHEABLE_CDNS = [
   "cdn.jsdelivr.net"
 ];
 
-// ---- Helper: Save current timestamp as last online sync ----
-async function updateOnlineTimestamp() {
+async function setExpiryTimestamp(expiresAt) {
   try {
     const meta = await caches.open(META_CACHE);
     await meta.put(
       META_KEY,
-      new Response(JSON.stringify({ lastOnline: Date.now() }), {
+      new Response(JSON.stringify({ expiresAt: expiresAt || (Date.now() + OFFLINE_TTL_MS) }), {
         headers: { "Content-Type": "application/json" }
       })
     );
   } catch (_) {}
 }
 
-// ---- Helper: Check if 24-hour offline window is still valid ----
 async function isOfflineAccessValid() {
   try {
     const meta = await caches.open(META_CACHE);
     const res = await meta.match(META_KEY);
     if (!res) return false;
     const data = await res.json();
-    if (!data || !data.lastOnline) return false;
-    return (Date.now() - Number(data.lastOnline)) <= OFFLINE_TTL_MS;
+    if (!data || !data.expiresAt) return false;
+    return Date.now() <= Number(data.expiresAt);
   } catch (_) {
     return false;
   }
 }
 
-// ---- Helper: Reset / Clear all cached app data after 24 hours ----
 async function resetExpiredCaches() {
   try {
     await Promise.all([
@@ -72,7 +63,6 @@ async function resetExpiredCaches() {
   } catch (_) {}
 }
 
-// ---- Helper: Clean Branded "24h Offline Expired" Page ----
 function buildExpiredHtmlResponse() {
   const html = `<!DOCTYPE html>
 <html lang="hi">
@@ -120,7 +110,17 @@ function buildExpiredHtmlResponse() {
   });
 }
 
-// 1. INSTALL: Pre-cache core files & start 24h timer
+// Listen for messages from index.html (Set 24h expiry or Reset cache)
+self.addEventListener("message", (event) => {
+  const msg = event.data || {};
+  if (msg.type === "SET_OFFLINE_EXPIRY" && msg.expiresAt) {
+    event.waitUntil(setExpiryTimestamp(msg.expiresAt));
+  } else if (msg.type === "RESET_OFFLINE_CACHE") {
+    event.waitUntil(resetExpiredCaches());
+  }
+});
+
+// 1. INSTALL
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(STATIC_CACHE).then(async (cache) => {
@@ -132,12 +132,12 @@ self.addEventListener("install", (event) => {
           } catch (_) {}
         })
       );
-      await updateOnlineTimestamp();
+      await setExpiryTimestamp(Date.now() + OFFLINE_TTL_MS);
     }).then(() => self.skipWaiting())
   );
 });
 
-// 2. ACTIVATE: Clean old versions
+// 2. ACTIVATE
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -150,14 +150,12 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// 3. FETCH: 24-Hour Expiring Offline-First Logic
+// 3. FETCH
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-
-  // Skip Firebase / Live APIs
   if (url.hostname.includes("firebaseio.com") || url.hostname.includes("firebasedatabase.app")) {
     return;
   }
@@ -171,7 +169,7 @@ self.addEventListener("fetch", (event) => {
     url.pathname.endsWith(".html") ||
     url.pathname.endsWith(".json");
 
-  // Strategy A: HTML & JSON -> Network-First (resets 24h timer whenever online!)
+  // Strategy A: HTML & JSON -> Network-First, fallback to 24h Cache
   if (isSameOrigin && isHtmlOrJson) {
     event.respondWith(
       fetch(req)
@@ -180,7 +178,6 @@ self.addEventListener("fetch", (event) => {
             const clone = netRes.clone();
             const cache = await caches.open(RUNTIME_CACHE);
             await cache.put(req, clone);
-            await updateOnlineTimestamp(); // Online sync successful -> fresh 24h window!
           }
           return netRes;
         })
@@ -194,7 +191,6 @@ self.addEventListener("fetch", (event) => {
               headers: { "Content-Type": "application/json" }
             });
           }
-
           const cached = await caches.match(req, { ignoreSearch: true });
           if (cached) return cached;
           if (req.mode === "navigate") return caches.match("./index.html");
@@ -207,12 +203,12 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Strategy B: PDFs, Images, Fonts, CDNs -> Cache-First (only if 24h window is valid or online)
+  // Strategy B: PDFs, Images, Fonts, CDNs -> Cache-First (if 24h valid)
   event.respondWith(
     (async () => {
       const valid = await isOfflineAccessValid();
       if (valid) {
-        const cached = await caches.match(req, { ignoreSearch: false });
+        const cached = await caches.match(req, { ignoreSearch: true });
         if (cached) return cached;
       }
 
@@ -222,7 +218,6 @@ self.addEventListener("fetch", (event) => {
           const clone = netRes.clone();
           const cache = await caches.open(RUNTIME_CACHE);
           await cache.put(req, clone);
-          await updateOnlineTimestamp();
         }
         return netRes;
       } catch (_) {
