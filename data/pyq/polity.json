@@ -14,8 +14,8 @@
         "3. मौलिक अधिकार (अनुच्छेद 12 से 22 तक)",
         "4. शोषण, धर्म, अल्पसंख्यक, रिट (अनु. 23–35) व प्रमुख वाद"
       ],
-      "file": "data/pyq/polity/lec1.json",
-      "pdf": "data/pyq/polity/lec1.pdf"
+      "file": "data/pyq/polity/polity_lec1.json",
+      "pdf": "data/pyq/polity/polity_lec1.pdf"
     },
     {
       "id": "polity-pyq-lec-2",
@@ -30,8 +30,8 @@
         "3. मौलिक कर्तव्य (भाग IV-A, अनु. 51A एवं समितियाँ)",
         "4. राजभाषा (भाग XVII, अनु. 343–351) एवं 8वीं अनुसूची"
       ],
-      "file": "data/pyq/polity/lec2.json",
-      "pdf": "data/pyq/polity/lec2.pdf"
+      "file": "data/pyq/polity/polity_lec2.json",
+      "pdf": "data/pyq/polity/polity_lec2.pdf"
     },
     {
       "id": "polity-pyq-lec-3",
@@ -46,8 +46,8 @@
         "3. पंचायती राज व्यवस्था (73वाँ संशोधन, भाग IX, अनु. 243–243O)",
         "4. नगरपालिकाएँ (74वाँ संशोधन, भाग IXA) एवं सहकारी समितियाँ (भाग IXB)"
       ],
-      "file": "data/pyq/polity/lec3.json",
-      "pdf": "data/pyq/polity/lec3.pdf"
+      "file": "data/pyq/polity/polity_lec3.json",
+      "pdf": "data/pyq/polity/polity_lec3.pdf"
     },
     {
       "id": "polity-pyq-lec-4",
@@ -62,8 +62,8 @@
         "3. विधायी शक्तियाँ, संसदीय समितियाँ एवं विशेषाधिकार",
         "4. राज्य विधानमंडल (भाग VI, अनु. 168–213), विधानसभा, विधान परिषद व राज्यपाल"
       ],
-      "file": "data/pyq/polity/lec4.json",
-      "pdf": "data/pyq/polity/lec4.pdf"
+      "file": "data/pyq/polity/polity_lec4.json",
+      "pdf": "data/pyq/polity/polity_lec4.pdf"
     },
     {
       "id": "polity-pyq-lec-5",
@@ -78,8 +78,8 @@
         "3. आपातकालीन प्रावधान (भाग XVIII, अनु. 352–360) व प्रमुख संशोधन",
         "4. केंद्र-राज्य संबंध (भाग XI–XII, अनु. 245–293) एवं प्रमुख आयोग"
       ],
-      "file": "data/pyq/polity/lec5.json",
-      "pdf": "data/pyq/polity/lec5.pdf"
+      "file": "data/pyq/polity/polity_lec5.json",
+      "pdf": "data/pyq/polity/polity_lec5.pdf"
     },
     {
       "id": "polity-pyq-lec-6",
@@ -94,8 +94,8 @@
         "3. सर्वोच्च न्यायालय (भाग V, अनु. 124–147) एवं उच्च न्यायालय (अनु. 214–231)",
         "4. अधीनस्थ न्यायालय (अनु. 233–237), लोक अदालत, न्याय पंचायत व PIL"
       ],
-      "file": "data/pyq/polity/lec6.json",
-      "pdf": "data/pyq/polity/lec6.pdf"
+      "file": "data/pyq/polity/polity_lec6.json",
+      "pdf": "data/pyq/polity/polity_lec6.pdf"
     }
   ]
 }
