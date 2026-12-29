@@ -1,0 +1,69 @@
+{
+  "subject": "Economics",
+  "topics": [
+    {
+      "id": "economics-pyq-lec-1",
+      "lec": "Lec 01",
+      "title": "भारतीय अर्थव्यवस्था, आर्थिक क्षेत्र, राष्ट्रीय आय, IIP व बुनियादी ढाँचा",
+      "subtitle": "RRB NTPC PYQ • 61 प्रश्न (मिश्रित अर्थव्यवस्था, IPR 1956, प्राथमिक/द्वितीयक/तृतीयक क्षेत्र, HDI, IIP, 8 कोर उद्योग, MUDRA व शहरीकरण)",
+      "questionCount": 61,
+      "boxCount": 4,
+      "sections": [
+        "1. मिश्रित अर्थव्यवस्था एवं आर्थिक क्षेत्र (प्राथमिक, द्वितीयक, तृतीयक)",
+        "2. अंतिम/मध्यवर्ती वस्तुएँ, राष्ट्रीय आय, प्रति व्यक्ति आय एवं HDI",
+        "3. औपनिवेशिक व स्वतंत्रता-पश्चात अर्थव्यवस्था, जनसांख्यिकी एवं कृषि",
+        "4. औद्योगिक क्षेत्र, IIP, 8 कोर उद्योग, MSME, बुनियादी ढाँचा व शहरीकरण"
+      ],
+      "file": "data/pyq/economics/economics_lec1.json",
+      "pdf": "data/pyq/economics/economics_lec1.pdf"
+    },
+    {
+      "id": "economics-pyq-lec-2",
+      "lec": "Lec 02",
+      "title": "बैंकिंग, RBI, मौद्रिक व राजकोषीय नीति, GST, NABARD व विनिमय दर",
+      "subtitle": "RRB NTPC PYQ • 56 प्रश्न (प्रेसीडेंसी बैंक, RBI, NPCI, बेसल, रेपो/MSF/OMO/MPC, FRBM, कर सुधार, GST, NABARD, SIDBI व PMLA)",
+      "questionCount": 56,
+      "boxCount": 4,
+      "sections": [
+        "1. भारतीय बैंकिंग प्रणाली, RBI, NPCI एवं पूँजी पर्याप्तता (Basel)",
+        "2. मौद्रिक नीति, तरलता उपकरण (Repo, MSF, OMO) एवं MPC",
+        "3. राजकोषीय नीति, बजट, FRBM अधिनियम एवं कर प्रणाली (प्रत्यक्ष कर व GST)",
+        "4. विकास वित्तीय संस्थान (IFCI, NABARD, SIDBI), MSME, विनिमय दर व PMLA"
+      ],
+      "file": "data/pyq/economics/economics_lec2.json",
+      "pdf": "data/pyq/economics/economics_lec2.pdf"
+    },
+    {
+      "id": "economics-pyq-lec-3",
+      "lec": "Lec 03",
+      "title": "गरीबी, MPI, बेरोजगारी, PLFS एवं मानव विकास सूचकांक (HDI)",
+      "subtitle": "RRB NTPC PYQ • 40 प्रश्न (निरपेक्ष/सापेक्ष गरीबी, गिनी, लॉरेंज वक्र, समितियाँ, MPI, SECC-2011, बेरोजगारी प्रकार व HDI)",
+      "questionCount": 40,
+      "boxCount": 4,
+      "sections": [
+        "1. गरीबी के प्रकार, मापन सूचकांक (Gini, Lorenz Curve) एवं समितियाँ",
+        "2. बहुआयामी गरीबी सूचकांक (MPI), SECC-2011 एवं गरीबी के आँकड़े",
+        "3. बेरोजगारी के प्रकार, मापन विधियाँ (UPS/CWS/CDS) एवं PLFS",
+        "4. मानव विकास सूचकांक (HDI), क्षेत्रीय असमानता एवं अनौपचारिक क्षेत्र नीतियाँ"
+      ],
+      "file": "data/pyq/economics/economics_lec3.json",
+      "pdf": "data/pyq/economics/economics_lec3.pdf"
+    },
+    {
+      "id": "economics-pyq-lec-4",
+      "lec": "Lec 04",
+      "title": "योजना आयोग, पंचवर्षीय योजनाएँ, नीति आयोग, BoP एवं WTO",
+      "subtitle": "RRB NTPC PYQ • 40 प्रश्न (1st–8th FYP, IPR 1956, नीति आयोग, 1991 BoP संकट, FDI/FPI, FEMA, GATT/WTO व SEZ)",
+      "questionCount": 40,
+      "boxCount": 4,
+      "sections": [
+        "1. विदेशी व्यापार, योजना आयोग, मिश्रित अर्थव्यवस्था व पंचवर्षीय योजनाएँ (1st–3rd)",
+        "2. औद्योगिक नीति (1956), योजना अवकाश, पंचवर्षीय योजनाएँ (4th–8th) व नीति आयोग",
+        "3. 1991 BoP संकट, भुगतान संतुलन (BoP), FDI बनाम FPI एवं FEMA",
+        "4. GATT, WTO, सब्सिडी बॉक्स, व्यापार घाटा, SEZ एवं निर्यात योजनाएँ"
+      ],
+      "file": "data/pyq/economics/economics_lec4.json",
+      "pdf": "data/pyq/economics/economics_lec4.pdf"
+    }
+  ]
+}
